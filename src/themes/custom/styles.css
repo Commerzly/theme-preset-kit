@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS layers for theme customization */
+@layer base {
+  /* Base styles */
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply font-sans text-gray-900 bg-white;
+  }
+  
+  /* Dark mode base styles */
+  .dark body {
+    @apply text-gray-100 bg-gray-900;
+  }
+}
+
+@layer components {
+  /* Custom component styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-600 focus:ring-primary-500;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary-600 focus:ring-secondary-500;
+  }
+  
+  .btn-outline {
+    @apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-primary-500;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-soft border border-gray-200 overflow-hidden;
+  }
+  
+  .card-dark {
+    @apply bg-gray-800 border-gray-700;
+  }
+  
+  .input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500;
+  }
+  
+  .input-dark {
+    @apply bg-gray-700 border-gray-600 text-white placeholder-gray-300;
+  }
+}
+
+@layer utilities {
+  /* Custom utility classes */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .aspect-product {
+    aspect-ratio: 4/3;
+  }
+  
+  .aspect-hero {
+    aspect-ratio: 16/9;
+  }
+}
+
+/* Theme-specific custom styles */
+.theme-transition {
+  @apply transition-colors duration-300;
+}
+
+.hover-lift {
+  @apply transition-transform duration-200 hover:scale-105;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+}
+
+/* Product card styles */
+.product-card {
+  @apply card hover-lift;
+}
+
+.product-card:hover {
+  @apply shadow-medium;
+}
+
+/* Navigation styles */
+.nav-link {
+  @apply text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors;
+}
+
+.nav-link.active {
+  @apply text-primary-600;
+}
+
+/* Dark mode navigation */
+.dark .nav-link {
+  @apply text-gray-300 hover:text-primary-400;
+}
+
+.dark .nav-link.active {
+  @apply text-primary-400;
+}

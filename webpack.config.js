@@ -1,0 +1,135 @@
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
+
+module.exports = (env, argv) => {
+  const isDevelopment = argv.mode === 'development';
+
+  return {
+    entry: './src/preview-app/index.tsx',
+    output: {
+      path: path.resolve(__dirname, 'dist'),
+      filename: '[name].[contenthash].js',
+      clean: true,
+      publicPath: '/'
+    },
+    resolve: {
+      extensions: ['.ts', '.tsx', '.js', '.jsx', '.css'],
+      alias: {
+        '@theme': path.resolve(__dirname, 'src/themes/custom'),
+        '@preview': path.resolve(__dirname, 'preview'),
+        '@components': path.resolve(__dirname, 'src/themes/custom'),
+        '@styles': path.resolve(__dirname, 'src/themes/custom'),
+        '@config': path.resolve(__dirname, 'src/themes/custom/config'),
+        '@assets': path.resolve(__dirname, 'src/themes/custom/assets')
+      }
+    },
+    module: {
+      rules: [
+        {
+          test: /\.(ts|tsx)$/,
+          use: 'ts-loader',
+          exclude: /node_modules/
+        },
+        {
+          test: /\.css$/,
+          use: [
+            isDevelopment ? 'style-loader' : MiniCssExtractPlugin.loader,
+            {
+              loader: 'css-loader',
+              options: {
+                importLoaders: 1,
+              }
+            },
+            {
+              loader: 'postcss-loader',
+              options: {
+                postcssOptions: {
+                  plugins: [
+                    'tailwindcss',
+                    'autoprefixer',
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          test: /\.(png|jpg|jpeg|gif|svg|webp)$/i,
+          type: 'asset/resource',
+          generator: {
+            filename: 'images/[name][hash][ext]'
+          }
+        },
+        {
+          test: /\.(woff|woff2|eot|ttf|otf)$/i,
+          type: 'asset/resource',
+          generator: {
+            filename: 'fonts/[name][hash][ext]'
+          }
+        }
+      ]
+    },
+    plugins: [
+      new HtmlWebpackPlugin({
+        template: './src/preview-app/index.html',
+        title: 'Theme Preview'
+      }),
+      !isDevelopment && new MiniCssExtractPlugin({
+        filename: '[name].[contenthash].css',
+        chunkFilename: '[id].[contenthash].css'
+      }),
+      new CopyWebpackPlugin({
+        patterns: [
+          {
+            from: 'src/themes/custom/assets',
+            to: 'assets',
+            noErrorOnMissing: true
+          },
+          {
+            from: 'theme.config.json',
+            to: 'theme.config.json'
+          }
+        ]
+      })
+    ].filter(Boolean),
+    devServer: {
+      port: 8080,
+      hot: true,
+      open: true,
+      historyApiFallback: true,
+      static: {
+        directory: path.join(__dirname, 'dist')
+      },
+      proxy: {
+        '/api': {
+          target: 'http://localhost:3000',
+          changeOrigin: true
+        }
+      }
+    },
+    optimization: {
+      splitChunks: {
+        chunks: 'all',
+        cacheGroups: {
+          vendor: {
+            test: /[\\/]node_modules[\\/]/,
+            name: 'vendors',
+            priority: -10
+          },
+          default: {
+            minChunks: 2,
+            priority: -20,
+            reuseExistingChunk: true
+          }
+        }
+      }
+    },
+    performance: {
+      hints: isDevelopment ? false : 'warning',
+      maxEntrypointSize: 512000,
+      maxAssetSize: 512000
+    }
+  };
+};

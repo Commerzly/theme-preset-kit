@@ -1,0 +1,89 @@
+{
+  "site": {
+    "name": "MyStore",
+    "tagline": "Your One-Stop Shop",
+    "logo": "https://via.placeholder.com/200x50/3B82F6/ffffff?text=MyStore",
+    "favicon": "/favicon.ico",
+    "contactEmail": "support@mystore.com",
+    "contactPhone": "+1 (555) 000-1234",
+    "address": {
+      "street": "789 Commerce Street",
+      "city": "San Francisco",
+      "state": "CA",
+      "country": "USA",
+      "postalCode": "94102"
+    }
+  },
+  "features": {
+    "wishlist": true,
+    "compare": true,
+    "quickView": true,
+    "reviews": true,
+    "ratings": true,
+    "socialLogin": true,
+    "guestCheckout": true,
+    "multiCurrency": true,
+    "multiLanguage": true,
+    "newsletter": true,
+    "loyaltyProgram": true,
+    "giftCards": true,
+    "productQuestions": true
+  },
+  "social": {
+    "facebook": "https://facebook.com/mystore",
+    "twitter": "https://twitter.com/mystore",
+    "instagram": "https://instagram.com/mystore",
+    "youtube": "https://youtube.com/mystore",
+    "pinterest": "https://pinterest.com/mystore",
+    "linkedin": "https://linkedin.com/company/mystore"
+  },
+  "payment": {
+    "methods": ["card", "paypal", "apple-pay", "google-pay", "bank-transfer"],
+    "currencies": ["USD", "EUR", "GBP", "CAD", "AUD"],
+    "defaultCurrency": "USD"
+  },
+  "shipping": {
+    "methods": [
+      {
+        "id": "standard",
+        "name": "Standard Shipping",
+        "description": "5-7 business days",
+        "price": 10.00,
+        "minDays": 5,
+        "maxDays": 7
+      },
+      {
+        "id": "express",
+        "name": "Express Shipping",
+        "description": "2-3 business days",
+        "price": 25.00,
+        "minDays": 2,
+        "maxDays": 3
+      },
+      {
+        "id": "overnight",
+        "name": "Overnight Shipping",
+        "description": "Next business day",
+        "price": 50.00,
+        "minDays": 1,
+        "maxDays": 1
+      }
+    ],
+    "freeShippingThreshold": 100.00,
+    "internationalShipping": true
+  },
+  "policies": {
+    "returnDays": 30,
+    "warrantyDays": 365,
+    "privacyPolicyUrl": "/privacy-policy",
+    "termsOfServiceUrl": "/terms-of-service",
+    "shippingPolicyUrl": "/shipping-policy",
+    "returnPolicyUrl": "/return-policy"
+  },
+  "seo": {
+    "metaTitle": "MyStore - Your One-Stop Shop",
+    "metaDescription": "Discover amazing products at great prices",
+    "metaKeywords": "ecommerce, online shopping, electronics, fashion",
+    "ogImage": "https://via.placeholder.com/1200x630/3B82F6/ffffff?text=MyStore"
+  }
+}

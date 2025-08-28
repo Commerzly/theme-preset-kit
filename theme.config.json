@@ -1,0 +1,108 @@
+{
+  "name": "Custom Theme",
+  "slug": "custom-theme",
+  "version": "1.0.0",
+  "author": {
+    "name": "Your Name",
+    "email": "developer@example.com",
+    "website": "https://example.com"
+  },
+  "description": "A modern, customizable theme for your online store",
+  "compatibleVersion": "^1.0.0",
+  "category": "modern",
+  "tags": ["minimal", "clean", "responsive", "modern", "ecommerce"],
+  "features": {
+    "darkMode": true,
+    "rtl": true,
+    "customFonts": true,
+    "animations": true,
+    "megaMenu": true,
+    "quickView": true,
+    "wishlist": true,
+    "compare": true,
+    "multiCurrency": true,
+    "multiLanguage": true,
+    "advancedSearch": true,
+    "productFilters": true,
+    "socialLogin": true,
+    "productReviews": true,
+    "blogModule": true,
+    "newsletter": true
+  },
+  "colorSchemes": {
+    "default": {
+      "primary": "#3B82F6",
+      "secondary": "#10B981",
+      "accent": "#F59E0B",
+      "neutral": "#6B7280",
+      "error": "#EF4444",
+      "warning": "#F59E0B",
+      "success": "#10B981",
+      "info": "#3B82F6"
+    },
+    "dark": {
+      "primary": "#60A5FA",
+      "secondary": "#34D399",
+      "accent": "#FBBF24",
+      "neutral": "#9CA3AF",
+      "error": "#F87171",
+      "warning": "#FBBF24",
+      "success": "#34D399",
+      "info": "#60A5FA"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "heading": "'Inter', sans-serif",
+      "body": "'Inter', sans-serif",
+      "mono": "'Fira Code', monospace"
+    },
+    "fontSize": {
+      "base": "16px",
+      "scale": 1.25
+    }
+  },
+  "spacing": {
+    "unit": "4px",
+    "scale": [0, 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64]
+  },
+  "breakpoints": {
+    "xs": "320px",
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "2xl": "1536px"
+  },
+  "screenshots": {
+    "desktop": "./screenshots/desktop.png",
+    "tablet": "./screenshots/tablet.png",
+    "mobile": "./screenshots/mobile.png",
+    "dark": "./screenshots/dark-mode.png"
+  },
+  "demo": {
+    "url": "https://demo.example.com",
+    "credentials": {
+      "admin": {
+        "username": "admin",
+        "password": "demo123"
+      },
+      "customer": {
+        "username": "customer",
+        "password": "demo123"
+      }
+    }
+  },
+  "requirements": {
+    "minNodeVersion": "16.0.0",
+    "minNpmVersion": "8.0.0",
+    "dependencies": ["react", "sass"]
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2024-01-01",
+      "changes": ["Initial release"]
+    }
+  ]
+}

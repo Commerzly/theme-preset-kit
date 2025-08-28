@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "cart-item-1",
+      "productId": 1,
+      "name": "Wireless Bluetooth Headphones",
+      "price": 79.99,
+      "originalPrice": 129.99,
+      "image": "https://via.placeholder.com/100x100/3B82F6/ffffff?text=Headphones",
+      "quantity": 2,
+      "category": "Electronics",
+      "brand": "AudioTech",
+      "sku": "WBH-001",
+      "inStock": true
+    },
+    {
+      "id": "cart-item-2",
+      "productId": 2,
+      "name": "Smart Watch Pro 2023",
+      "price": 249.99,
+      "originalPrice": 349.99,
+      "image": "https://via.placeholder.com/100x100/10B981/ffffff?text=Watch",
+      "quantity": 1,
+      "category": "Wearables",
+      "brand": "TechFit",
+      "sku": "SWP-2023",
+      "inStock": true
+    }
+  ],
+  "summary": {
+    "subtotal": 409.97,
+    "discount": 50.00,
+    "shipping": 10.00,
+    "tax": 29.60,
+    "total": 399.57
+  },
+  "appliedCoupons": [
+    {
+      "code": "SAVE50",
+      "discount": 50.00,
+      "type": "fixed"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "name": "Electronics",
+    "slug": "electronics",
+    "description": "Latest gadgets and electronic devices",
+    "image": "https://via.placeholder.com/400x400/3B82F6/ffffff?text=Electronics",
+    "productCount": 245,
+    "featured": true,
+    "subcategories": [
+      {
+        "id": 11,
+        "name": "Smartphones",
+        "slug": "smartphones",
+        "productCount": 87
+      },
+      {
+        "id": 12,
+        "name": "Laptops",
+        "slug": "laptops",
+        "productCount": 64
+      },
+      {
+        "id": 13,
+        "name": "Tablets",
+        "slug": "tablets",
+        "productCount": 32
+      },
+      {
+        "id": 14,
+        "name": "Accessories",
+        "slug": "accessories",
+        "productCount": 62
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Fashion",
+    "slug": "fashion",
+    "description": "Trendy clothing and accessories",
+    "image": "https://via.placeholder.com/400x400/EC4899/ffffff?text=Fashion",
+    "productCount": 523,
+    "featured": true,
+    "subcategories": [
+      {
+        "id": 21,
+        "name": "Men's Clothing",
+        "slug": "mens-clothing",
+        "productCount": 189
+      },
+      {
+        "id": 22,
+        "name": "Women's Clothing",
+        "slug": "womens-clothing",
+        "productCount": 234
+      },
+      {
+        "id": 23,
+        "name": "Shoes",
+        "slug": "shoes",
+        "productCount": 100
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Home & Garden",
+    "slug": "home-garden",
+    "description": "Everything for your home",
+    "image": "https://via.placeholder.com/400x400/10B981/ffffff?text=Home",
+    "productCount": 412,
+    "featured": true
+  },
+  {
+    "id": 4,
+    "name": "Sports & Outdoors",
+    "slug": "sports-outdoors",
+    "description": "Sports equipment and outdoor gear",
+    "image": "https://via.placeholder.com/400x400/F59E0B/ffffff?text=Sports",
+    "productCount": 178,
+    "featured": false
+  },
+  {
+    "id": 5,
+    "name": "Books & Media",
+    "slug": "books-media",
+    "description": "Books, movies, and digital content",
+    "image": "https://via.placeholder.com/400x400/8B5CF6/ffffff?text=Books",
+    "productCount": 892,
+    "featured": false
+  },
+  {
+    "id": 6,
+    "name": "Toys & Games",
+    "slug": "toys-games",
+    "description": "Fun for all ages",
+    "image": "https://via.placeholder.com/400x400/EF4444/ffffff?text=Toys",
+    "productCount": 334,
+    "featured": false
+  },
+  {
+    "id": 7,
+    "name": "Beauty & Health",
+    "slug": "beauty-health",
+    "description": "Beauty products and health essentials",
+    "image": "https://via.placeholder.com/400x400/14B8A6/ffffff?text=Beauty",
+    "productCount": 567,
+    "featured": true
+  },
+  {
+    "id": 8,
+    "name": "Automotive",
+    "slug": "automotive",
+    "description": "Car parts and accessories",
+    "image": "https://via.placeholder.com/400x400/6B7280/ffffff?text=Auto",
+    "productCount": 223,
+    "featured": false
+  }
+]

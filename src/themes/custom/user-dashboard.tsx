@@ -1,8 +1,10 @@
 // themes/default/user-dashboard.tsx
 'use client';
 
-import { UserDashboardProps } from '@/types/user';
-import { OrderItem } from '@/types/api-types';
+import {
+	UserDashboardProps,
+	ApiOrderItem as OrderItem,
+} from '../imports';
 
 // Stats Card Component
 const StatsCard = ({ 

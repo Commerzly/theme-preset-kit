@@ -1,9 +1,13 @@
 // themes/default/search-page.tsx
 'use client';
 
-import { SearchPageProps, SearchParams, SearchResultItem } from '@/types/search';
-import { useState } from 'react';
-import Image from 'next/image';
+import {
+	SearchPageProps,
+	SearchParams,
+	SearchResultItem,
+	useState,
+	Image,
+} from '../imports';
 
 // Search Result Item Component
 const SearchResultCard = ({ 

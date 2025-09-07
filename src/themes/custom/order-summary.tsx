@@ -1,8 +1,10 @@
 "use client";
 
 // themes/default/order-summary.tsx
-import { CartItem } from "@/types/api-types";
-import Image from "next/image";
+import {
+	CartItem,
+	Image,
+} from "../imports";
 
 // Order Summary Item Component
 const OrderSummaryItem = ({ item }: { item: CartItem }) => {

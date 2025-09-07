@@ -2,17 +2,17 @@
 // POPULAR PRODUCTS PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import ProductRowSkeleton from "@/components/product/product-row-skeleton";
-import ProductCardContainer from "@/containers/product-card-container";
-import { placeholderImage } from "@/lib/constant";
-import { getS3ImageUrl } from "@/lib/utils";
-import { WidgetSettings } from "@/types/builder";
 import {
+	ProductRowSkeleton,
+	ProductCardContainer,
+	placeholderImage,
+	getS3ImageUrl,
+	WidgetSettings,
 	FeaturedImageUrl,
 	PopularProductsProps,
-} from "@/types/popular-product";
-import { ProductItemV2 } from "@/types/product";
-import Image from "next/image";
+	ProductItemV2,
+	Image,
+} from "../imports";
 
 // Featured Image Component
 const FeaturedImage = ({

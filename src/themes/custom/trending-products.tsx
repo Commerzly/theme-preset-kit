@@ -2,10 +2,12 @@
 // TRENDING PRODUCTS PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import ProductRowSkeleton from "@/components/product/product-row-skeleton";
-import ProductCardContainer from "@/containers/product-card-container";
-import { TrendingProductsProps } from "@/types/trending-products";
-import { ProductItemV2 } from "@/types/product";
+import {
+	ProductRowSkeleton,
+	ProductCardContainer,
+	TrendingProductsProps,
+	ProductItemV2,
+} from "../imports";
 
 // Products Grid Component
 const ProductsGrid = ({
@@ -31,7 +33,6 @@ const ProductsGrid = ({
 					productV2={product}
 					type="lg"
 					settings={settings}
-					onClick={() => onProductClick(product)}
 				/>
 			))}
 		</div>
@@ -114,7 +115,6 @@ const TrendingProducts = ({
 						productV2={product}
 						type="lg"
 						settings={settings}
-						onClick={() => onProductClick(product)}
 					/>
 				))}
 			</div>

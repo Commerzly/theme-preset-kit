@@ -1,11 +1,14 @@
 // themes/default/category-page.tsx
-import { CategoryPageProps } from "@/containers/category-page-container";
-import { getImageArray } from "@/lib/product-utils";
-import { getS3ImageUrl } from "@/lib/utils";
-import { ProductItemV2 } from "@/types/product";
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import {
+	CategoryPageProps,
+	getImageArray,
+	getS3ImageUrl,
+	ProductItemV2,
+	Image,
+	Link,
+	useEffect,
+	useState,
+} from "../imports";
 
 // Breadcrumb Component
 const Breadcrumb = ({
@@ -73,7 +76,7 @@ const CategoryHeader = ({
 				{category.logo && (
 					<div className="category-image flex-shrink-0 w-24 h-24 bg-gray-100 rounded-lg overflow-hidden">
 						<Image
-							src={category.logo}
+							src={getS3ImageUrl(category.logo)}
 							alt={category.name}
 							width={96}
 							height={96}

@@ -2,12 +2,15 @@
 // CATEGORIES SECTION PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import Carousel from "@/components/embla-carousel";
-import { placeholderImage } from "@/lib/constant";
-import { getS3ImageUrl } from "@/lib/utils";
-import { CarouselOptions } from "@/types/carousel";
-import { AllCategoriesSectionProps, CategoryCardProps } from "@/types/category";
-import Image from "next/image";
+import {
+	Carousel,
+	placeholderImage,
+	getS3ImageUrl,
+	CarouselOptions,
+	AllCategoriesSectionProps,
+	CategoryCardProps,
+	Image,
+} from "../imports";
 
 // Category Card Component (same as before)
 const CategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {

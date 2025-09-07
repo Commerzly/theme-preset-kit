@@ -2,7 +2,9 @@
 // PADDING WIDGET PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import { PaddingWidgetProps } from "@/types/padding-widget";
+import {
+	PaddingWidgetProps,
+} from "../imports";
 
 // Main PaddingWidget Component
 const PaddingWidget = ({

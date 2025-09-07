@@ -1,11 +1,15 @@
 "use client";
 
 // themes/default/checkout-page.tsx
-import { useState } from "react";
-import { CartItem } from "@/types/api-types";
-import { PaymentType, PaymentGateway, CheckoutFormData } from "@/types/order";
-import { AddressItem } from "@/types/api-types";
-import Image from "next/image";
+import {
+	useState,
+	CartItem,
+	PaymentType,
+	PaymentGateway,
+	CheckoutFormData,
+	AddressItem,
+	Image,
+} from "../imports";
 
 // Address Selection Component
 const AddressSelection = ({

@@ -2,11 +2,14 @@
 // SECTION HEADER FILTER PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import Carousel from "@/components/embla-carousel";
-import { useWindowSize } from "@/hooks/useWindowSize";
-import { getS3ImageUrl } from "@/lib/utils";
-import { SectionHeaderFilterProps, TabItem } from "@/types/filter-products";
-import Image from "next/image";
+import {
+	Carousel,
+	useWindowSize,
+	getS3ImageUrl,
+	SectionHeaderFilterProps,
+	TabItem,
+	Image,
+} from "../imports";
 
 // Arrow Icons
 const LeftIcon = ({ className }: { className?: string }) => (

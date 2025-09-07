@@ -2,13 +2,17 @@
 // HEADER PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import React from "react";
-import MainLogo from "@/components/main-logo";
-import { HeaderProps, ShopData } from "@/types/header";
-import PageLinks from "@/components/navigation/PageLinks";
-import MenuDropdown from "@/components/navigation/MenuDropdown";
-import MobileDrawer from "@/components/navigation/MobileDrawer";
-import UserDropdown from "@/components/navigation/UserDropdown";
+import {
+	React,
+	MainLogo,
+	HeaderProps,
+	ShopData,
+	PageLinks,
+	MenuDropdown,
+	MobileDrawer,
+	UserDropdown,
+	LanguageSwitcher,
+} from "../imports";
 
 const Header = ({
 	menuItems,
@@ -150,6 +154,11 @@ const Header = ({
 
 							{/* Action Buttons */}
 							<div className="flex items-center gap-3 md:gap-4">
+								{/* Language Switcher */}
+								<div className="hidden md:block">
+									<LanguageSwitcher compact showFlags />
+								</div>
+
 								{/* Cart Button */}
 								<button
 									onClick={onCartClick}
@@ -199,7 +208,7 @@ const Header = ({
 
 									{/* Enhanced User Dropdown */}
 									<UserDropdown
-										user={user}
+										user={user || null}
 										isOpen={isLoggedIn && isUserDropdownOpen}
 										onClose={() => onUserDropdownToggle()}
 										onNavigate={onNavigate}
@@ -217,7 +226,7 @@ const Header = ({
 					onMouseLeave={handleDropdownClose}
 				>
 					<div className="container">
-						<div className="flex items-center gap-6 py-4">
+						<div className="flex items-center gap-6 py-2">
 							{/* Categories Button */}
 							<button
 								className="flex items-center gap-3 px-4 py-2 bg-blue-800 hover:bg-blue-900 rounded-lg transition-colors border-r border-blue-400 pr-6"

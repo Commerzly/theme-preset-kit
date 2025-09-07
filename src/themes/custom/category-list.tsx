@@ -1,7 +1,11 @@
 // themes/default/category-list.tsx
-import { AllCategoriesSectionProps, CategoryCardProps, CategoryItem } from '@/types/category';
-import Image from 'next/image';
-import Link from 'next/link';
+import {
+	AllCategoriesSectionProps,
+	CategoryCardProps,
+	CategoryItem,
+	Image,
+	Link,
+} from '../imports';
 
 // Category Card Design Component
 const CategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {

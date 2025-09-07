@@ -2,15 +2,17 @@
 // PRODUCT DESCRIPTION SECTION PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import Image from "next/image";
-import React from "react";
+import {
+	Image,
+	React,
+	placeholderImage,
+	getImageArray,
+	getS3ImageUrl,
+	ProductItem,
+	ProductDescriptionSectionProps,
+} from "../imports";
 // ProductCardContainer will be used for related products display
 // import ProductCardContainer from "@/containers/product-card-container";
-import { placeholderImage } from "@/lib/constant";
-import { getImageArray } from "@/lib/product-utils";
-import { getS3ImageUrl } from "@/lib/utils";
-import { ProductItem } from "@/types/product";
-import { ProductDescriptionSectionProps } from "@/types/single-prodduct";
 
 // Tab Navigation Component
 const TabNavigation = ({

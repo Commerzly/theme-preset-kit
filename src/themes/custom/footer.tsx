@@ -2,7 +2,10 @@
 // FOOTER PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import { FooterProps, MenuItem } from "@/types/footer";
+import {
+	FooterProps,
+	MenuItem,
+} from "../imports";
 
 const Footer = ({
 	contactInfo,

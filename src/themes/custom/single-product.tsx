@@ -2,17 +2,17 @@
 // SINGLE PRODUCT SECTION PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import Carousel from "@/components/embla-carousel";
-import { useProductData } from "@/hooks/useProductData";
-import { getS3ImageUrl } from "@/lib/utils";
 import {
+	Carousel,
+	useProductData,
+	getS3ImageUrl,
 	ProductContentProps,
 	ProductImageGalleryProps,
 	SingleProductCardProps,
 	SingleProductSectionProps,
-} from "@/types/single-prodduct";
-import Image from "next/image";
-import AnimatedButton from "@/components/ui/AnimatedButton";
+	Image,
+	AnimatedButton,
+} from "../imports";
 
 // Card Price Tag Component (reuse from previous implementation)
 const CardPriceTag = ({

@@ -2,7 +2,9 @@
 // CONTENT EDITOR WIDGET PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import { ContentEditorWidgetProps } from "@/types/content-editor-widget";
+import {
+	ContentEditorWidgetProps,
+} from "../imports";
 
 // Main ContentEditorWidget Component
 const ContentEditorWidget = ({

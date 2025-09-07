@@ -2,10 +2,14 @@
 // HERO SECTION PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import Carousel from "@/components/embla-carousel";
-import { getS3ImageUrl } from "@/lib/utils";
-import { HeroSectionProps, HeroSettings, HeroSlideProps } from "@/types/hero";
-import Image from "next/image";
+import {
+	Carousel,
+	getS3ImageUrl,
+	HeroSectionProps,
+	HeroSettings,
+	HeroSlideProps,
+	Image,
+} from "../imports";
 
 // Hero Slide Component
 const HeroSlide = ({

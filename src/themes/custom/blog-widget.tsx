@@ -2,12 +2,12 @@
 // BLOG WIDGET PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import { getS3ImageUrl } from "@/lib/utils";
 import {
+	getS3ImageUrl,
 	BlogCardProps,
 	BlogWidgetProps,
 	NumberedPaginationProps,
-} from "@/types/blog";
+} from "../imports";
 
 import {
 	ArrowRight,

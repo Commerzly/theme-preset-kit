@@ -1,9 +1,13 @@
 // themes/default/user-profile.tsx
 'use client';
 
-import { useState } from 'react';
-import { UserProfileProps, UpdateProfileRequest, ChangePasswordRequest } from '@/types/user';
-import Image from 'next/image';
+import {
+	useState,
+	UserProfileProps,
+	UpdateProfileRequest,
+	ChangePasswordRequest,
+	Image,
+} from '../imports';
 
 const UserProfile = ({
   user,

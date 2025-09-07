@@ -1,8 +1,11 @@
 "use client";
 
 // themes/default/blog-list.tsx
-import { BlogItem, BlogSectionProps } from "@/types/blog";
-import Image from "next/image";
+import {
+	BlogItem,
+	BlogSectionProps,
+	Image,
+} from "../imports";
 
 // Blog Card Component
 const BlogCard = ({

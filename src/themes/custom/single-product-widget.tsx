@@ -2,12 +2,14 @@
 // SINGLE PRODUCT WIDGET PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import { placeholderImage } from "@/lib/constant";
-import { getS3ImageUrl } from "@/lib/utils";
-import { SingleProductWidgetProps } from "@/types/single-product-widget";
-import { ProductItemV2 } from "@/types/product";
-import Image from "next/image";
-import AnimatedButton from "@/components/ui/AnimatedButton";
+import {
+	placeholderImage,
+	getS3ImageUrl,
+	SingleProductWidgetProps,
+	ProductItemV2,
+	Image,
+	AnimatedButton,
+} from "../imports";
 
 // Product Image Component
 const ProductImage = ({
@@ -19,7 +21,7 @@ const ProductImage = ({
 	settings: any;
 	onProductClick: (product: ProductItemV2) => void;
 }) => {
-	const imageUrl = getS3ImageUrl(product.image, "MEDIA") || placeholderImage;
+	const imageUrl = getS3ImageUrl(product.thumbnail, "MEDIA") || placeholderImage;
 
 	return (
 		<div className="flex-1 max-w-lg">
@@ -69,20 +71,15 @@ const ProductDetails = ({
 		{settings.showPrice && (
 			<div className="flex items-center gap-3">
 				<span className="text-3xl font-bold text-green-600">
-					${product.salePrice || product.regularPrice}
+					${product.price}
 				</span>
-				{product.salePrice && product.regularPrice !== product.salePrice && (
-					<span className="text-xl text-gray-500 line-through">
-						${product.regularPrice}
-					</span>
-				)}
 			</div>
 		)}
 
-		{settings.showDescription && product.excerpt && (
+		{settings.showDescription && (
 			<div className="prose prose-sm max-w-none">
 				<p className="text-gray-600 leading-relaxed">
-					{product.excerpt}
+					{product.name}
 				</p>
 			</div>
 		)}

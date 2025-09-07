@@ -2,10 +2,12 @@
 // FEATURED PRODUCTS PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import ProductList from "@/components/product/product-list";
-import ProductRowSkeleton from "@/components/product/product-row-skeleton";
-import ProductRowSlider from "@/components/product/products-slider";
-import { FeaturedProductsProps } from "@/types/product-slider";
+import {
+	ProductList,
+	ProductRowSkeleton,
+	ProductRowSlider,
+	FeaturedProductsProps,
+} from "../imports";
 
 const FeaturedProducts = ({
 	products,

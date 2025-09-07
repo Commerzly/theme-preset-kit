@@ -2,8 +2,12 @@
 // VIDEO CONTAINER PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import { VideoContainerProps } from "@/types/video";
-import React, { Suspense, useState } from "react";
+import {
+	VideoContainerProps,
+	React,
+	Suspense,
+	useState,
+} from "../imports";
 // Lazy load ReactPlayer for better performance
 const ReactPlayer = React.lazy(() => import("react-player"));
 

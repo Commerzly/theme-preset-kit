@@ -1,0 +1,185 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+This is a **theme preset kit** for creating custom e-commerce store themes. It contains all the actual components from `src/themes/default` configured with **Tailwind CSS** for modern utility-first styling. The project provides a complete development environment for customizing themes while maintaining compatibility with the existing theme system.
+
+## Essential Commands
+
+```bash
+# Development
+npm run dev          # Start preview server (http://localhost:3000)
+npm run preview      # Start webpack dev server with hot reload (http://localhost:8080)
+
+# Building & Packaging
+npm run build        # Build theme for production (compiles TypeScript, processes Tailwind CSS)
+npm run package      # Create uploadable theme.zip package (runs validate + build + package)
+npm run validate     # Validate theme structure and components
+
+# Code Quality
+npm run lint         # Run ESLint on src files
+npm run test         # Run Jest tests
+npm run clean        # Clean dist folder
+```
+
+## Architecture Overview
+
+### Theme Structure
+- **Source**: `src/themes/custom/` - Contains all customizable theme components
+- **Built Output**: `dist/theme/` - Production-ready theme matching original structure
+- **Components**: Exact same file names and API as `src/themes/default`
+- **Styling**: Tailwind CSS with utility-first approach
+
+### Key Directories
+- `src/themes/custom/` - Main theme components (mirrors default theme structure)
+- `src/themes/custom/auth/` - Authentication components (login, register)
+- `src/themes/custom/cart/` - Shopping cart functionality
+- `src/themes/custom/checkout/` - Checkout process components
+- `src/themes/custom/home/` - Homepage layout components
+- `src/themes/custom/store-locator/` - Store finder functionality
+- `preview/` - Development preview environment with mock data
+- `scripts/` - Build, validation, and packaging scripts
+
+### Component Export System
+All theme components are exported through `src/themes/custom/index.ts` following the exact same pattern as the default theme:
+
+```typescript
+export { default as SingleProductPage } from "./single-product-page";
+export { default as ProductTopSection } from "./product-top-section";
+// ... other components
+```
+
+## Development Workflow
+
+### Theme Customization
+1. **Maintain Compatibility**: Keep same file names, component APIs, and export patterns
+2. **Tailwind First**: Use Tailwind utility classes for styling instead of custom CSS
+3. **Responsive Design**: Leverage Tailwind's responsive prefixes (sm:, md:, lg:, xl:)
+4. **Component Enhancement**: Add functionality but don't break existing props/interfaces
+
+### Styling Architecture
+- **Primary CSS**: `src/themes/custom/styles.css` - Main Tailwind imports and custom layers
+- **Configuration**: `tailwind.config.js` - Theme colors, fonts, spacing, animations
+- **Custom Components**: Add to `@layer components` in styles.css
+- **Theme Colors**: Extend in tailwind.config.js (primary, secondary, accent schemes)
+
+### Build Process
+1. **TypeScript Compilation**: Converts TSX components to JS
+2. **Tailwind Processing**: Processes and optimizes CSS utilities
+3. **Webpack Bundling**: Creates optimized bundles with hot reload support
+4. **Theme Packaging**: Copies files with exact default theme structure
+5. **Validation**: Ensures all required components and structure exist
+
+## Configuration Files
+
+### Key Config Files
+- `theme.config.json` - Theme metadata, features, color schemes, typography
+- `tailwind.config.js` - Tailwind customization (colors, fonts, animations, plugins)
+- `postcss.config.js` - PostCSS processing for Tailwind
+- `webpack.config.js` - Build configuration with TypeScript, CSS processing
+- `tsconfig.json` - TypeScript compiler configuration
+
+### Webpack Aliases
+```javascript
+'@theme': 'src/themes/custom',
+'@components': 'src/themes/custom',
+'@styles': 'src/themes/custom',
+'@config': 'src/themes/custom/config',
+'@assets': 'src/themes/custom/assets'
+```
+
+## Component Patterns
+
+### Tailwind Usage Examples
+```tsx
+// Product Card with Tailwind
+<div className="bg-white rounded-lg shadow-soft border border-gray-200 hover:shadow-medium transition-shadow">
+  <div className="aspect-product bg-gray-100">
+    <img className="w-full h-full object-cover" />
+  </div>
+  <div className="p-4">
+    <button className="btn btn-primary w-full mt-4">Add to Cart</button>
+  </div>
+</div>
+```
+
+### Custom Component Classes (in styles.css)
+```css
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-6 rounded-lg hover:shadow-lg transform hover:-translate-y-1 transition-all duration-200;
+  }
+}
+```
+
+## Testing & Validation
+
+### Preview Environment
+- Mock data in `preview/mock-data/` for testing components
+- Sample pages in `preview/pages/` showing component usage
+- Hot reload development server for instant feedback
+
+### Validation Process
+- `npm run validate` checks component structure, exports, and required files
+- Build validation ensures TypeScript compilation success
+- Theme structure validation confirms compatibility with default theme
+
+## Deployment Requirements
+
+### Pre-deployment Checklist
+1. All components maintain same APIs as default theme
+2. Required directories exist: auth/, cart/, checkout/, home/, store-locator/
+3. Essential files present: index.ts, styles.css
+4. Build succeeds without errors: `npm run build`
+5. Validation passes: `npm run validate`
+6. Package creation successful: `npm run package`
+
+### Output Structure
+Built theme in `dist/theme/` maintains exact file structure as original theme:
+- Same component file names and paths
+- Same export patterns and interfaces
+- Compiled and optimized CSS and JS
+- Theme configuration and metadata
+
+## Development Best Practices
+
+### Code Standards
+- Follow existing TypeScript interfaces and component patterns
+- Use Tailwind utility classes over custom CSS when possible
+- Maintain responsive design with Tailwind breakpoint prefixes
+- Keep component props compatible with default theme APIs
+
+### Performance Considerations
+- Tailwind's PurgeCSS automatically removes unused styles
+- Webpack code splitting for optimal bundle sizes
+- Image and asset optimization through webpack loaders
+- CSS minification in production builds
+
+## Common Tasks
+
+### Adding New Colors
+Edit `tailwind.config.js` theme.extend.colors section
+
+### Creating Custom Components
+Add CSS classes in `@layer components` in `styles.css`
+
+### Modifying Existing Components
+Edit files in `src/themes/custom/` while maintaining original APIs
+
+### Adding Assets
+Place in `src/themes/custom/assets/` - automatically copied to dist
+
+### Preview Changes
+Use `npm run preview` for hot-reload development environment
+
+## Technology Stack
+- **Framework**: React 18 with TypeScript
+- **Styling**: Tailwind CSS with PostCSS
+- **Build**: Webpack 5 with TypeScript compilation
+- **State**: Zustand for state management
+- **HTTP**: Axios for API calls
+- **Forms**: React Hook Form
+- **Animation**: Framer Motion
+- **UI Components**: React Icons, Swiper carousel

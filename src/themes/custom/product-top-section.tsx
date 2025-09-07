@@ -2,12 +2,15 @@
 // PRODUCT TOP SECTION PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import Image from "next/image";
-import { getS3ImageUrl } from "@/lib/utils";
-import { placeholderImage } from "@/lib/constant";
-import { ProductTopSectionProps } from "@/types/single-prodduct";
-import { ProductDetailsSkus } from "@/types/product";
-import AnimatedButton from "@/components/ui/AnimatedButton";
+import {
+	Image,
+	getS3ImageUrl,
+	placeholderImage,
+	ProductTopSectionProps,
+	ProductDetailsSkus,
+	useFormatters,
+	AnimatedButton,
+} from "../imports";
 
 // Breadcrumb Component
 const Breadcrumb = ({ items }: { items: Array<{ name: string; link: string }> }) => (
@@ -103,18 +106,22 @@ const ImageGallery = ({
 );
 
 // Price Display Component
-const PriceDisplay = ({ prices }: { prices: { price: number; previousPrice: number } }) => (
-	<div className="flex items-center gap-3 mb-4">
-		<span className="text-3xl font-bold text-gray-900">
-			৳{prices.price.toLocaleString()}
-		</span>
-		{prices.previousPrice > prices.price && (
-			<span className="text-xl text-gray-500 line-through">
-				৳{prices.previousPrice.toLocaleString()}
+const PriceDisplay = ({ prices }: { prices: { price: number; previousPrice: number } }) => {
+	const { currency } = useFormatters();
+	
+	return (
+		<div className="flex items-center gap-3 mb-4">
+			<span className="text-3xl font-bold text-gray-900">
+				{currency(prices.price)}
 			</span>
-		)}
-	</div>
-);
+			{prices.previousPrice > prices.price && (
+				<span className="text-xl text-gray-500 line-through">
+					{currency(prices.previousPrice)}
+				</span>
+			)}
+		</div>
+	);
+};
 
 // Attribute Selection Component
 const AttributeSelection = ({

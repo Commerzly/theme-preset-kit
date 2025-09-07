@@ -2,11 +2,13 @@
 // FILTER PRODUCTS PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import ProductRowSlider from "@/components/product/products-slider";
-import SectionHeaderFilterContainer from "@/containers/section-header-filter-container";
-import { getPageRoute } from "@/lib/utils";
-import ProductActionService from "@/services/ProductActionService";
-import { FilterProductsProps } from "@/types/filter-products";
+import {
+	ProductRowSlider,
+	SectionHeaderFilterContainer,
+	getPageRoute,
+	ProductActionService,
+	FilterProductsProps,
+} from "../imports";
 
 // Loading Component
 const FilterProductsLoading = () => (

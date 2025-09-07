@@ -1,9 +1,11 @@
 "use client";
 
 // themes/default/order-confirmation-page.tsx
-import { OrderItem } from "@/types/order";
-import { CartItem } from "@/types/api-types";
-import Image from "next/image";
+import {
+	OrderItem,
+	CartItem,
+	Image,
+} from "../imports";
 
 // Order Status Badge Component
 const OrderStatusBadge = ({ status }: { status: string }) => {

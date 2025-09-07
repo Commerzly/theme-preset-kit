@@ -2,9 +2,11 @@
 // SINGLE PRODUCT PAGE PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import ProductTopContainer from "@/containers/product-top-container";
-import ProductDescriptionContainer from "@/containers/product-description-container";
-import { SingleProductPageProps } from "@/types/single-prodduct";
+import {
+	ProductTopContainer,
+	ProductDescriptionContainer,
+	SingleProductPageProps,
+} from "../imports";
 
 // Page Loading Component
 const PageLoading = () => (

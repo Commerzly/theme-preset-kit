@@ -1,9 +1,12 @@
 // themes/default/user-layout.tsx
 'use client';
 
-import { useState } from 'react';
-import { UserLayoutProps, UserNavItem } from '@/types/user';
-import Image from 'next/image';
+import {
+	useState,
+	UserLayoutProps,
+	UserNavItem,
+	Image,
+} from '../imports';
 
 // User Navigation Sidebar
 const UserSidebar = ({ 

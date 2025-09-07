@@ -1,8 +1,10 @@
 "use client";
 
 // themes/default/cart-page.tsx
-import { CartItem } from "@/types/api-types";
-import Image from "next/image";
+import {
+	CartItem,
+	Image,
+} from "../imports";
 
 // Cart Item Component
 const CartItemCard = ({

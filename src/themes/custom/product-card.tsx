@@ -2,11 +2,15 @@
 // PRODUCT CARD PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import { useProductData } from "@/hooks/useProductData";
-import { getS3ImageUrl } from "@/lib/utils";
-import { ProductCardProps } from "@/types/product";
-import Image from "next/image";
-import AnimatedButton from "@/components/ui/AnimatedButton";
+import {
+	useProductData,
+	useFormatters,
+	getS3ImageUrl,
+	placeholderImage,
+	ProductCardProps,
+	Image,
+	AnimatedButton,
+} from "../imports";
 
 // Main ProductCard Component
 const ProductCard = ({
@@ -36,6 +40,7 @@ const ProductCard = ({
 	onClose,
 }: ProductCardProps) => {
 	const { convertNameChar, getImageArray } = useProductData();
+	const { currency } = useFormatters();
 
 	const cardWidth = settings?.cardWidth || 500;
 	const cardHeight = settings?.cardHeight || 500;
@@ -67,7 +72,7 @@ const ProductCard = ({
 							getImageArray(product.thumbnail)[0] || "",
 							"MEDIA",
 							type === "full" ? "lg" : "md"
-						)}
+						) || placeholderImage}
 						alt={product.name}
 						blurDataURL="https://www.unfe.org/wp-content/uploads/2019/04/SM-placeholder.png"
 						placeholder="blur"
@@ -123,7 +128,7 @@ const ProductCard = ({
 										<Image
 											src={getS3ImageUrl(
 												product.brandLogo
-											)}
+											) || placeholderImage}
 											alt="brand"
 											layout="fill"
 											objectFit="contain"
@@ -393,7 +398,7 @@ const CardPriceTag = ({
 	reverse?: boolean;
 	size?: "md" | "lg";
 }) => {
-	const { numberWithCommas } = useProductData();
+	const { currency } = useFormatters();
 
 	const priceTagClasses = `flex items-center justify-center gap-x-2 flex-wrap ${
 		reverse ? "flex-row-reverse justify-end" : ""
@@ -409,12 +414,12 @@ const CardPriceTag = ({
 
 	return (
 		<p className={priceTagClasses}>
-			<span className={priceClasses}>Tk. {numberWithCommas(price)}</span>
+			<span className={priceClasses}>{currency(price)}</span>
 
 			{!!previousPrice && previousPrice > price && (
 				<span className={prePriceClasses}>
 					<span className="absolute top-1/2 left-0 w-full h-[1px] bg-gray-500"></span>
-					Tk. {numberWithCommas(previousPrice)}
+					{currency(previousPrice)}
 				</span>
 			)}
 

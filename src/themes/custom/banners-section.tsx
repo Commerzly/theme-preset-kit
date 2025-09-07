@@ -2,9 +2,12 @@
 // BANNERS SECTION PRESENTATION COMPONENT (Pure UI - Themeable)
 // =============================================================================
 
-import Image from "next/image";
-import { getS3ImageUrl } from "src/lib/utils";
-import { BannerCardProps, ShowBannersSectionProps } from "src/types/banner";
+import {
+	getS3ImageUrl,
+	BannerCardProps,
+	ShowBannersSectionProps,
+	Image,
+} from "../imports";
 
 // Banner Card Component
 const BannerCard = ({
@@ -39,7 +42,7 @@ const BannerCard = ({
 	const bannerContent = (
 		<>
 			<Image
-				src={getS3ImageUrl(banner.image) || ""}
+				src={getS3ImageUrl(banner.image)}
 				alt={banner.link?.hyperLinkText || "Banner"}
 				blurDataURL="https://www.unfe.org/wp-content/uploads/2019/04/SM-placeholder.png"
 				placeholder="blur"

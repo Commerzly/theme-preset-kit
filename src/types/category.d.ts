@@ -60,11 +60,19 @@ export interface CategoryPageProps {
 	// Data
 	category: CategoryItem;
 	products: any[];
+	subcategories?: CategoryItem[];
 	totalResults: number;
+	totalProducts?: number;
 	currentPage: number;
 	totalPages: number;
 	loading: boolean;
+	productsLoading?: boolean;
+	categoryLoading?: boolean;
 	error: string | null;
+	brands?: any[];
+	attributes?: any[];
+	activeFilters?: any;
+	metaData?: any;
 
 	// Settings
 	settings?: any;
@@ -75,4 +83,6 @@ export interface CategoryPageProps {
 	onFilterChange: (filters: any) => void;
 	onPageChange: (page: number) => void;
 	onSortChange: (sortBy: string) => void;
+	onProductLoadMore?: () => void;
+	onBreadcrumbClick?: (slug: string) => void;
 }

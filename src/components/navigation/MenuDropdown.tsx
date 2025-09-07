@@ -1,5 +1,5 @@
 import React from 'react';
-import { MenuItem } from '@/types/header';
+import { MenuItem } from '../../types/header';
 
 interface MenuDropdownProps {
   menuItems: MenuItem[];

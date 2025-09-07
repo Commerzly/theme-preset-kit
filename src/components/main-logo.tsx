@@ -1,7 +1,7 @@
 "use client";
 
 import { CSSProperties } from "react";
-import { getS3ImageUrl } from "@/lib/utils";
+import { getS3ImageUrl } from "../lib/utils";
 
 interface Props {
 	className?: string;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { MenuItem, User } from '@/types/header';
+import { MenuItem, User } from '../../types/header';
 
 interface MobileDrawerProps {
   isOpen: boolean;

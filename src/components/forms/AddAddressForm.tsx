@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { AddressRequestBody } from '@/types/api-types';
+import { AddressItem } from '../../types/api-types';
+
+// Use AddressItem instead of AddressRequestBody for simplicity
+type AddressRequestBody = AddressItem;
 
 interface AddAddressFormProps {
   onSubmit: (formData: AddressRequestBody) => Promise<void>;
@@ -16,7 +19,7 @@ export const AddAddressForm: React.FC<AddAddressFormProps> = ({
   showSaveOption = true,
   initialData = {}
 }) => {
-  const [formData, setFormData] = useState<AddressRequestBody>({
+  const [formData, setFormData] = useState<Partial<AddressRequestBody>>({
     name: initialData.name || '',
     phone: initialData.phone || '',
     email: initialData.email || '',
@@ -35,17 +38,17 @@ export const AddAddressForm: React.FC<AddAddressFormProps> = ({
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
 
-    if (!formData.name.trim()) {
+    if (!formData.name?.trim()) {
       newErrors.name = 'Name is required';
     }
 
-    if (!formData.phone.trim()) {
+    if (!formData.phone?.trim()) {
       newErrors.phone = 'Phone number is required';
     } else if (!/^\+?[\d\s-()]+$/.test(formData.phone)) {
       newErrors.phone = 'Please enter a valid phone number';
     }
 
-    if (!formData.address.trim()) {
+    if (!formData.address?.trim()) {
       newErrors.address = 'Address is required';
     }
 
@@ -66,7 +69,7 @@ export const AddAddressForm: React.FC<AddAddressFormProps> = ({
 
     setLoading(true);
     try {
-      await onSubmit(formData);
+      await onSubmit(formData as AddressRequestBody);
     } catch (error) {
       console.error('Error submitting address:', error);
     } finally {

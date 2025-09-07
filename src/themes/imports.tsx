@@ -24,7 +24,8 @@ export type { ProductCardProps, ProductItem, ProductItemV2, ProductDetailsSkus }
 export type { BannerCardProps, ShowBannersSectionProps } from '../types/banner';
 export type { AllCategoriesSectionProps, CategoryCardProps, CategoryItem, CategoryPageProps } from '../types/category';
 export type { CartItem, AddressItem, OrderItem as ApiOrderItem } from '../types/api-types';
-export type { PaymentType, PaymentGateway, CheckoutFormData, OrderItem } from '../types/order';
+export type { PaymentGateway, CheckoutFormData, OrderItem } from '../types/order';
+export { PaymentType } from '../types/order';
 export type { LoginFormData } from '../types/auth';
 export type { RegisterFormData } from '../types/auth';
 export type { BlogDetailProps, BlogItem, BlogSectionProps, BlogCardProps, BlogWidgetProps, NumberedPaginationProps } from '../types/blog';
@@ -99,6 +100,7 @@ const ProductActionService = {
 	addToCart: () => console.log('Add to cart'),
 	addToWishlist: () => console.log('Add to wishlist'),
 	buyNow: () => console.log('Buy now'),
+	product: null, // Mock product property
 };
 
 export { ProductCardContainer };
@@ -108,13 +110,62 @@ export { ProductDescriptionContainer };
 export { ProductActionService };
 
 // Container Types (simplified for theme preview)
-export type Banner = { id: number; title: string; image: string; };
-export type Product = { id: number; name: string; slug: string; thumbnail: string; };
-export type Category = { id: number; name: string; slug: string; };
-export type OrderConfirmationOrderItem = { id: number; name: string; quantity: number; price: number; };
+export type Banner = { id: number; title: string; image: string; description?: string; cta?: string; };
+export type Product = { 
+  id: number; 
+  name: string; 
+  slug: string; 
+  thumbnail: string; 
+  image?: string;
+  price?: number;
+  originalPrice?: number;
+  discount?: number;
+  rating?: number;
+  reviewCount?: number;
+  isNew?: boolean;
+  isOnSale?: boolean;
+};
+export type Category = { id: number; name: string; slug: string; image?: string; productCount?: number; };
+export type OrderConfirmationOrderItem = { 
+  id: number; 
+  name: string; 
+  quantity: number; 
+  price: number; 
+  orderNumber?: string;
+  createdAt?: string;
+  status?: string;
+  paymentStatus?: string;
+  totalAmount?: number;
+  shippingAddress?: any;
+  billingAddress?: any;
+  paymentMethod?: string;
+  trackingNumber?: string;
+  estimatedDelivery?: string;
+};
 export type PreOrderProduct = Product & { preOrderPrice?: number; };
 export type PreOrderFormData = { name: string; phone: string; email: string; };
 export type PreOrderFormErrors = Partial<PreOrderFormData>;
-export type RequestOrderFormData = { productName: string; quantity: number; notes?: string; };
+export type RequestOrderFormData = { 
+  productName: string; 
+  quantity: number; 
+  notes?: string; 
+  phone?: string;
+  address?: string;
+  message?: string;
+  targetPrice?: number;
+  customerName?: string;
+  email?: string;
+};
 export type RequestOrderFormErrors = Partial<RequestOrderFormData>;
-export type Store = { id: number; name: string; address: string; phone: string; };
+export type Store = { 
+  id: number; 
+  name: string; 
+  address: string; 
+  phone: string; 
+  email?: string;
+  openTime?: string;
+  images?: string[];
+  lat?: number;
+  lng?: number;
+  description?: string;
+};

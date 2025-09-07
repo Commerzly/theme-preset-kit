@@ -2,11 +2,13 @@
 import { AddressItem } from './api-types';
 import { CartItem } from './api-types';
 
-export enum PaymentType {
-  ONLINE = "ONLINE",
-  COD = "COD", 
-  CARD = "CARD"
-}
+export const PaymentType = {
+  ONLINE: "ONLINE",
+  COD: "COD", 
+  CARD: "CARD"
+} as const;
+
+export type PaymentType = typeof PaymentType[keyof typeof PaymentType];
 
 export enum OrderStatus {
   PENDING = "pending",

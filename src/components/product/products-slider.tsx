@@ -3,8 +3,8 @@
 // =============================================================================
 
 import React, { useMemo } from 'react';
-import { ProductRowSliderProps } from "@/types/product-slider";
-import { useWindowSize } from "@/hooks/useWindowSize";
+import { ProductRowSliderProps } from "../../types/product-slider";
+import { useWindowSize } from "../../hooks/useWindowSize";
 import Carousel from "../embla-carousel";
 import ProductRowSkeleton from "./product-row-skeleton";
 

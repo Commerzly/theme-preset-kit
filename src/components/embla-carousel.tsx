@@ -1,16 +1,11 @@
 // =============================================================================
-// EMBLA CAROUSEL COMPONENT (Reusable)
+// SIMPLE CAROUSEL COMPONENT (Theme Preview)
 // =============================================================================
 
 "use client";
 
-import { CarouselOptions, CarouselProps } from "@/types/carousel";
-import type { EmblaOptionsType } from "embla-carousel";
-import Autoplay from "embla-carousel-autoplay";
-import type { UseEmblaCarouselType } from "embla-carousel-react";
-import useEmblaCarousel from "embla-carousel-react";
-import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
+import { CarouselOptions, CarouselProps } from "../types/carousel";
 
 // Navigation Button Component
 const CarouselButton = ({
@@ -113,18 +108,18 @@ const useResponsiveOptions = (
 
 		return {
 			slidesPerView:
-				activeBreakpoint?.config.slidesPerView ||
+				(activeBreakpoint?.config as any)?.slidesPerView ||
 				options.slidesPerView ||
 				1,
 			spaceBetween:
-				activeBreakpoint?.config.spaceBetween ||
+				(activeBreakpoint?.config as any)?.spaceBetween ||
 				options.spaceBetween ||
 				0,
 		};
 	}, [options, windowWidth]);
 };
 
-// Main Carousel Component
+// Main Carousel Component (Simplified for Theme Preview)
 const Carousel: React.FC<CarouselProps> = ({
 	children,
 	options = {},
@@ -135,13 +130,6 @@ const Carousel: React.FC<CarouselProps> = ({
 }) => {
 	const {
 		loop = false,
-		autoplay = false,
-		dragFree = false,
-		containScroll = "trimSnaps",
-		align = "start",
-		skipSnaps = false,
-		direction = "ltr",
-		grid,
 		pagination,
 		navigation,
 	} = options;
@@ -152,133 +140,38 @@ const Carousel: React.FC<CarouselProps> = ({
 		windowWidth
 	);
 
-	// Prepare Embla options
-	const emblaOptions: EmblaOptionsType = {
-		loop,
-		dragFree,
-		containScroll,
-		align,
-		skipSnaps,
-		direction,
-	};
-
-	// Prepare plugins with error handling
-	const plugins = [];
-	try {
-		if (autoplay) {
-			const autoplayOptions =
-				typeof autoplay === "object" ? autoplay : {};
-			plugins.push(
-				Autoplay({
-					delay: autoplayOptions.delay || 4000,
-					stopOnInteraction:
-						autoplayOptions.stopOnInteraction !== false,
-					stopOnMouseEnter:
-						autoplayOptions.stopOnMouseEnter !== false,
-				})
-			);
-		}
-		plugins.push(WheelGesturesPlugin());
-	} catch (error) {
-		console.warn("Failed to initialize carousel plugins:", error);
-	}
-
-	const [emblaRef, emblaApi] = useEmblaCarousel(emblaOptions, plugins);
-	const [canScrollPrev, setCanScrollPrev] = useState(false);
-	const [canScrollNext, setCanScrollNext] = useState(false);
 	const [selectedIndex, setSelectedIndex] = useState(0);
-	const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
-
-	// Process children for grid layout
-	const processedChildren = React.useMemo(() => {
-		if (!grid || grid.rows <= 1) {
-			return children;
-		}
-
-		const { rows, fill = "row" } = grid;
-		const processedSlides = [];
-
-		if (fill === "row") {
-			// Fill by rows: [1,2,3], [4,5,6], [7,8,9]
-			for (let i = 0; i < children.length; i += rows) {
-				const slideItems = children.slice(i, i + rows);
-				processedSlides.push(
-					<div key={i} className="flex flex-col gap-4">
-						{slideItems}
-					</div>
-				);
-			}
-		} else {
-			// Fill by columns: [1,4,7], [2,5,8], [3,6,9]
-			const itemsPerSlide = Math.ceil(children.length / slidesPerView);
-			for (let slideIndex = 0; slideIndex < slidesPerView; slideIndex++) {
-				const slideItems = [];
-				for (let row = 0; row < rows; row++) {
-					const itemIndex = slideIndex * rows + row;
-					if (itemIndex < children.length) {
-						slideItems.push(children[itemIndex]);
-					}
-				}
-				if (slideItems.length > 0) {
-					processedSlides.push(
-						<div key={slideIndex} className="flex flex-col gap-4">
-							{slideItems}
-						</div>
-					);
-				}
-			}
-		}
-
-		return processedSlides;
-	}, [children, grid, slidesPerView]);
-
-	const onSelect = useCallback((emblaApi: UseEmblaCarouselType[1]) => {
-		if (!emblaApi) return;
-
-		setSelectedIndex(emblaApi.selectedScrollSnap());
-		setCanScrollPrev(emblaApi.canScrollPrev());
-		setCanScrollNext(emblaApi.canScrollNext());
-	}, []);
-
-	const onInit = useCallback((emblaApi: UseEmblaCarouselType[1]) => {
-		if (!emblaApi) return;
-
-		setScrollSnaps(emblaApi.scrollSnapList());
-	}, []);
+	const totalSlides = React.Children.count(children);
+	const maxIndex = Math.max(0, totalSlides - slidesPerView);
+	
+	const canScrollPrev = selectedIndex > 0;
+	const canScrollNext = selectedIndex < maxIndex;
 
 	const scrollPrev = useCallback(() => {
-		if (emblaApi) emblaApi.scrollPrev();
-	}, [emblaApi]);
+		setSelectedIndex(prev => Math.max(0, prev - 1));
+	}, []);
 
 	const scrollNext = useCallback(() => {
-		if (emblaApi) emblaApi.scrollNext();
-	}, [emblaApi]);
+		setSelectedIndex(prev => Math.min(maxIndex, prev + 1));
+	}, [maxIndex]);
 
 	const scrollTo = useCallback(
 		(index: number) => {
-			if (emblaApi) emblaApi.scrollTo(index);
+			setSelectedIndex(Math.max(0, Math.min(maxIndex, index)));
 		},
-		[emblaApi]
+		[maxIndex]
 	);
 
-	useEffect(() => {
-		if (!emblaApi) return;
-
-		onInit(emblaApi);
-		onSelect(emblaApi);
-		emblaApi.on("reInit", onInit);
-		emblaApi.on("reInit", onSelect);
-		emblaApi.on("select", onSelect);
-	}, [emblaApi, onInit, onSelect]);
-
 	// Generate container styles
-	const containerStyle = {
+	const containerStyle: React.CSSProperties = {
+		transform: `translateX(-${(selectedIndex * 100) / slidesPerView}%)`,
+		transition: 'transform 0.3s ease',
 		marginLeft: spaceBetween ? `-${spaceBetween / 2}px` : undefined,
 		marginRight: spaceBetween ? `-${spaceBetween / 2}px` : undefined,
 	};
 
 	// Generate slide styles
-	const slideStyle = {
+	const slideStyle: React.CSSProperties = {
 		flex: `0 0 ${100 / slidesPerView}%`,
 		paddingLeft: spaceBetween ? `${spaceBetween / 2}px` : undefined,
 		paddingRight: spaceBetween ? `${spaceBetween / 2}px` : undefined,
@@ -287,10 +180,9 @@ const Carousel: React.FC<CarouselProps> = ({
 	return (
 		<div className={`carousel-container relative ${className}`}>
 			<div
-				className={`carousel-viewport overflow-hidden ${containerClassName}`}
-				ref={emblaRef}>
+				className={`carousel-viewport overflow-hidden ${containerClassName}`}>
 				<div className="carousel-slides flex" style={containerStyle}>
-					{processedChildren.map((child, index) => (
+					{React.Children.map(children, (child, index) => (
 						<div
 							key={index}
 							className={`carousel-slide min-w-0 ${slideClassName}`}
@@ -302,7 +194,7 @@ const Carousel: React.FC<CarouselProps> = ({
 			</div>
 
 			{/* Navigation */}
-			{navigation?.enabled && !navigation.hideOnSingleSlide && (
+			{navigation?.enabled && !navigation.hideOnSingleSlide && totalSlides > slidesPerView && (
 				<>
 					<CarouselButton
 						enabled={canScrollPrev}
@@ -318,9 +210,9 @@ const Carousel: React.FC<CarouselProps> = ({
 			)}
 
 			{/* Pagination */}
-			{pagination?.clickable && !pagination.hideOnSingleSlide && (
+			{pagination?.clickable && !pagination.hideOnSingleSlide && totalSlides > slidesPerView && (
 				<CarouselPagination
-					slides={scrollSnaps}
+					slides={Array.from({ length: maxIndex + 1 }, (_, i) => i)}
 					selectedIndex={selectedIndex}
 					onDotClick={scrollTo}
 				/>

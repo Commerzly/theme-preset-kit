@@ -1,5 +1,5 @@
 import React from 'react';
-import { User } from '@/types/header';
+import { User } from '../../types/header';
 
 interface UserDropdownProps {
   user?: User | null;

@@ -1,4 +1,4 @@
-import { MediaSize, S3BucketTypes } from "@/types/media";
+import { MediaSize, S3BucketTypes } from "../types/media";
 import { envs, placeholderImage } from "./constant";
 
 // Helper function to get page route - you'd implement this based on your routing logic

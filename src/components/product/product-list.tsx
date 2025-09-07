@@ -3,7 +3,7 @@
 // =============================================================================
 
 import React from 'react';
-import { ProductListProps } from "@/types/product-slider";
+import { ProductListProps } from "../../types/product-slider";
 
 // Mock ProductCardContainer for theme preview
 const ProductCardContainer = ({ productV1, productV2, type, settings, ...props }: any) => (

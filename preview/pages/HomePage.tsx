@@ -29,19 +29,19 @@ export const HomePage: React.FC = () => {
 
   const mockHeroImages = [
     {
-      image: 'https://via.placeholder.com/1200x400/3b82f6/ffffff?text=Summer+Collection+2024',
+      image: 'https://placehold.co/1200x400/3b82f6/ffffff?text=Summer+Collection+2024',
       title: 'Summer Collection 2024',
       description: 'Discover the latest trends and exclusive deals',
       link: { url: '/products', urlType: 'custom', hyperLinkText: 'Shop Now' }
     },
     {
-      image: 'https://via.placeholder.com/1200x400/10b981/ffffff?text=New+Arrivals',
+      image: 'https://placehold.co/1200x400/10b981/ffffff?text=New+Arrivals',
       title: 'New Arrivals',
       description: 'Fresh products just landed in our store',
       link: { url: '/new-arrivals', urlType: 'custom', hyperLinkText: 'Explore' }
     },
     {
-      image: 'https://via.placeholder.com/1200x400/f59e0b/ffffff?text=Free+Shipping',
+      image: 'https://placehold.co/1200x400/f59e0b/ffffff?text=Free+Shipping',
       title: 'Free Shipping Weekend',
       description: 'Free delivery on all orders this weekend',
       link: { url: '/free-shipping', urlType: 'custom', hyperLinkText: 'Learn More' }
@@ -50,25 +50,25 @@ export const HomePage: React.FC = () => {
 
   const mockBanners = [
     {
-      image: 'https://via.placeholder.com/400x200/ef4444/ffffff?text=Flash+Sale',
+      image: 'https://placehold.co/400x200/ef4444/ffffff?text=Flash+Sale',
       title: 'Flash Sale',
       description: 'Up to 70% off selected items',
       link: { url: '/flash-sale', urlType: 'custom', hyperLinkText: 'Shop Sale' }
     },
     {
-      image: 'https://via.placeholder.com/400x200/8b5cf6/ffffff?text=Premium+Collection',
+      image: 'https://placehold.co/400x200/8b5cf6/ffffff?text=Premium+Collection',
       title: 'Premium Collection',
       description: 'Luxury products for discerning customers',
       link: { url: '/premium', urlType: 'custom', hyperLinkText: 'View Collection' }
     },
     {
-      image: 'https://via.placeholder.com/400x200/06b6d4/ffffff?text=Tech+Gadgets',
+      image: 'https://placehold.co/400x200/06b6d4/ffffff?text=Tech+Gadgets',
       title: 'Tech Gadgets',
       description: 'Latest technology at great prices',
       link: { url: '/tech', urlType: 'custom', hyperLinkText: 'Browse Tech' }
     },
     {
-      image: 'https://via.placeholder.com/400x200/84cc16/ffffff?text=Eco+Friendly',
+      image: 'https://placehold.co/400x200/84cc16/ffffff?text=Eco+Friendly',
       title: 'Eco Friendly',
       description: 'Sustainable products for a better world',
       link: { url: '/eco', urlType: 'custom', hyperLinkText: 'Go Green' }
@@ -96,7 +96,7 @@ export const HomePage: React.FC = () => {
         ]}
         shopData={{ 
           name: 'Theme Preview Store', 
-          logo: 'https://via.placeholder.com/150x50/3b82f6/ffffff?text=LOGO' 
+          logo: 'https://placehold.co/150x50/3b82f6/ffffff?text=LOGO' 
         }}
         user={mockUser}
         isLoggedIn={true}
@@ -208,7 +208,7 @@ export const HomePage: React.FC = () => {
             products={mockProducts.slice(8, 12)}
             loading={false}
             error={null}
-            featuredImage="https://via.placeholder.com/500x300/10b981/ffffff?text=Popular+Products+Featured+Image"
+            featuredImage="https://placehold.co/500x300/10b981/ffffff?text=Popular+Products+Featured+Image"
             featuredImageUrl={{ 
               url: '/popular', 
               urlType: 'custom', 
@@ -261,7 +261,7 @@ export const HomePage: React.FC = () => {
                 id: 1,
                 title: 'How to Choose the Perfect Product',
                 excerpt: 'A comprehensive guide to finding exactly what you need',
-                featuredImage: 'https://via.placeholder.com/300x200/3b82f6/ffffff?text=Blog+1',
+                featuredImage: 'https://placehold.co/300x200/3b82f6/ffffff?text=Blog+1',
                 slug: 'choose-perfect-product',
                 publishedAt: '2024-01-15',
                 createdAt: '2024-01-15',
@@ -276,7 +276,7 @@ export const HomePage: React.FC = () => {
                 id: 2,
                 title: 'Styling Tips for Every Season',
                 excerpt: 'Stay fashionable year-round with these expert tips',
-                featuredImage: 'https://via.placeholder.com/300x200/10b981/ffffff?text=Blog+2',
+                featuredImage: 'https://placehold.co/300x200/10b981/ffffff?text=Blog+2',
                 slug: 'styling-tips-every-season',
                 publishedAt: '2024-01-12',
                 createdAt: '2024-01-12',
@@ -291,7 +291,7 @@ export const HomePage: React.FC = () => {
                 id: 3,
                 title: 'Care and Maintenance Guide',
                 excerpt: 'Keep your products looking new with proper care',
-                featuredImage: 'https://via.placeholder.com/300x200/f59e0b/ffffff?text=Blog+3',
+                featuredImage: 'https://placehold.co/300x200/f59e0b/ffffff?text=Blog+3',
                 slug: 'care-maintenance-guide',
                 publishedAt: '2024-01-10',
                 createdAt: '2024-01-10',

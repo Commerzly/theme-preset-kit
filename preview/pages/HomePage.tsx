@@ -261,39 +261,75 @@ export const HomePage: React.FC = () => {
                 id: 1,
                 title: 'How to Choose the Perfect Product',
                 excerpt: 'A comprehensive guide to finding exactly what you need',
-                image: 'https://via.placeholder.com/300x200/3b82f6/ffffff?text=Blog+1',
+                featuredImage: 'https://via.placeholder.com/300x200/3b82f6/ffffff?text=Blog+1',
                 slug: 'choose-perfect-product',
                 publishedAt: '2024-01-15',
+                createdAt: '2024-01-15',
+                updatedAt: '2024-01-15',
+                authorId: 1,
                 author: { id: 1, name: 'Product Team', avatar: '' },
+                categories: [{ id: 1, name: 'Product Guide', slug: 'product-guide' }],
+                tags: [{ id: 1, name: 'Guide', slug: 'guide' }, { id: 2, name: 'Tips', slug: 'tips' }],
                 readTime: 5
               },
               {
                 id: 2,
                 title: 'Styling Tips for Every Season',
                 excerpt: 'Stay fashionable year-round with these expert tips',
-                image: 'https://via.placeholder.com/300x200/10b981/ffffff?text=Blog+2',
+                featuredImage: 'https://via.placeholder.com/300x200/10b981/ffffff?text=Blog+2',
                 slug: 'styling-tips-every-season',
                 publishedAt: '2024-01-12',
+                createdAt: '2024-01-12',
+                updatedAt: '2024-01-12',
+                authorId: 2,
                 author: { id: 2, name: 'Style Team', avatar: '' },
+                categories: [{ id: 2, name: 'Fashion', slug: 'fashion' }],
+                tags: [{ id: 3, name: 'Style', slug: 'style' }, { id: 4, name: 'Fashion', slug: 'fashion' }],
                 readTime: 7
               },
               {
                 id: 3,
                 title: 'Care and Maintenance Guide',
                 excerpt: 'Keep your products looking new with proper care',
-                image: 'https://via.placeholder.com/300x200/f59e0b/ffffff?text=Blog+3',
+                featuredImage: 'https://via.placeholder.com/300x200/f59e0b/ffffff?text=Blog+3',
                 slug: 'care-maintenance-guide',
                 publishedAt: '2024-01-10',
+                createdAt: '2024-01-10',
+                updatedAt: '2024-01-10',
+                authorId: 3,
                 author: { id: 3, name: 'Care Team', avatar: '' },
+                categories: [{ id: 3, name: 'Care', slug: 'care' }],
+                tags: [{ id: 5, name: 'Maintenance', slug: 'maintenance' }, { id: 6, name: 'Care', slug: 'care' }],
                 readTime: 4
               }
             ]}
+            pagination={{
+              currentPage: 1,
+              totalPages: 1,
+              totalPosts: 3,
+              hasMore: false
+            }}
+            config={{
+              sectionTitle: 'Latest Blog Posts',
+              blogSelection: 'all',
+              pagination: 'pages',
+              layout: 'container'
+            }}
             loading={false}
+            loadingMore={false}
             error={null}
-            settings={mockSettings}
-            sectionHeader={{ title: 'From Our Blog', showViewAll: true }}
-            onBlogClick={(slug) => console.log('Blog clicked:', slug)}
-            onViewAllClick={() => console.log('View all blogs')}
+            layoutClasses="container mx-auto px-4"
+            pageNumbers={[1]}
+            onPageChange={(page) => console.log('Page changed:', page)}
+            onLoadMore={() => console.log('Load more blogs')}
+            onBlogClick={(blog) => console.log('Blog clicked:', blog)}
+            onCategoryClick={(category) => console.log('Category clicked:', category)}
+            onTagClick={(tag) => console.log('Tag clicked:', tag)}
+            formatDate={(dateString) => new Date(dateString).toLocaleDateString('en-US', { 
+              year: 'numeric', 
+              month: 'long', 
+              day: 'numeric' 
+            })}
           />
         </div>
       </section>

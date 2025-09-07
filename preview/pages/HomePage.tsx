@@ -4,11 +4,11 @@ import React from 'react';
 import Header from '../../src/themes/custom/header';
 import Footer from '../../src/themes/custom/footer'; 
 import HeroSection from '../../src/themes/custom/hero-section';
-import BannersSection from '../../src/themes/custom/banners-section';
+import ShowBannersSection from '../../src/themes/custom/banners-section';
 import FeaturedProducts from '../../src/themes/custom/featured-products';
 import PopularProducts from '../../src/themes/custom/popular-products';
 import TrendingProducts from '../../src/themes/custom/trending-products';
-import CategorySlider from '../../src/themes/custom/category-slider';
+import { AllCategoriesSection } from '../../src/themes/custom/category-slider';
 import BlogWidget from '../../src/themes/custom/blog-widget';
 
 // Import mock data
@@ -149,13 +149,13 @@ export const HomePage: React.FC = () => {
       <section className="py-12">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-8">Shop by Category</h2>
-          <CategorySlider
+          <AllCategoriesSection
             categories={mockCategories}
             loading={false}
             error={null}
+            sectionHeader={{ title: 'Shop by Category' }}
+            windowWidth={1200}
             settings={mockSettings}
-            containerClasses="container mx-auto"
-            sectionClasses="category-slider"
             onCategoryClick={(slug) => console.log('Category clicked:', slug)}
           />
         </div>
@@ -164,7 +164,7 @@ export const HomePage: React.FC = () => {
       {/* Banners Section */}
       <section className="py-12 bg-white">
         <div className="container mx-auto px-4">
-          <BannersSection
+          <ShowBannersSection
             banners={mockBanners}
             settings={{
               ...mockSettings,
@@ -264,8 +264,8 @@ export const HomePage: React.FC = () => {
                 image: 'https://via.placeholder.com/300x200/3b82f6/ffffff?text=Blog+1',
                 slug: 'choose-perfect-product',
                 publishedAt: '2024-01-15',
-                author: 'Product Team',
-                readTime: '5 min read'
+                author: { id: 1, name: 'Product Team', avatar: '' },
+                readTime: 5
               },
               {
                 id: 2,
@@ -274,8 +274,8 @@ export const HomePage: React.FC = () => {
                 image: 'https://via.placeholder.com/300x200/10b981/ffffff?text=Blog+2',
                 slug: 'styling-tips-every-season',
                 publishedAt: '2024-01-12',
-                author: 'Style Team',
-                readTime: '7 min read'
+                author: { id: 2, name: 'Style Team', avatar: '' },
+                readTime: 7
               },
               {
                 id: 3,
@@ -284,8 +284,8 @@ export const HomePage: React.FC = () => {
                 image: 'https://via.placeholder.com/300x200/f59e0b/ffffff?text=Blog+3',
                 slug: 'care-maintenance-guide',
                 publishedAt: '2024-01-10',
-                author: 'Care Team',
-                readTime: '4 min read'
+                author: { id: 3, name: 'Care Team', avatar: '' },
+                readTime: 4
               }
             ]}
             loading={false}
@@ -300,26 +300,45 @@ export const HomePage: React.FC = () => {
 
       {/* Footer */}
       <Footer
-        menuItems={[
-          { name: 'About Us', url: '/about', submenu: [], type: 'page' },
-          { name: 'Contact', url: '/contact', submenu: [], type: 'page' },
-          { name: 'Shipping Info', url: '/shipping', submenu: [], type: 'page' },
-          { name: 'Returns', url: '/returns', submenu: [], type: 'page' },
-          { name: 'Privacy Policy', url: '/privacy', submenu: [], type: 'page' },
-          { name: 'Terms of Service', url: '/terms', submenu: [], type: 'page' }
-        ]}
-        shopData={{ 
-          name: 'Theme Preview Store',
-          logo: 'https://via.placeholder.com/150x50/3b82f6/ffffff?text=LOGO'
+        contactInfo={{
+          facebook: 'https://facebook.com',
+          twitter: 'https://twitter.com', 
+          instagram: 'https://instagram.com',
+          linkedin: 'https://linkedin.com',
+          phone: '+1-234-567-8900',
+          email: 'info@store.com'
         }}
-        socialLinks={[
-          { platform: 'facebook', url: 'https://facebook.com' },
-          { platform: 'twitter', url: 'https://twitter.com' },
-          { platform: 'instagram', url: 'https://instagram.com' },
-          { platform: 'linkedin', url: 'https://linkedin.com' }
+        footerMenu1={[
+          { name: 'About Us', url: '/about', type: 'page' },
+          { name: 'Contact', url: '/contact', type: 'page' },
+          { name: 'Careers', url: '/careers', type: 'page' }
         ]}
-        onSubscribe={(email) => console.log('Newsletter subscription:', email)}
-        onNavigate={(path) => console.log('Navigate:', path)}
+        footerMenu2={[
+          { name: 'Shipping Info', url: '/shipping', type: 'page' },
+          { name: 'Returns', url: '/returns', type: 'page' },
+          { name: 'Size Guide', url: '/size-guide', type: 'page' }
+        ]}
+        footerMenu3={[
+          { name: 'Privacy Policy', url: '/privacy', type: 'page' },
+          { name: 'Terms of Service', url: '/terms', type: 'page' },
+          { name: 'Cookie Policy', url: '/cookies', type: 'page' }
+        ]}
+        footerSettings={{
+          footerTitle1: 'About',
+          footerTitle2: 'Support',
+          footerTitle3: 'Legal',
+          footerText: 'Your trusted online store for quality products.',
+          bgColor: '#1f2937'
+        }}
+        newsletterEmail=""
+        isSubscribing={false}
+        onSocialLinkClick={(url: string) => console.log('Social link clicked:', url)}
+        onPhoneClick={(phone: string) => console.log('Phone clicked:', phone)}
+        onEmailClick={(email: string) => console.log('Email clicked:', email)}
+        onMenuLinkClick={(type: string, url: string) => console.log('Menu link clicked:', type, url)}
+        onNewsletterEmailChange={(email: string) => console.log('Newsletter email changed:', email)}
+        onNewsletterSubscribe={() => console.log('Newsletter subscribe')}
+        onExternalLinkClick={(url: string) => console.log('External link clicked:', url)}
       />
     </div>
   );

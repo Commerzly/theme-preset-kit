@@ -5,15 +5,15 @@ import { useParams } from 'react-router-dom';
 import Header from '../../src/themes/custom/header';
 import Footer from '../../src/themes/custom/footer';
 import HeroSection from '../../src/themes/custom/hero-section';
-import BannersSection from '../../src/themes/custom/banners-section';
+import ShowBannersSection from '../../src/themes/custom/banners-section';
 import FeaturedProducts from '../../src/themes/custom/featured-products';
 import PopularProducts from '../../src/themes/custom/popular-products';
 import TrendingProducts from '../../src/themes/custom/trending-products';
-import CategorySlider from '../../src/themes/custom/category-slider';
+import { AllCategoriesSection } from '../../src/themes/custom/category-slider';
 import CategoryList from '../../src/themes/custom/category-list';
 import CategoryPage from '../../src/themes/custom/category-page';
 import ProductCard from '../../src/themes/custom/product-card';
-import SingleProduct from '../../src/themes/custom/single-product';
+import SingleProductSection from '../../src/themes/custom/single-product';
 import SingleProductWidget from '../../src/themes/custom/single-product-widget';
 import SingleProductPage from '../../src/themes/custom/single-product-page';
 import ProductTopSection from '../../src/themes/custom/product-top-section';
@@ -21,7 +21,7 @@ import ProductDescriptionSection from '../../src/themes/custom/product-descripti
 import BlogList from '../../src/themes/custom/blog-list';
 import BlogDetail from '../../src/themes/custom/blog-detail';
 import BlogWidget from '../../src/themes/custom/blog-widget';
-import VideoSection from '../../src/themes/custom/video-section';
+import VideoContainer from '../../src/themes/custom/video-section';
 import FilterProducts from '../../src/themes/custom/filter-products';
 import SearchPage from '../../src/themes/custom/search-page';
 import ContentEditorWidget from '../../src/themes/custom/content-editor-widget';
@@ -35,29 +35,29 @@ import CheckoutPage from '../../src/themes/custom/checkout-page';
 import OrderConfirmationPage from '../../src/themes/custom/order-confirmation-page';
 import OrderSummary from '../../src/themes/custom/order-summary';
 
-// Import auth components
-import LoginDesign from '../../src/themes/custom/auth/login-design';
-import RegisterDesign from '../../src/themes/custom/auth/register-design';
+// Import auth components (using named exports)
+import { LoginDesign } from '../../src/themes/custom/auth/login-design';
+import { RegisterDesign } from '../../src/themes/custom/auth/register-design';
 
-// Import cart and checkout components
-import CartDesign from '../../src/themes/custom/cart/cart-design';
-import CheckoutDesign from '../../src/themes/custom/checkout/checkout-design';
-import OrderConfirmationDesign from '../../src/themes/custom/order-confirmation/order-confirmation-design';
+// Import cart and checkout components (using named exports)
+import { CartDesign } from '../../src/themes/custom/cart/cart-design';
+import { CheckoutDesign } from '../../src/themes/custom/checkout/checkout-design';
+import { OrderConfirmationDesign } from '../../src/themes/custom/order-confirmation/order-confirmation-design';
 
 // Import user components
 import UserDashboard from '../../src/themes/custom/user-dashboard';
 import UserProfile from '../../src/themes/custom/user-profile';
 import UserLayout from '../../src/themes/custom/user-layout';
 
-// Import store locator components
-import StoreLocatorDesign from '../../src/themes/custom/store-locator/store-locator-design';
-import StoreDetailDesign from '../../src/themes/custom/store-locator/store-detail-design';
+// Import store locator components (using named exports)
+import { StoreLocatorDesign } from '../../src/themes/custom/store-locator/store-locator-design';
+import { StoreDetailDesign } from '../../src/themes/custom/store-locator/store-detail-design';
 
-// Import special order components  
-import PreOrderDesign from '../../src/themes/custom/pre-order/pre-order-design';
-import RequestOrderDesign from '../../src/themes/custom/request-order/request-order-design';
+// Import special order components (using named exports)
+import { PreOrderDesign } from '../../src/themes/custom/pre-order/pre-order-design';
+import { RequestOrderDesign } from '../../src/themes/custom/request-order/request-order-design';
 
-// Import home design
+// Import page templates (using named exports)
 import { HomeDesign } from '../../src/themes/custom/home/home-design';
 
 // Import mock data
@@ -417,7 +417,7 @@ export const ComponentsPage: React.FC = () => {
 
         case 'banners-section':
           return (
-            <BannersSection
+            <ShowBannersSection
               banners={mockBanners}
               settings={mockSettings}
               isLandingPage={true}
@@ -479,13 +479,13 @@ export const ComponentsPage: React.FC = () => {
 
         case 'category-slider':
           return (
-            <CategorySlider
+            <AllCategoriesSection
               categories={mockCategories}
               loading={false}
               error={null}
+              sectionHeader={{ title: 'Shop by Category' }}
+              windowWidth={1200}
               settings={mockSettings}
-              containerClasses="container mx-auto"
-              sectionClasses="category-slider"
               onCategoryClick={(slug) => console.log('Category clicked:', slug)}
             />
           );

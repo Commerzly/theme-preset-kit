@@ -9,7 +9,9 @@
       "Read(//c/works/bbt/commerzly/store-fronted/src/contexts/**)",
       "Read(//c/works/bbt/commerzly/store-fronted/src/**)",
       "Bash(npm run build:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(npm run preview:*)",
+      "Bash(npx webpack:*)"
     ],
     "deny": [],
     "ask": []

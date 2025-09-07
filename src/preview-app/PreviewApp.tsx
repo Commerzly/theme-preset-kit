@@ -55,11 +55,13 @@ export const PreviewApp: React.FC = () => {
           <div className="nav-section">
             <h3>Components</h3>
             <ul>
-              <li><Link to="/components">All Components</Link></li>
-              <li><Link to="/components/buttons">Buttons</Link></li>
-              <li><Link to="/components/forms">Forms</Link></li>
-              <li><Link to="/components/cards">Cards</Link></li>
-              <li><Link to="/components/navigation">Navigation</Link></li>
+              <li><Link to="/components">Component Library</Link></li>
+              <li><Link to="/components/all">All Components</Link></li>
+              <li><Link to="/components/layout">Layout & Navigation</Link></li>
+              <li><Link to="/components/products">Product Components</Link></li>
+              <li><Link to="/components/ecommerce">E-commerce</Link></li>
+              <li><Link to="/components/blog">Blog Components</Link></li>
+              <li><Link to="/components/auth">User & Auth</Link></li>
             </ul>
           </div>
           <div className="nav-section">

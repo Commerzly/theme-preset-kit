@@ -28,6 +28,7 @@ export const getS3ImageUrl = (
 	type: S3BucketTypes = "BASE",
 	size?: MediaSize
 ) => {
+	return slug;
 	if (!slug || slug?.trim() === "") return placeholderImage;
 	let sizePath = "";
 	if (size) sizePath = `${size}/`;
@@ -46,7 +47,10 @@ export const getImageArray = (thumbnail: string): string[] => {
 	// Handle image array parsing
 	try {
 		if (!thumbnail) return [];
-		return thumbnail.split(",").map(img => img.trim()).filter(img => img);
+		return thumbnail
+			.split(",")
+			.map((img) => img.trim())
+			.filter((img) => img);
 	} catch {
 		return thumbnail ? [thumbnail] : [];
 	}

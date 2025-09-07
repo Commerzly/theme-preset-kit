@@ -8,7 +8,7 @@ export const PaymentType = {
   CARD: "CARD"
 } as const;
 
-export type PaymentType = typeof PaymentType[keyof typeof PaymentType];
+export type PaymentTypeValue = typeof PaymentType[keyof typeof PaymentType];
 
 export enum OrderStatus {
   PENDING = "pending",

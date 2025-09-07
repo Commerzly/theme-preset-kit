@@ -29,7 +29,17 @@ module.exports = (env, argv) => {
       rules: [
         {
           test: /\.(ts|tsx)$/,
-          use: 'ts-loader',
+          use: {
+            loader: 'ts-loader',
+            options: {
+              transpileOnly: isDevelopment, // Skip type checking in development for faster builds
+              compilerOptions: isDevelopment ? {
+                skipLibCheck: true,
+                noUnusedLocals: false,
+                noUnusedParameters: false
+              } : undefined
+            }
+          },
           exclude: /node_modules/
         },
         {

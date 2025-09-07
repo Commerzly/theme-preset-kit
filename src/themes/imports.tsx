@@ -24,7 +24,7 @@ export type { ProductCardProps, ProductItem, ProductItemV2, ProductDetailsSkus }
 export type { BannerCardProps, ShowBannersSectionProps } from '../types/banner';
 export type { AllCategoriesSectionProps, CategoryCardProps, CategoryItem, CategoryPageProps } from '../types/category';
 export type { CartItem, AddressItem, OrderItem as ApiOrderItem } from '../types/api-types';
-export type { PaymentGateway, CheckoutFormData, OrderItem } from '../types/order';
+export type { PaymentGateway, CheckoutFormData, OrderItem, PaymentTypeValue } from '../types/order';
 export { PaymentType } from '../types/order';
 export type { LoginFormData } from '../types/auth';
 export type { RegisterFormData } from '../types/auth';

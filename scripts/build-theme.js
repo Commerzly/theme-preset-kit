@@ -3,6 +3,7 @@
 const fs = require('fs-extra');
 const path = require('path');
 const chalk = require('chalk');
+const archiver = require('archiver');
 const { execSync } = require('child_process');
 
 console.log(chalk.blue.bold('\n🔨 Building Theme...\n'));
@@ -82,6 +83,10 @@ async function buildTheme() {
     console.log(chalk.yellow('→ Validating built theme...'));
     await validateBuiltTheme();
 
+    // Step 9: Create custom theme source zip
+    console.log(chalk.yellow('→ Creating custom theme source zip...'));
+    await createCustomThemeZip();
+
     console.log(chalk.green.bold('\n✅ Theme built successfully!\n'));
     console.log(chalk.cyan('Output directory: dist/\n'));
 
@@ -94,6 +99,13 @@ async function buildTheme() {
     console.log(chalk.gray(`  • CSS files: ${stats.cssCount}`));
     console.log(chalk.gray(`  • JS files: ${stats.jsCount}`));
     console.log(chalk.gray(`  • Asset files: ${stats.assetCount}`));
+    
+    // Check if custom theme zip was created
+    const customZipPath = path.join(__dirname, '../dist/custom-theme-source.zip');
+    if (await fs.pathExists(customZipPath)) {
+      const zipStats = await fs.stat(customZipPath);
+      console.log(chalk.gray(`  • Custom theme zip: ${formatBytes(zipStats.size)}`));
+    }
 
   } catch (error) {
     console.error(chalk.red.bold('\n❌ Build failed!\n'));
@@ -238,6 +250,50 @@ function formatBytes(bytes) {
   const sizes = ['Bytes', 'KB', 'MB', 'GB'];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+async function createCustomThemeZip() {
+  return new Promise((resolve, reject) => {
+    const sourceDir = path.join(__dirname, '../src/themes/custom');
+    const outputPath = path.join(__dirname, '../dist/custom-theme-source.zip');
+    
+    // Create a file to stream archive data to
+    const output = fs.createWriteStream(outputPath);
+    const archive = archiver('zip', {
+      zlib: { level: 9 } // Maximum compression
+    });
+
+    // Listen for all archive data to be written
+    output.on('close', () => {
+      const sizeInMB = (archive.pointer() / 1024 / 1024).toFixed(2);
+      console.log(chalk.green(`  ✓ Custom theme source zip created (${sizeInMB} MB)`));
+      console.log(chalk.gray(`    → ${outputPath.replace(__dirname + '/../', '')}`));
+      resolve();
+    });
+
+    // Handle warnings (e.g., stat failures and other non-blocking errors)
+    archive.on('warning', (err) => {
+      if (err.code === 'ENOENT') {
+        console.log(chalk.yellow(`  ⚠ ${err.message}`));
+      } else {
+        reject(err);
+      }
+    });
+
+    // Handle errors
+    archive.on('error', (err) => {
+      reject(err);
+    });
+
+    // Pipe archive data to the file
+    archive.pipe(output);
+
+    // Add the entire custom theme folder contents to the archive root
+    archive.directory(sourceDir, false);
+
+    // Finalize the archive (this will trigger the 'close' event above)
+    archive.finalize();
+  });
 }
 
 // Run build

@@ -1,18 +1,57 @@
-// =============================================================================
-// PAYMENT TYPES
-// =============================================================================
+import { OrderItem } from "./order";
 
-export enum PaymentType {
-	COD = "cod",
-	ONLINE = "online", 
-	CARD = "card"
+// types/payment.ts
+export enum PaymentResponseType {
+	SUCCESS = "success",
+	FAILED = "failed",
+	CANCELLED = "cancelled",
+	NOT_FOUND = "notfound",
 }
 
-export interface CheckoutFormData {
-	shippingAddressId: number;
-	paymentType: PaymentType;
-	paymentGatewayId?: number;
-	couponCode?: string;
-	notes?: string;
-	agreeToTerms: boolean;
+export interface PaymentTransaction {
+	id: string;
+	transactionId: string;
+	orderId: number;
+	orderNumber: string;
+	amount: number;
+	status: string;
+	paymentMethod: string;
+	gatewayResponse?: Record<string, any>;
+	createdAt: string;
+	updatedAt: string;
+}
+
+export interface PaymentVerificationRequest {
+	transactionId: string;
+}
+
+export interface PaymentVerificationResponse {
+	success: boolean;
+	data?: {
+		transaction: PaymentTransaction;
+		order: OrderItem;
+	};
+	error?: string;
+	message?: string;
+}
+
+export interface PaymentResponsePageProps {
+	type: PaymentResponseType;
+	transactionId?: string;
+	orderId?: string;
+	title?: string;
+	message?: string;
+}
+
+export interface PaymentAnalytics {
+	transaction_id: string;
+	value: number;
+	currency: string;
+	items: Array<{
+		item_id: string;
+		item_name: string;
+		category: string;
+		quantity: number;
+		price: number;
+	}>;
 }

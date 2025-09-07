@@ -5,6 +5,25 @@ import {
 	Image,
 } from "../../imports";
 
+interface OrderItemAttribute {
+  key: string;
+  value: string;
+}
+
+interface OrderItemDetails {
+  id: number;
+  product: {
+    name: string;
+    thumbnail?: string;
+  };
+  sku: {
+    attributes?: OrderItemAttribute[];
+  };
+  quantity: number;
+  price: number;
+  totalPrice: number;
+}
+
 export interface OrderConfirmationDesignProps {
   order: OrderItem;
   isDownloadingInvoice: boolean;
@@ -82,20 +101,20 @@ export const OrderConfirmationDesign = ({
                   Order #{order.orderNumber}
                 </h2>
                 <p className="text-gray-600">
-                  Placed on {formatDate(order.createdAt)}
+                  Placed on {order.createdAt ? formatDate(order.createdAt) : 'N/A'}
                 </p>
               </div>
               <div className="flex flex-col md:items-end gap-2">
                 <div className="flex gap-2">
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(order.status)}`}>
-                    {order.status}
+                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(order.status || 'pending')}`}>
+                    {order.status || 'Pending'}
                   </span>
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(order.paymentStatus)}`}>
-                    {order.paymentStatus}
+                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(order.paymentStatus || 'pending')}`}>
+                    {order.paymentStatus || 'Pending'}
                   </span>
                 </div>
                 <div className="text-2xl font-bold text-gray-900">
-                  ${order.totalAmount.toFixed(2)}
+                  ${(order.totalAmount || 0).toFixed(2)}
                 </div>
               </div>
             </div>
@@ -105,7 +124,7 @@ export const OrderConfirmationDesign = ({
           <div className="p-6 border-b border-gray-200">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Items</h3>
             <div className="space-y-4">
-              {order.items.map((item) => (
+              {order.items?.map((item: OrderItemDetails) => (
                 <div key={item.id} className="flex items-start gap-4">
                   <div className="w-16 h-16 relative overflow-hidden rounded-lg bg-gray-100">
                     {item.product.thumbnail ? (
@@ -125,7 +144,7 @@ export const OrderConfirmationDesign = ({
                     <h4 className="font-medium text-gray-900 mb-1">{item.product.name}</h4>
                     {item.sku.attributes && item.sku.attributes.length > 0 && (
                       <div className="mb-1">
-                        {item.sku.attributes.map((attr, index) => (
+                        {item.sku.attributes.map((attr: OrderItemAttribute, index: number) => (
                           <span key={index} className="text-sm text-gray-600 mr-2">
                             {attr.key}: {attr.value}
                           </span>
@@ -153,30 +172,30 @@ export const OrderConfirmationDesign = ({
               <div className="flex justify-between">
                 <span className="text-gray-600">Subtotal</span>
                 <span className="text-gray-900">
-                  ${(order.totalAmount - order.deliveryCharge + order.discountAmount - order.taxAmount).toFixed(2)}
+                  ${((order.totalAmount || 0) - (order.deliveryCharge || 0) + (order.discountAmount || 0) - (order.taxAmount || 0)).toFixed(2)}
                 </span>
               </div>
-              {order.discountAmount > 0 && (
+              {(order.discountAmount || 0) > 0 && (
                 <div className="flex justify-between">
                   <span className="text-gray-600">Discount</span>
-                  <span className="text-green-600">-${order.discountAmount.toFixed(2)}</span>
+                  <span className="text-green-600">-${(order.discountAmount || 0).toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span className="text-gray-600">Delivery</span>
                 <span className="text-gray-900">
-                  {order.deliveryCharge === 0 ? 'FREE' : `$${order.deliveryCharge.toFixed(2)}`}
+                  {(order.deliveryCharge || 0) === 0 ? 'FREE' : `$${(order.deliveryCharge || 0).toFixed(2)}`}
                 </span>
               </div>
-              {order.taxAmount > 0 && (
+              {(order.taxAmount || 0) > 0 && (
                 <div className="flex justify-between">
                   <span className="text-gray-600">Tax</span>
-                  <span className="text-gray-900">${order.taxAmount.toFixed(2)}</span>
+                  <span className="text-gray-900">${(order.taxAmount || 0).toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between text-lg font-semibold border-t border-gray-200 pt-2">
                 <span className="text-gray-900">Total</span>
-                <span className="text-gray-900">${order.totalAmount.toFixed(2)}</span>
+                <span className="text-gray-900">${(order.totalAmount || 0).toFixed(2)}</span>
               </div>
             </div>
           </div>
@@ -211,11 +230,11 @@ export const OrderConfirmationDesign = ({
                   <p className="font-medium">{order.paymentMethod}</p>
                   <p className="text-sm">
                     Status: <span className={`font-medium ${
-                      order.paymentStatus.toLowerCase() === 'paid' ? 'text-green-600' : 'text-yellow-600'
-                    }`}>{order.paymentStatus}</span>
+                      (order.paymentStatus || 'pending').toLowerCase() === 'paid' ? 'text-green-600' : 'text-yellow-600'
+                    }`}>{order.paymentStatus || 'Pending'}</span>
                   </p>
-                  {order.paidAmount > 0 && (
-                    <p className="text-sm">Paid: ${order.paidAmount.toFixed(2)}</p>
+                  {(order.paidAmount || 0) > 0 && (
+                    <p className="text-sm">Paid: ${(order.paidAmount || 0).toFixed(2)}</p>
                   )}
                 </div>
                 {order.trackingNumber && (

@@ -825,18 +825,18 @@ const CategoryPage = ({
 			<div className="container mx-auto px-4 py-8">
 				<Breadcrumb
 					category={category}
-					onBreadcrumbClick={onBreadcrumbClick}
+					onBreadcrumbClick={onBreadcrumbClick || (() => {})}
 				/>
 
 				<CategoryHeader
 					category={category}
-					totalProducts={totalProducts}
+					totalProducts={totalProducts || 0}
 				/>
 
 				<SubcategoriesSection
-					subcategories={subcategories}
+					subcategories={subcategories || []}
 					onCategoryClick={(slug) =>
-						onBreadcrumbClick(`/category/${slug}`)
+						(onBreadcrumbClick || (() => {}))(`/category/${slug}`)
 					}
 				/>
 
@@ -844,8 +844,8 @@ const CategoryPage = ({
 					{/* Desktop Filter Sidebar */}
 					<div className="hidden lg:block">
 						<FilterSidebar
-							brands={brands}
-							attributes={attributes}
+							brands={brands || []}
+							attributes={attributes || {}}
 							activeFilters={activeFilters}
 							onFilterChange={onFilterChange}
 						/>
@@ -886,15 +886,15 @@ const CategoryPage = ({
 							</div>
 
 							<span className="text-sm text-gray-600">
-								{totalProducts} products
+								{totalProducts || 0} products
 							</span>
 						</div>
 
 						<ProductsGrid
 							products={products}
-							loading={productsLoading}
-							totalProducts={totalProducts}
-							onLoadMore={onProductLoadMore}
+							loading={productsLoading || false}
+							totalProducts={totalProducts || 0}
+							onLoadMore={onProductLoadMore || (() => {})}
 						/>
 					</div>
 				</div>
@@ -934,8 +934,8 @@ const CategoryPage = ({
 							</div>
 							<div className="p-4">
 								<FilterSidebar
-									brands={brands}
-									attributes={attributes}
+									brands={brands || []}
+									attributes={attributes || {}}
 									activeFilters={activeFilters}
 									onFilterChange={onFilterChange}
 									className="border-0 p-0 bg-transparent shadow-none"

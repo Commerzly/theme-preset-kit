@@ -100,7 +100,19 @@ const ProductActionService = {
 	addToCart: () => console.log('Add to cart'),
 	addToWishlist: () => console.log('Add to wishlist'),
 	buyNow: () => console.log('Buy now'),
-	product: null, // Mock product property
+	product: {
+		id: 1,
+		name: 'Sample Product',
+		slug: 'sample-product',
+		thumbnail: 'https://via.placeholder.com/300x300',
+		price: 99.99,
+		originalPrice: 129.99,
+		discount: 30,
+		rating: 4.5,
+		reviewCount: 128,
+		isNew: false,
+		isOnSale: true
+	} as Product, // Mock product property with sample data
 };
 
 export { ProductCardContainer };
@@ -124,6 +136,7 @@ export type Product = {
   reviewCount?: number;
   isNew?: boolean;
   isOnSale?: boolean;
+  viewProduct?: () => void;
 };
 export type Category = { id: number; name: string; slug: string; image?: string; productCount?: number; };
 export type OrderConfirmationOrderItem = { 
@@ -141,9 +154,47 @@ export type OrderConfirmationOrderItem = {
   paymentMethod?: string;
   trackingNumber?: string;
   estimatedDelivery?: string;
+  items?: Array<{
+    id: number;
+    name: string;
+    quantity: number;
+    price: number;
+    image?: string;
+    attributes?: Array<{
+      name: string;
+      value: string;
+    }>;
+  }>;
+  deliveryCharge?: number;
+  discountAmount?: number;
+  taxAmount?: number;
+  subtotal?: number;
+  paidAmount?: number;
+  notes?: string;
 };
-export type PreOrderProduct = Product & { preOrderPrice?: number; };
-export type PreOrderFormData = { name: string; phone: string; email: string; };
+export type PreOrderProduct = Product & { 
+  preOrderPrice?: number; 
+  images?: string[];
+  availableDate?: string;
+  estimatedPrice?: number;
+  basePrice?: number;
+  description?: string;
+  features?: string[];
+  specifications?: Array<{ key: string; value: string; }>;
+  minQuantity?: number;
+  maxQuantity?: number;
+  isActive?: boolean;
+};
+export type PreOrderFormData = { 
+  name: string; 
+  phone: string; 
+  email: string; 
+  quantity?: number;
+  customerName?: string;
+  address?: string;
+  notes?: string;
+  agreeToTerms?: boolean;
+};
 export type PreOrderFormErrors = Partial<PreOrderFormData>;
 export type RequestOrderFormData = { 
   productName: string; 
@@ -155,6 +206,7 @@ export type RequestOrderFormData = {
   targetPrice?: number;
   customerName?: string;
   email?: string;
+  productImage?: string;
 };
 export type RequestOrderFormErrors = Partial<RequestOrderFormData>;
 export type Store = { 

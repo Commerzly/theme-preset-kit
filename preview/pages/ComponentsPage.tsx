@@ -1017,6 +1017,18 @@ export const ComponentsPage: React.FC = () => {
             />
           );
 
+        case 'order-confirmation':
+          return (
+            <OrderConfirmationDesign
+              order={mockOrder}
+              loading={false}
+              error={null}
+              onContinueShopping={() => console.log('Continue shopping')}
+              onTrackOrder={() => console.log('Track order')}
+              onPrintInvoice={() => console.log('Print invoice')}
+            />
+          );
+
         case 'order-confirmation-design':
           return (
             <OrderConfirmationDesign
@@ -1120,7 +1132,7 @@ export const ComponentsPage: React.FC = () => {
 
         case 'single-product':
           return (
-            <SingleProduct
+            <SingleProductSection
               product={mockProduct}
               loading={false}
               error={null}
@@ -1197,7 +1209,7 @@ export const ComponentsPage: React.FC = () => {
 
         case 'video-section':
           return (
-            <VideoSection
+            <VideoContainer
               videoUrl="https://www.youtube.com/embed/dQw4w9WgXcQ"
               title="Sample Video Section"
               description="This is a sample video section with embedded content"

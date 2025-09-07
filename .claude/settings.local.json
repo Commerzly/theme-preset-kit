@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/works/bbt/commerzly/store-fronted/src/types/**)",
+      "Read(//c/works/bbt/commerzly/store-fronted/src/components/**)",
+      "Read(//c/works/bbt/commerzly/store-fronted/src/lib/**)",
+      "Read(//c/works/bbt/commerzly/store-fronted/src/utils/**)",
+      "Read(//c/works/bbt/commerzly/store-fronted/src/hooks/**)",
+      "Read(//c/works/bbt/commerzly/store-fronted/src/contexts/**)",
+      "Read(//c/works/bbt/commerzly/store-fronted/src/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

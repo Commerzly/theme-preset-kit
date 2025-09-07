@@ -71,16 +71,16 @@ export const PreOrderDesign = ({
                         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
                             <div className="aspect-square mb-4 overflow-hidden rounded-lg bg-gray-100">
                                 <img
-                                    src={product.images[selectedImageIndex]}
+                                    src={product.images?.[selectedImageIndex] || ''}
                                     alt={product.name}
                                     className="w-full h-full object-cover cursor-pointer"
                                     onClick={() => onImageClick(selectedImageIndex)}
                                 />
                             </div>
                             
-                            {product.images.length > 1 && (
+                            {(product.images?.length || 0) > 1 && (
                                 <div className="flex gap-2 overflow-x-auto">
-                                    {product.images.map((image, index) => (
+                                    {(product.images || []).map((image, index) => (
                                         <button
                                             key={index}
                                             onClick={() => onImageClick(index)}
@@ -125,7 +125,7 @@ export const PreOrderDesign = ({
                                 </div>
                                 
                                 <div className="text-2xl font-bold text-gray-900 mb-2">
-                                    ${product.estimatedPrice?.toFixed(2) || product.basePrice.toFixed(2)}
+                                    ${product.estimatedPrice?.toFixed(2) || product.basePrice?.toFixed(2) || '0.00'}
                                     {product.estimatedPrice && (
                                         <span className="text-sm text-gray-500 ml-2">(Estimated)</span>
                                     )}
@@ -135,11 +135,11 @@ export const PreOrderDesign = ({
                             </div>
 
                             {/* Features */}
-                            {product.features.length > 0 && (
+                            {(product.features?.length || 0) > 0 && (
                                 <div className="mb-6">
                                     <h3 className="font-semibold text-gray-900 mb-3">Key Features</h3>
                                     <ul className="space-y-2">
-                                        {product.features.map((feature, index) => (
+                                        {(product.features || []).map((feature, index) => (
                                             <li key={index} className="flex items-start">
                                                 <span className="text-green-600 mr-2 mt-1">✓</span>
                                                 <span className="text-gray-700">{feature}</span>
@@ -150,14 +150,14 @@ export const PreOrderDesign = ({
                             )}
 
                             {/* Specifications */}
-                            {Object.keys(product.specifications).length > 0 && (
+                            {(product.specifications || []).length > 0 && (
                                 <div>
                                     <h3 className="font-semibold text-gray-900 mb-3">Specifications</h3>
                                     <dl className="grid grid-cols-1 gap-2">
-                                        {Object.entries(product.specifications).map(([key, value]) => (
-                                            <div key={key} className="flex">
-                                                <dt className="font-medium text-gray-700 w-1/3">{key}:</dt>
-                                                <dd className="text-gray-600 w-2/3">{value}</dd>
+                                        {(product.specifications || []).map((spec, index) => (
+                                            <div key={index} className="flex">
+                                                <dt className="font-medium text-gray-700 w-1/3">{spec.key}:</dt>
+                                                <dd className="text-gray-600 w-2/3">{spec.value}</dd>
                                             </div>
                                         ))}
                                     </dl>
@@ -187,7 +187,7 @@ export const PreOrderDesign = ({
                                     min={product.minQuantity}
                                     max={product.maxQuantity}
                                     value={formData.quantity}
-                                    onChange={(e) => onInputChange("quantity", parseInt(e.target.value) || product.minQuantity)}
+                                    onChange={(e) => onInputChange("quantity", parseInt(e.target.value) || product.minQuantity || 1)}
                                     className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
                                         errors.quantity ? "border-red-500" : "border-gray-300"
                                     }`}
@@ -348,27 +348,27 @@ export const PreOrderDesign = ({
                             ×
                         </button>
                         <img
-                            src={product.images[selectedImageIndex]}
+                            src={product.images?.[selectedImageIndex] || ''}
                             alt={`${product.name} - Image ${selectedImageIndex + 1}`}
                             className="max-w-full max-h-full rounded-lg"
                         />
                         
-                        {product.images.length > 1 && (
+                        {(product.images?.length || 0) > 1 && (
                             <>
                                 <button
-                                    onClick={() => onImageClick(selectedImageIndex === 0 ? product.images.length - 1 : selectedImageIndex - 1)}
+                                    onClick={() => onImageClick(selectedImageIndex === 0 ? (product.images?.length || 1) - 1 : selectedImageIndex - 1)}
                                     className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-2xl font-bold bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-75 transition-all"
                                 >
                                     ‹
                                 </button>
                                 <button
-                                    onClick={() => onImageClick(selectedImageIndex === product.images.length - 1 ? 0 : selectedImageIndex + 1)}
+                                    onClick={() => onImageClick(selectedImageIndex === (product.images?.length || 1) - 1 ? 0 : selectedImageIndex + 1)}
                                     className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-2xl font-bold bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-75 transition-all"
                                 >
                                     ›
                                 </button>
                                 <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white text-sm">
-                                    {selectedImageIndex + 1} / {product.images.length}
+                                    {selectedImageIndex + 1} / {product.images?.length || 0}
                                 </div>
                             </>
                         )}

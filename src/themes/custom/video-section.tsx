@@ -90,7 +90,7 @@ const VideoContainer = ({
 	onVideoError,
 	videoRef,
 }: VideoContainerProps & {
-	videoRef: React.RefObject<HTMLDivElement | null>;
+	videoRef: React.RefObject<HTMLDivElement>;
 }) => {
 	const [hasError, setHasError] = useState(false);
 	const [isLoaded, setIsLoaded] = useState(false);

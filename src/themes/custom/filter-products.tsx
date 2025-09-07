@@ -95,9 +95,7 @@ const FilterProducts = ({
 						uid={`filter-${widgetId}`}
 						colLimit={5}
 						onProductClick={(product) => {
-							ProductActionService.product.viewProduct(
-								product.slug
-							);
+							ProductActionService.product?.viewProduct?.();
 						}}
 					/>
 				)}

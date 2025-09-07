@@ -101,7 +101,7 @@ export const OrderConfirmationDesign = ({
                   Order #{order.orderNumber}
                 </h2>
                 <p className="text-gray-600">
-                  Placed on {order.createdAt ? formatDate(order.createdAt) : 'N/A'}
+                  Placed on {order.createdAt ? formatDate(new Date(order.createdAt)) : 'N/A'}
                 </p>
               </div>
               <div className="flex flex-col md:items-end gap-2">
@@ -124,13 +124,13 @@ export const OrderConfirmationDesign = ({
           <div className="p-6 border-b border-gray-200">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Items</h3>
             <div className="space-y-4">
-              {order.items?.map((item: OrderItemDetails) => (
+              {order.items?.map((item) => (
                 <div key={item.id} className="flex items-start gap-4">
                   <div className="w-16 h-16 relative overflow-hidden rounded-lg bg-gray-100">
-                    {item.product.thumbnail ? (
+                    {item.image ? (
                       <Image
-                        src={item.product.thumbnail}
-                        alt={item.product.name}
+                        src={item.image}
+                        alt={item.name}
                         fill
                         className="object-cover"
                       />
@@ -141,12 +141,12 @@ export const OrderConfirmationDesign = ({
                     )}
                   </div>
                   <div className="flex-grow">
-                    <h4 className="font-medium text-gray-900 mb-1">{item.product.name}</h4>
-                    {item.sku.attributes && item.sku.attributes.length > 0 && (
+                    <h4 className="font-medium text-gray-900 mb-1">{item.name}</h4>
+                    {item.attributes && item.attributes.length > 0 && (
                       <div className="mb-1">
-                        {item.sku.attributes.map((attr: OrderItemAttribute, index: number) => (
+                        {item.attributes.map((attr, index: number) => (
                           <span key={index} className="text-sm text-gray-600 mr-2">
-                            {attr.key}: {attr.value}
+                            {attr.name}: {attr.value}
                           </span>
                         ))}
                       </div>
@@ -156,7 +156,7 @@ export const OrderConfirmationDesign = ({
                         Qty: {item.quantity} × ${item.price.toFixed(2)}
                       </span>
                       <span className="font-medium text-gray-900">
-                        ${item.totalPrice.toFixed(2)}
+                        ${(item.price * item.quantity).toFixed(2)}
                       </span>
                     </div>
                   </div>

@@ -1,4 +1,5 @@
 const path = require('path');
+const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
@@ -82,6 +83,15 @@ module.exports = (env, argv) => {
       ]
     },
     plugins: [
+      new webpack.DefinePlugin({
+        'process.env': {
+          NEXT_PUBLIC_API_BASE_URL: JSON.stringify(process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api'),
+          NEXT_PUBLIC_S3_PAGE_BASE_URL: JSON.stringify(process.env.NEXT_PUBLIC_S3_PAGE_BASE_URL || 'https://via.placeholder.com'),
+          NEXT_PUBLIC_S3_BASE_URL: JSON.stringify(process.env.NEXT_PUBLIC_S3_BASE_URL || 'https://via.placeholder.com'),
+          NEXT_PUBLIC_S3_MEDIA_URL: JSON.stringify(process.env.NEXT_PUBLIC_S3_MEDIA_URL || 'https://via.placeholder.com'),
+          NEXT_PUBLIC_PRODUCTS_API_VERSION: JSON.stringify(process.env.NEXT_PUBLIC_PRODUCTS_API_VERSION || 'v1'),
+        }
+      }),
       new HtmlWebpackPlugin({
         template: './src/preview-app/index.html',
         title: 'Theme Preview'

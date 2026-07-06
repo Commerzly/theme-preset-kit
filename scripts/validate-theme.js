@@ -87,6 +87,9 @@ async function validateTheme() {
     // Check custom widget defs (widgets/x-<slug>-<name>/widget.json)
     await validateCustomWidgets();
 
+    // Check marketplace screenshots/thumbnail + bundled static assets
+    await validateAssets();
+
     // Display results
     displayResults();
     
@@ -485,6 +488,96 @@ async function validateCustomWidgets() {
   }
 
   console.log(chalk.green(`  ✓ ${checked} custom widget(s) checked`));
+}
+
+async function validateAssets() {
+  console.log(chalk.yellow('→ Checking screenshots + static assets...'));
+
+  const root = path.join(__dirname, '..');
+  const customThemeDir = path.join(root, 'src/themes/custom');
+  const IMG_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg']);
+
+  let config = {};
+  try {
+    config = await fs.readJson(path.join(root, 'theme.config.json'));
+  } catch {
+    return; // config errors already reported by validateConfig()
+  }
+
+  // Resolve a config-declared path (screenshots use "./screenshots/x.png")
+  const stripDot = (p) => p.replace(/^\.\//, '');
+
+  // --- Marketplace thumbnail (gallery card) ---
+  if (config.thumbnail) {
+    const rel = stripDot(config.thumbnail);
+    if (!IMG_EXT.has(path.extname(rel).toLowerCase())) {
+      warnings.push(`thumbnail "${config.thumbnail}" is not an image file`);
+    }
+    if (!await fs.pathExists(path.join(root, rel))) {
+      warnings.push(`thumbnail declared but file missing: ${rel} (add before submitting)`);
+    }
+  } else {
+    warnings.push('No "thumbnail" in theme.config.json — recommended for the marketplace card');
+  }
+
+  // --- Marketplace screenshots (desktop/tablet/mobile/dark) ---
+  const shots = config.screenshots || {};
+  const shotKeys = Object.keys(shots);
+  if (shotKeys.length === 0) {
+    warnings.push('No "screenshots" in theme.config.json — recommended for the theme listing');
+  } else {
+    for (const key of shotKeys) {
+      const rel = stripDot(shots[key]);
+      if (!rel) continue;
+      if (!IMG_EXT.has(path.extname(rel).toLowerCase())) {
+        warnings.push(`screenshots.${key} "${shots[key]}" is not an image file`);
+      }
+      if (!await fs.pathExists(path.join(root, rel))) {
+        warnings.push(`screenshots.${key} declared but file missing: ${rel} (add before submitting)`);
+      }
+    }
+  }
+
+  // --- Bundled static assets (banners/images shipped inside the theme) ---
+  // Referenced by components via the @assets alias and shipped in dist/theme/assets.
+  const assets = config.assets || {};
+  const seenKeys = new Set();
+  let assetCount = 0;
+
+  for (const group of ['banners', 'images']) {
+    const list = assets[group];
+    if (list === undefined) continue;
+    if (!Array.isArray(list)) {
+      errors.push(`theme.config.json: assets.${group} must be an array`);
+      continue;
+    }
+    list.forEach((a, i) => {
+      const at = `assets.${group}[${i}]`;
+      if (!a || !a.key || !a.src || !a.label) {
+        errors.push(`${at} needs key, src, label`);
+        return;
+      }
+      if (seenKeys.has(a.key)) {
+        errors.push(`${at}: duplicate asset key "${a.key}"`);
+      }
+      seenKeys.add(a.key);
+      // src must be relative to the theme root and live under assets/
+      if (!/^assets\//.test(a.src) || a.src.includes('..')) {
+        errors.push(`${at}.src "${a.src}" must be a path under assets/ (e.g. assets/${group}/file.jpg)`);
+        return;
+      }
+      if (!IMG_EXT.has(path.extname(a.src).toLowerCase())) {
+        warnings.push(`${at}.src "${a.src}" is not an image file`);
+      }
+      // assets/ lives inside the custom theme dir → shipped in dist/theme/
+      if (!fs.existsSync(path.join(customThemeDir, a.src))) {
+        errors.push(`${at}: file not found at src/themes/custom/${a.src}`);
+      }
+      assetCount++;
+    });
+  }
+
+  console.log(chalk.green(`  ✓ Screenshots checked, ${assetCount} static asset(s) validated`));
 }
 
 function displayResults() {

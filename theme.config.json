@@ -74,11 +74,16 @@
     "xl": "1280px",
     "2xl": "1536px"
   },
+  "thumbnail": "./screenshots/thumbnail.png",
   "screenshots": {
     "desktop": "./screenshots/desktop.png",
     "tablet": "./screenshots/tablet.png",
     "mobile": "./screenshots/mobile.png",
     "dark": "./screenshots/dark-mode.png"
+  },
+  "assets": {
+    "banners": [],
+    "images": []
   },
   "demo": {
     "url": "https://demo.example.com",

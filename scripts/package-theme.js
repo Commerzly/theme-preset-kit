@@ -82,12 +82,20 @@ async function packageTheme() {
       fileCount++;
     }
     
-    // Add screenshots if they exist
-    const screenshotsDir = path.join(__dirname, '../screenshots');
+    // Add marketplace screenshots + thumbnail. Prefer dist/screenshots
+    // (staged by build) so the package is derived from the build; fall back
+    // to the root screenshots/ dir for direct packaging.
+    const distScreenshots = path.join(distDir, 'screenshots');
+    const rootScreenshots = path.join(__dirname, '../screenshots');
+    const screenshotsDir = (await fs.pathExists(distScreenshots))
+      ? distScreenshots
+      : rootScreenshots;
     if (await fs.pathExists(screenshotsDir)) {
-      console.log(chalk.yellow('→ Adding screenshots...'));
+      console.log(chalk.yellow('→ Adding screenshots + thumbnail...'));
       archive.directory(screenshotsDir, 'screenshots');
       fileCount += await countFiles(screenshotsDir);
+    } else {
+      console.log(chalk.yellow('⚠ No screenshots/ — theme will list without preview images'));
     }
     
     // Add README for the packaged theme

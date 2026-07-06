@@ -117,6 +117,8 @@ async function createThemeDist() {
     throw new Error(`Source directory not found: ${sourceDir}`);
   }
 
+  // Whole-dir copy carries src/themes/custom/assets/ (bundled banners &
+  // images, referenced via the @assets alias) into dist/theme/assets/.
   await fs.copy(sourceDir, themeDir);
   await fs.copy(
     path.join(__dirname, '../theme.config.json'),
@@ -125,6 +127,16 @@ async function createThemeDist() {
 
   console.log(chalk.green('  ✓ Theme staged'));
   console.log(chalk.gray('    → dist/theme + dist/theme.config.json'));
+
+  // Stage marketplace screenshots/thumbnail (root screenshots/) into the
+  // built artifact so the package is fully derived from dist/.
+  const screenshotsSrc = path.join(__dirname, '../screenshots');
+  if (await fs.pathExists(screenshotsSrc)) {
+    await fs.copy(screenshotsSrc, path.join(__dirname, '../dist/screenshots'));
+    console.log(chalk.gray('    → dist/screenshots (marketplace thumbnail + screenshots)'));
+  } else {
+    console.log(chalk.yellow('    ⚠ no screenshots/ dir — theme will list without preview images'));
+  }
 }
 
 async function getBuildStats() {

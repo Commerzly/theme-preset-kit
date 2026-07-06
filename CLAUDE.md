@@ -169,7 +169,12 @@ Add CSS classes in `@layer components` in `styles.css`
 Edit files in `src/themes/custom/` while maintaining original APIs
 
 ### Adding Assets
-Place in `src/themes/custom/assets/` - automatically copied to dist
+Place bundled banners/images in `src/themes/custom/assets/` (`banners/`, `images/`) —
+copied to `dist/theme/assets/` and referenced via the `@assets` alias. Optionally list
+them under `assets.banners[]` / `assets.images[]` in `theme.config.json`. Marketplace
+preview images (thumbnail + screenshots) go in the root `screenshots/` folder, declared
+via `thumbnail` / `screenshots` in `theme.config.json`. See `screenshots/README.md` and
+`src/themes/custom/assets/README.md`.
 
 ### Preview Changes
 Use `npm run preview` for hot-reload development environment

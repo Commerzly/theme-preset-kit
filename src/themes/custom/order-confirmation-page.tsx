@@ -40,8 +40,8 @@ const OrderConfirmationItem = ({ item }: { item: CartItem }) => {
   const itemTotal = item.totalPrice;
 
   return (
-    <div className="order-item flex items-center gap-4 py-4 border-b border-gray-100 last:border-b-0">
-      <div className="w-16 h-16 relative overflow-hidden rounded-md bg-gray-100">
+    <div className="order-item flex items-center gap-4 py-4 border-b border-[#eee2d6] last:border-b-0">
+      <div className="w-16 h-20 relative overflow-hidden rounded-lg bg-[#efe6dc] rangeen-weave">
         {item.product.thumbnail ? (
           <Image
             src={item.product.thumbnail}
@@ -58,20 +58,20 @@ const OrderConfirmationItem = ({ item }: { item: CartItem }) => {
       </div>
 
       <div className="flex-grow">
-        <h4 className="font-medium text-gray-900">{item.product.name}</h4>
-        
+        <h4 className="font-semibold text-[#191016]">{item.product.name}</h4>
+
         {item.sku.attributes && item.sku.attributes.length > 0 && (
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="text-sm text-[#6f6259] mt-1">
             {item.sku.attributes.map(attr => `${attr.key}: ${attr.value}`).join(", ")}
           </p>
         )}
-        
+
         <div className="flex items-center gap-4 mt-2">
-          <span className="text-sm text-gray-600">Qty: {item.quantity}</span>
+          <span className="text-sm text-[#6f6259]">Qty: {item.quantity}</span>
           <div className="flex items-center gap-2">
-            <span className="font-semibold">${(item.sku.discountedPrice || item.sku.price).toFixed(2)}</span>
+            <span className="font-bold text-[#191016]">${(item.sku.discountedPrice || item.sku.price).toFixed(2)}</span>
             {item.sku.discountedPrice && item.sku.price > item.sku.discountedPrice && (
-              <span className="text-sm text-gray-500 line-through">
+              <span className="text-sm text-[#9a8c80] line-through">
                 ${item.sku.price.toFixed(2)}
               </span>
             )}
@@ -80,7 +80,7 @@ const OrderConfirmationItem = ({ item }: { item: CartItem }) => {
       </div>
 
       <div className="text-right">
-        <p className="font-semibold text-lg">${itemTotal.toFixed(2)}</p>
+        <p className="font-bold text-lg text-[#191016]">${itemTotal.toFixed(2)}</p>
       </div>
     </div>
   );
@@ -96,9 +96,9 @@ const AddressDisplay = ({
 }) => {
   return (
     <div className="address-display">
-      <h4 className="font-semibold text-gray-900 mb-2">{title}</h4>
-      <div className="text-sm text-gray-600 space-y-1">
-        <p className="font-medium">{address.name}</p>
+      <h4 className="text-[#191016] mb-2" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '15px' }}>{title}</h4>
+      <div className="text-sm text-[#6f6259] space-y-1">
+        <p className="font-semibold text-[#191016]">{address.name}</p>
         <p>{address.address}</p>
         <p>{address.city?.name || 'City'}, {address.postalCode}</p>
         <p>{address.country?.name || 'Country'}</p>
@@ -146,20 +146,20 @@ const PaymentInfo = ({
 
   return (
     <div className="payment-info">
-      <h4 className="font-semibold text-gray-900 mb-2">Payment Information</h4>
+      <h4 className="text-[#191016] mb-2" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '15px' }}>Payment Information</h4>
       <div className="text-sm space-y-1">
         <div className="flex justify-between">
-          <span className="text-gray-600">Method:</span>
-          <span className="font-medium">{getPaymentTypeDisplay()}</span>
+          <span className="text-[#6f6259]">Method:</span>
+          <span className="font-semibold text-[#191016]">{getPaymentTypeDisplay()}</span>
         </div>
         {gatewayName && (
           <div className="flex justify-between">
-            <span className="text-gray-600">Gateway:</span>
-            <span className="font-medium">{gatewayName}</span>
+            <span className="text-[#6f6259]">Gateway:</span>
+            <span className="font-semibold text-[#191016]">{gatewayName}</span>
           </div>
         )}
         <div className="flex justify-between">
-          <span className="text-gray-600">Status:</span>
+          <span className="text-[#6f6259]">Status:</span>
           <span className={`font-medium ${getPaymentStatusStyles()}`}>
             {paymentStatus.charAt(0).toUpperCase() + paymentStatus.slice(1)}
           </span>
@@ -190,45 +190,43 @@ const OrderSummaryDisplay = ({
   return (
     <div className="order-summary-display space-y-3">
       <div className="flex justify-between">
-        <span className="text-gray-600">Subtotal</span>
-        <span className="font-medium">${subtotal.toFixed(2)}</span>
+        <span className="text-[#6f6259]">Subtotal</span>
+        <span className="font-semibold text-[#191016]">${subtotal.toFixed(2)}</span>
       </div>
 
       {shippingCharge > 0 && (
         <div className="flex justify-between">
-          <span className="text-gray-600">Shipping</span>
-          <span className="font-medium">${shippingCharge.toFixed(2)}</span>
+          <span className="text-[#6f6259]">Shipping</span>
+          <span className="font-semibold text-[#191016]">${shippingCharge.toFixed(2)}</span>
         </div>
       )}
 
       {discount > 0 && (
         <div className="flex justify-between">
-          <span className="text-green-600">Discount</span>
-          <span className="font-medium text-green-600">-${discount.toFixed(2)}</span>
+          <span className="text-[#6f6259]">Discount</span>
+          <span className="font-semibold text-[#d6006e]">-${discount.toFixed(2)}</span>
         </div>
       )}
 
       {couponDiscount > 0 && (
         <div className="flex justify-between">
-          <span className="text-green-600">
+          <span className="text-[#6f6259]">
             Coupon {couponCode && `(${couponCode})`}
           </span>
-          <span className="font-medium text-green-600">-${couponDiscount.toFixed(2)}</span>
+          <span className="font-semibold text-[#d6006e]">-${couponDiscount.toFixed(2)}</span>
         </div>
       )}
 
       {taxAmount > 0 && (
         <div className="flex justify-between">
-          <span className="text-gray-600">Tax</span>
-          <span className="font-medium">${taxAmount.toFixed(2)}</span>
+          <span className="text-[#6f6259]">Tax</span>
+          <span className="font-semibold text-[#191016]">${taxAmount.toFixed(2)}</span>
         </div>
       )}
 
-      <hr className="border-gray-200" />
-
-      <div className="flex justify-between text-lg font-bold">
-        <span>Total</span>
-        <span>${totalAmount.toFixed(2)}</span>
+      <div className="border-t-2 border-[#191016] pt-3 flex justify-between items-baseline">
+        <span className="text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '18px' }}>Total</span>
+        <span className="text-[#d6006e]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '22px' }}>${totalAmount.toFixed(2)}</span>
       </div>
     </div>
   );
@@ -245,42 +243,42 @@ const NextSteps = ({
   estimatedDelivery?: string;
 }) => {
   return (
-    <div className="next-steps bg-blue-50 border border-blue-200 rounded-lg p-6">
-      <h3 className="text-lg font-semibold text-blue-900 mb-4">What's Next?</h3>
-      
+    <div className="next-steps bg-[#191016] text-white rounded-xl p-6">
+      <h3 className="text-lg mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>What's Next?</h3>
+
       <div className="space-y-3 text-sm">
         <div className="flex items-start gap-3">
-          <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+          <div className="w-2 h-2 bg-[#d6006e] rounded-full mt-2 flex-none"></div>
           <div>
-            <p className="font-medium text-blue-900">Order Processing</p>
-            <p className="text-blue-700">We're preparing your order for shipment.</p>
+            <p className="font-semibold text-white">Order Processing</p>
+            <p className="text-white/70">We're preparing your order for shipment.</p>
           </div>
         </div>
 
         <div className="flex items-start gap-3">
-          <div className="w-2 h-2 bg-gray-300 rounded-full mt-2"></div>
+          <div className="w-2 h-2 bg-[#d6006e] rounded-full mt-2 flex-none"></div>
           <div>
-            <p className="font-medium text-gray-700">Shipping Notification</p>
-            <p className="text-gray-600">You'll receive an email with tracking information once your order ships.</p>
+            <p className="font-semibold text-white">Shipping Notification</p>
+            <p className="text-white/70">You'll receive an email with tracking information once your order ships.</p>
           </div>
         </div>
 
         {estimatedDelivery && (
           <div className="flex items-start gap-3">
-            <div className="w-2 h-2 bg-gray-300 rounded-full mt-2"></div>
+            <div className="w-2 h-2 bg-[#d6006e] rounded-full mt-2 flex-none"></div>
             <div>
-              <p className="font-medium text-gray-700">Estimated Delivery</p>
-              <p className="text-gray-600">{estimatedDelivery}</p>
+              <p className="font-semibold text-white">Estimated Delivery</p>
+              <p className="text-white/70">{estimatedDelivery}</p>
             </div>
           </div>
         )}
 
         {paymentType.toLowerCase() === 'cod' && (
           <div className="flex items-start gap-3">
-            <div className="w-2 h-2 bg-gray-300 rounded-full mt-2"></div>
+            <div className="w-2 h-2 bg-[#d6006e] rounded-full mt-2 flex-none"></div>
             <div>
-              <p className="font-medium text-gray-700">Payment on Delivery</p>
-              <p className="text-gray-600">Please keep the exact amount ready for cash on delivery.</p>
+              <p className="font-semibold text-white">Payment on Delivery</p>
+              <p className="text-white/70">Please keep the exact amount ready for cash on delivery.</p>
             </div>
           </div>
         )}
@@ -314,36 +312,37 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
   };
 
   return (
-    <div className="order-confirmation-page max-w-4xl mx-auto px-4 py-8">
+    <div className="order-confirmation-page max-w-4xl mx-auto px-4 py-8 bg-[#faf6f1]">
       {/* Success Header */}
-      <div className="success-header text-center mb-8">
-        <div className="success-icon text-6xl mb-4">✅</div>
-        <h1 className="text-3xl font-bold text-green-600 mb-2">Order Placed Successfully!</h1>
-        <p className="text-lg text-gray-600 mb-4">
-          Thank you for your order. We've received your order and will start processing it soon.
+      <div className="success-header text-center mb-8 bg-[#d6006e] text-white rounded-xl border-2 border-[#191016] px-6 py-12">
+        <div className="success-icon w-20 h-20 rounded-full bg-white text-[#d6006e] text-4xl font-bold flex items-center justify-center mx-auto">✓</div>
+        <div className="kicker text-xs font-bold tracking-[0.18em] uppercase opacity-90 mt-6">Order Confirmed</div>
+        <h1 className="mt-3 mb-2" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '40px', lineHeight: '1', letterSpacing: '-0.02em' }}>Thank you!</h1>
+        <p className="text-lg opacity-90 max-w-xl mx-auto">
+          Your order is in. We've received your order and will start processing it soon.
         </p>
       </div>
 
       {/* Order Details Header */}
-      <div className="order-header bg-white border border-gray-200 rounded-lg p-6 mb-6">
+      <div className="order-header bg-white border-2 border-[#191016] rounded-xl p-6 mb-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Order #{order.orderNumber}</h2>
-            <p className="text-gray-600">Placed on {formatDate(order.createdAt)}</p>
+            <h2 className="text-xl text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Order #{order.orderNumber}</h2>
+            <p className="text-[#6f6259]">Placed on {formatDate(order.createdAt)}</p>
           </div>
-          
+
           <div className="flex items-center gap-3">
             <OrderStatusBadge status={order.status} />
             <div className="flex gap-2">
               <button
                 onClick={handlePrint}
-                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                className="px-4 py-2 border-2 border-[#191016] text-[#191016] rounded-full font-bold hover:bg-[#191016] hover:text-white transition-colors"
               >
                 Print
               </button>
               <button
                 onClick={handleTrackOrder}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="px-4 py-2 bg-[#d6006e] text-white rounded-full font-bold hover:bg-[#ff5aa8] transition-colors"
               >
                 Track Order
               </button>
@@ -356,8 +355,8 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
         {/* Left Column - Order Items */}
         <div className="lg:col-span-2 space-y-6">
           {/* Order Items */}
-          <div className="order-items bg-white border border-gray-200 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          <div className="order-items bg-white border-2 border-[#191016] rounded-xl p-6">
+            <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>
               Order Items ({order.items.length})
             </h3>
             <div className="divide-y divide-gray-100">
@@ -368,7 +367,7 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
           </div>
 
           {/* Delivery Address */}
-          <div className="addresses bg-white border border-gray-200 rounded-lg p-6">
+          <div className="addresses bg-white border-2 border-[#191016] rounded-xl p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <AddressDisplay 
                 address={order.shippingAddress} 
@@ -385,7 +384,7 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
           </div>
 
           {/* Payment & Order Notes */}
-          <div className="payment-notes bg-white border border-gray-200 rounded-lg p-6">
+          <div className="payment-notes bg-white border-2 border-[#191016] rounded-xl p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <PaymentInfo 
                 paymentType={order.paymentType}
@@ -394,8 +393,8 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
               
               {order.notes && (
                 <div className="order-notes">
-                  <h4 className="font-semibold text-gray-900 mb-2">Order Notes</h4>
-                  <p className="text-sm text-gray-600">{order.notes}</p>
+                  <h4 className="text-[#191016] mb-2" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '15px' }}>Order Notes</h4>
+                  <p className="text-sm text-[#6f6259]">{order.notes}</p>
                 </div>
               )}
             </div>
@@ -405,8 +404,8 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
         {/* Right Column - Order Summary & Next Steps */}
         <div className="lg:col-span-1 space-y-6">
           {/* Order Summary */}
-          <div className="order-summary bg-white border border-gray-200 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Summary</h3>
+          <div className="order-summary bg-white border-2 border-[#191016] rounded-xl p-6">
+            <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Order Summary</h3>
             <OrderSummaryDisplay
               subtotal={order.subtotal}
               shippingCharge={order.shippingCharge}
@@ -429,14 +428,14 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
           <div className="action-buttons space-y-3">
             <button
               onClick={handleContinueShopping}
-              className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+              className="w-full bg-[#d6006e] text-white py-3 px-4 rounded-full font-bold hover:bg-[#ff5aa8] transition-colors"
             >
               Continue Shopping
             </button>
-            
+
             <button
               onClick={() => window.location.href = '/user/orders'}
-              className="w-full border border-gray-300 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+              className="w-full border-2 border-[#191016] text-[#191016] py-3 px-4 rounded-full font-bold hover:bg-[#191016] hover:text-white transition-colors"
             >
               View All Orders
             </button>
@@ -445,35 +444,43 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
       </div>
 
       {/* Help Section */}
-      <div className="help-section bg-gray-50 border border-gray-200 rounded-lg p-6 mt-8">
+      <div className="help-section bg-white border-2 border-[#191016] rounded-xl p-6 mt-8">
         <div className="text-center">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">Need Help?</h3>
-          <p className="text-gray-600 mb-4">
+          <h3 className="text-lg text-[#191016] mb-2" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Need Help?</h3>
+          <p className="text-[#6f6259] mb-4">
             If you have any questions about your order, please don't hesitate to contact us.
           </p>
           <div className="flex justify-center gap-4">
             <a
               href="mailto:support@yourstore.com"
-              className="text-blue-600 hover:text-blue-700 font-medium"
+              className="text-[#d6006e] hover:text-[#ff5aa8] font-semibold"
             >
               Email Support
             </a>
-            <span className="text-gray-400">•</span>
+            <span className="text-[#c9bbac]">•</span>
             <a
               href="/help"
-              className="text-blue-600 hover:text-blue-700 font-medium"
+              className="text-[#d6006e] hover:text-[#ff5aa8] font-semibold"
             >
               Help Center
             </a>
-            <span className="text-gray-400">•</span>
+            <span className="text-[#c9bbac]">•</span>
             <a
               href="/contact"
-              className="text-blue-600 hover:text-blue-700 font-medium"
+              className="text-[#d6006e] hover:text-[#ff5aa8] font-semibold"
             >
               Contact Us
             </a>
           </div>
         </div>
+      </div>
+
+      {/* Trust Strip */}
+      <div className="trust-strip bg-[#191016] text-white rounded-xl p-5 mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+        <span className="flex items-center gap-2"><span className="w-2 h-2 bg-[#d6006e] rounded-full"></span>Cash on Delivery</span>
+        <span className="flex items-center gap-2"><span className="w-2 h-2 bg-[#d6006e] rounded-full"></span>bKash &amp; Cards accepted</span>
+        <span className="flex items-center gap-2"><span className="w-2 h-2 bg-[#d6006e] rounded-full"></span>7-day easy returns</span>
+        <span className="flex items-center gap-2"><span className="w-2 h-2 bg-[#d6006e] rounded-full"></span>Delivery to all 64 districts</span>
       </div>
     </div>
   );

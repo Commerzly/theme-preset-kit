@@ -128,14 +128,14 @@ export const CheckoutDesign = ({
 
   if (isEmpty) {
     return (
-      <div className="min-h-screen bg-gray-50 py-8">
+      <div className="min-h-screen bg-[#faf6f1] py-8">
         <div className="container mx-auto px-4 max-w-4xl">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Your cart is empty</h1>
-            <p className="text-gray-600 mb-8">Add some items to proceed to checkout.</p>
+          <div className="bg-white rounded-xl border-2 border-[#191016] p-8 text-center">
+            <h1 className="text-2xl text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Your cart is empty</h1>
+            <p className="text-[#6f6259] mb-8">Add some items to proceed to checkout.</p>
             <button
               onClick={onBackToCart}
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="px-6 py-3 bg-[#d6006e] text-white rounded-full font-bold hover:bg-[#ff5aa8] transition-colors"
             >
               Continue Shopping
             </button>
@@ -213,21 +213,21 @@ export const CheckoutDesign = ({
   console.log('🔍 BUTTON DEBUG: canProceedToPayment:', canProceedToPayment);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-[#faf6f1] py-8">
       {/* Breadcrumb */}
       <div className="container mx-auto px-4 mb-6">
         <nav className="flex" aria-label="Breadcrumb">
           <ol className="inline-flex items-center space-x-1 md:space-x-3">
             <li className="inline-flex items-center">
-              <a href="/" className="text-gray-700 hover:text-gray-900 text-sm font-medium">
+              <a href="/" className="text-[#191016] hover:text-[#d6006e] text-sm font-semibold">
                 Home
               </a>
             </li>
             <li className="inline-flex items-center">
-              <svg className="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-6 h-6 text-[#c9bbac]" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
               </svg>
-              <span className="text-gray-500 ml-1 md:ml-2 text-sm font-medium">Checkout</span>
+              <span className="text-[#6f6259] ml-1 md:ml-2 text-sm font-semibold">Checkout</span>
             </li>
           </ol>
         </nav>
@@ -254,12 +254,12 @@ export const CheckoutDesign = ({
               </div>
             )}
             {/* Shipping Details Section */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-xl border-2 border-[#191016] p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Shipping Details</h3>
+                <h3 className="text-lg text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Shipping Details</h3>
                 {!showAddressForm && addresses.length > 0 && (
                   <button
-                    className="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center gap-1"
+                    className="text-[#d6006e] hover:text-[#ff5aa8] text-sm font-semibold flex items-center gap-1"
                     onClick={() => setShowAddressForm(true)}
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -272,7 +272,7 @@ export const CheckoutDesign = ({
 
               {addressesLoading ? (
                 <div className="text-center py-4">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#d6006e] mx-auto"></div>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -283,7 +283,7 @@ export const CheckoutDesign = ({
                       return (
                         <button
                           key={index}
-                          className="w-full p-4 border border-gray-200 rounded-lg text-center text-blue-600 hover:bg-blue-50"
+                          className="w-full p-4 border-2 border-[#e0d5c8] rounded-xl text-center text-[#d6006e] font-semibold hover:bg-[#fdf2f8]"
                           onClick={() => setAddressExpanded(true)}
                         >
                           View {addresses.length - 2} more addresses
@@ -296,28 +296,28 @@ export const CheckoutDesign = ({
                     return (
                       <button
                         key={address.id}
-                        className={`w-full p-4 border rounded-lg text-left transition-colors ${
+                        className={`w-full p-4 border-2 rounded-xl text-left transition-colors ${
                           isSelected
-                            ? 'border-blue-500 bg-blue-50'
-                            : 'border-gray-200 hover:border-gray-300'
+                            ? 'border-[#191016] bg-[#fdf2f8]'
+                            : 'border-[#e0d5c8] hover:border-[#191016]'
                         }`}
                         onClick={() => onSetShippingAddress(address)}
                       >
                         <div className="flex items-start justify-between">
                           <div className="flex-grow">
-                            <h4 className="font-medium text-gray-900">{address.name}</h4>
-                            <p className="text-sm text-gray-600 mt-1">{address.address}</p>
-                            <p className="text-sm text-gray-600">{address.phone}</p>
+                            <h4 className="font-semibold text-[#191016]">{address.name}</h4>
+                            <p className="text-sm text-[#6f6259] mt-1">{address.address}</p>
+                            <p className="text-sm text-[#6f6259]">{address.phone}</p>
                             {address.isDefault && (
-                              <span className="inline-block mt-1 px-2 py-1 text-xs bg-green-100 text-green-800 rounded">
+                              <span className="inline-block mt-1 px-2 py-1 text-xs bg-[#fdf2f8] text-[#d6006e] font-semibold rounded-full">
                                 Default
                               </span>
                             )}
                           </div>
-                          <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                            isSelected ? 'border-blue-500' : 'border-gray-300'
+                          <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                            isSelected ? 'border-[#d6006e]' : 'border-[#c9bbac]'
                           }`}>
-                            {isSelected && <div className="w-2 h-2 bg-blue-500 rounded-full"></div>}
+                            {isSelected && <div className="w-2.5 h-2.5 bg-[#d6006e] rounded-full"></div>}
                           </div>
                         </div>
                       </button>
@@ -334,9 +334,9 @@ export const CheckoutDesign = ({
 
               {/* Add Address Form */}
               {showAddressForm && (
-                <div className={`mt-4 p-4 ${addresses.length === 0 ? 'bg-white' : 'bg-gray-50 border-2 border-dashed border-gray-300'} rounded-lg`}>
+                <div className={`mt-4 p-4 ${addresses.length === 0 ? 'bg-white' : 'bg-[#faf6f1] border-2 border-dashed border-[#191016]'} rounded-xl`}>
                   <div className="flex items-center justify-between mb-3">
-                    <h4 className="text-base font-medium text-gray-900">
+                    <h4 className="text-base font-bold text-[#191016]">
                       {addresses.length === 0 ? 'Shipping Address' : 'Add New Address'}
                     </h4>
                     {addresses.length > 0 && (
@@ -370,8 +370,8 @@ export const CheckoutDesign = ({
             </div>
 
             {/* Order Products Section */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Products</h3>
+            <div className="bg-white rounded-xl border-2 border-[#191016] p-6">
+              <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Order Products</h3>
 
               <div className="space-y-4">
                 {cartItems.map((cartItem, index) => {
@@ -380,8 +380,8 @@ export const CheckoutDesign = ({
                   const price = sku?.discountedPrice || sku?.price || cartItem.price || 0;
 
                   return (
-                    <div key={index} className="flex items-start gap-4 p-3 hover:bg-gray-50 rounded-lg">
-                      <div className="w-16 h-16 relative overflow-hidden rounded-md bg-gray-100 flex-shrink-0">
+                    <div key={index} className="flex items-start gap-4 p-3 hover:bg-[#faf6f1] rounded-xl">
+                      <div className="w-16 h-20 relative overflow-hidden rounded-lg bg-[#efe6dc] rangeen-weave flex-shrink-0">
                         {product?.thumbnail ? (
                           <Image
                             src={product.thumbnail}
@@ -398,14 +398,14 @@ export const CheckoutDesign = ({
                       </div>
 
                       <div className="flex-grow">
-                        <h4 className="font-medium text-gray-900 mb-1">
+                        <h4 className="font-semibold text-[#191016] mb-1">
                           {product?.name}
                         </h4>
-                        
+
                         {sku?.attributes && sku.attributes.length > 0 && (
                           <div className="flex flex-wrap gap-1 mb-2">
                             {sku.attributes.map((attr: any, attrIndex: number) => (
-                              <span key={attrIndex} className="text-sm bg-gray-100 text-gray-600 px-2 py-1 rounded">
+                              <span key={attrIndex} className="text-sm bg-[#faf6f1] border border-[#e0d5c8] text-[#6f6259] px-2 py-1 rounded-full">
                                 {attr.value}
                               </span>
                             ))}
@@ -413,11 +413,11 @@ export const CheckoutDesign = ({
                         )}
 
                         <div className="flex items-center justify-between">
-                          <p className="text-lg font-semibold text-gray-900">
+                          <p className="text-lg font-bold text-[#191016]">
                             ${(price * cartItem.quantity).toFixed(2)}
                           </p>
-                          <span className="text-sm text-gray-600">
-                            Quantity: <span className="font-semibold">{cartItem.quantity}</span>
+                          <span className="text-sm text-[#6f6259]">
+                            Quantity: <span className="font-semibold text-[#191016]">{cartItem.quantity}</span>
                           </span>
                         </div>
                       </div>
@@ -428,8 +428,8 @@ export const CheckoutDesign = ({
             </div>
 
             {/* Payment Method Section */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Select Payment</h3>
+            <div className="bg-white rounded-xl border-2 border-[#191016] p-6">
+              <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Select Payment</h3>
 
               {/* Payment Type Selection */}
               <div className="flex gap-4 flex-wrap mb-6">
@@ -454,12 +454,12 @@ export const CheckoutDesign = ({
                         }
                       }}
                     >
-                      <div className="w-4 h-4 border border-gray-300 rounded-full flex items-center justify-center">
-                        <div className={`w-2 h-2 bg-blue-600 rounded-full transition-transform ${
+                      <div className="w-5 h-5 border-2 border-[#c9bbac] rounded-full flex items-center justify-center">
+                        <div className={`w-2.5 h-2.5 bg-[#d6006e] rounded-full transition-transform ${
                           paymentType === item.type ? 'scale-100' : 'scale-0'
                         }`}></div>
                       </div>
-                      <p className="text-sm font-medium text-gray-700">{item.label}</p>
+                      <p className="text-sm font-semibold text-[#191016]">{item.label}</p>
                     </button>
                   );
                 })}
@@ -473,10 +473,10 @@ export const CheckoutDesign = ({
                   return (
                     <button
                       key={index}
-                      className={`p-4 border rounded-lg transition-colors ${
+                      className={`p-4 border-2 rounded-xl transition-colors ${
                         isActive
-                          ? 'border-blue-500 bg-blue-50'
-                          : 'border-gray-200 hover:border-gray-300'
+                          ? 'border-[#191016] bg-[#fdf2f8]'
+                          : 'border-[#e0d5c8] hover:border-[#191016]'
                       }`}
                       onClick={() => onSetPaymentGateway(gateway)}
                     >
@@ -508,14 +508,14 @@ export const CheckoutDesign = ({
 
               {/* Order Notes */}
               <div className="mt-6">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-[#191016] mb-2">
                   Order Notes (Optional)
                 </label>
                 <textarea
                   value={orderNote}
                   onChange={(e) => setOrderNote(e.target.value)}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border-2 border-[#e0d5c8] rounded-xl focus:outline-none focus:border-[#191016]"
                   placeholder="Any special instructions for your order..."
                 />
               </div>
@@ -525,8 +525,8 @@ export const CheckoutDesign = ({
 
           {/* Right Column - Order Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 sticky top-8">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Summary</h3>
+            <div className="bg-white rounded-xl border-2 border-[#191016] p-6 sticky top-8">
+              <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Order Summary</h3>
 
               {/* Products in Summary */}
               <div className="space-y-4 mb-6">
@@ -537,7 +537,7 @@ export const CheckoutDesign = ({
 
                   return (
                     <div key={index} className="flex items-start gap-3">
-                      <div className="w-12 h-12 relative overflow-hidden rounded-md bg-gray-100 flex-shrink-0">
+                      <div className="w-12 h-14 relative overflow-hidden rounded-lg bg-[#efe6dc] rangeen-weave flex-shrink-0">
                         {product?.thumbnail ? (
                           <Image
                             src={product.thumbnail}
@@ -554,14 +554,14 @@ export const CheckoutDesign = ({
                       </div>
 
                       <div className="flex-grow min-w-0">
-                        <h4 className="font-medium text-gray-900 text-sm mb-1 truncate">
+                        <h4 className="font-semibold text-[#191016] text-sm mb-1 truncate">
                           {product?.name}
                         </h4>
-                        
+
                         {sku?.attributes && sku.attributes.length > 0 && (
                           <div className="flex flex-wrap gap-1 mb-1">
                             {sku.attributes.map((attr: any, attrIndex: number) => (
-                              <span key={attrIndex} className="text-xs bg-gray-100 text-gray-600 px-1 py-0.5 rounded">
+                              <span key={attrIndex} className="text-xs bg-[#faf6f1] border border-[#e0d5c8] text-[#6f6259] px-1.5 py-0.5 rounded-full">
                                 {attr.value}
                               </span>
                             ))}
@@ -570,11 +570,11 @@ export const CheckoutDesign = ({
 
                         <div className="flex items-center justify-between">
                           {cartItem.quantity > 1 && (
-                            <span className="text-sm text-gray-600 font-medium">
+                            <span className="text-sm text-[#6f6259] font-medium">
                               x{cartItem.quantity}
                             </span>
                           )}
-                          <p className="text-sm font-semibold text-gray-900">
+                          <p className="text-sm font-bold text-[#191016]">
                             ${(price * cartItem.quantity).toFixed(2)}
                           </p>
                         </div>
@@ -587,39 +587,39 @@ export const CheckoutDesign = ({
               {/* Pricing Breakdown */}
               <div className="space-y-2 mb-4">
                 <div className="flex justify-between">
-                  <p className="text-gray-600">Subtotal</p>
-                  <p className="font-medium text-gray-900">${subtotalPrice.toFixed(2)}</p>
+                  <p className="text-[#6f6259]">Subtotal</p>
+                  <p className="font-semibold text-[#191016]">${subtotalPrice.toFixed(2)}</p>
                 </div>
 
                 {discount > 0 && (
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Discount</span>
-                    <span className="text-green-600">-${discount.toFixed(2)}</span>
+                    <span className="text-[#6f6259]">Discount</span>
+                    <span className="font-semibold text-[#d6006e]">-${discount.toFixed(2)}</span>
                   </div>
                 )}
 
                 {couponDiscount > 0 && (
                   <div className="flex justify-between items-center">
                     <div className="flex items-center justify-between">
-                      <p className="text-gray-600">Discount</p>
+                      <p className="text-[#6f6259]">Discount</p>
                       <button
-                        className="text-sm text-red-600 font-medium underline ml-2"
+                        className="text-sm text-[#d6006e] font-semibold underline ml-2"
                         onClick={onRemoveCoupon}
                       >
                         Remove
                       </button>
                     </div>
-                    <p className="font-medium text-green-600">
+                    <p className="font-semibold text-[#d6006e]">
                       -${couponDiscount.toFixed(2)}
                     </p>
                   </div>
                 )}
 
                 <div className="flex justify-between">
-                  <p className="text-gray-600">Shipping</p>
-                  <p className="font-medium text-gray-900">
-                    {shippingCharge === 0 
-                      ? "FREE" 
+                  <p className="text-[#6f6259]">Shipping</p>
+                  <p className="font-semibold text-[#191016]">
+                    {shippingCharge === 0
+                      ? "FREE"
                       : `$${shippingCharge.toFixed(2)}`
                     }
                   </p>
@@ -627,36 +627,36 @@ export const CheckoutDesign = ({
 
                 {taxAmount > 0 && (
                   <div className="flex justify-between">
-                    <p className="text-gray-600">Tax</p>
-                    <p className="font-medium text-gray-900">${taxAmount.toFixed(2)}</p>
+                    <p className="text-[#6f6259]">Tax</p>
+                    <p className="font-semibold text-[#191016]">${taxAmount.toFixed(2)}</p>
                   </div>
                 )}
 
-                <div className="border-t border-gray-200 pt-2">
-                  <div className="flex justify-between">
-                    <p className="text-lg font-semibold text-gray-900">TOTAL</p>
-                    <p className="text-lg font-bold text-gray-900">${totalPrice.toFixed(2)}</p>
+                <div className="border-t-2 border-[#191016] pt-3">
+                  <div className="flex justify-between items-baseline">
+                    <p className="text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '18px' }}>TOTAL</p>
+                    <p className="text-[#d6006e]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '22px' }}>${totalPrice.toFixed(2)}</p>
                   </div>
                 </div>
               </div>
 
               {/* Coupon Section */}
               {!couponCode && (
-                <div className="border border-gray-200 rounded-lg p-4 mb-4">
+                <div className="border-2 border-[#e0d5c8] rounded-xl p-4 mb-4">
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
                       handleApplyCoupon();
                     }}
                   >
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-[#191016] mb-2">
                       Gift Card / Discount code
                     </label>
 
                     <div className="flex gap-2">
                       <input
                         type="text"
-                        className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                        className="flex-1 px-4 py-2 border-2 border-[#e0d5c8] rounded-full focus:outline-none focus:border-[#191016] text-sm"
                         placeholder="Enter your code"
                         required
                         value={couponInput}
@@ -665,7 +665,7 @@ export const CheckoutDesign = ({
 
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 disabled:opacity-50 text-sm font-medium"
+                        className="px-5 py-2 bg-[#191016] text-white rounded-full hover:bg-[#d6006e] disabled:opacity-50 text-sm font-bold transition-colors"
                         disabled={isApplyingCoupon || !couponInput.trim()}
                       >
                         Apply
@@ -678,7 +678,7 @@ export const CheckoutDesign = ({
 
               {/* Confirm Order Button */}
               <button
-                className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium relative"
+                className="w-full px-6 py-3 bg-[#d6006e] text-white rounded-full hover:bg-[#ff5aa8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-bold relative"
                 disabled={disabled}
                 onClick={handleConfirmOrder}
               >
@@ -698,9 +698,9 @@ export const CheckoutDesign = ({
           {buyNowLoading && (
             <div className="fixed inset-0 bg-black/20 flex items-center justify-center z-50">
               <div className="bg-white rounded-lg p-8 text-center max-w-sm mx-4">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Loading Product...</h3>
-                <p className="text-gray-600">Please wait while we prepare your checkout.</p>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#d6006e] mx-auto mb-4"></div>
+                <h3 className="text-lg text-[#191016] mb-2" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Loading Product...</h3>
+                <p className="text-[#6f6259]">Please wait while we prepare your checkout.</p>
               </div>
             </div>
           )}

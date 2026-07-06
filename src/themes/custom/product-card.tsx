@@ -92,13 +92,11 @@ const ProductCard = ({
 					/>
 				</button>
 
-				{/* Discount Tag */}
+				{/* Discount Tag — magenta pill */}
 				{discountText && (
 					<div
-						className={`absolute left-0 top-0 text-white bg-blue-600 -rotate-45 flex items-end justify-center -translate-x-1/2 -translate-y-1/2 shadow-md ${
-							type === "xs"
-								? "w-24 h-20 text-xs"
-								: "w-28 h-24 text-sm"
+						className={`absolute left-3 top-3 z-10 rounded-full bg-magenta text-white ${
+							type === "xs" ? "text-[10px]" : "text-xs"
 						}`}
 						style={{
 							...(settings?.discountTagBGColor && {
@@ -108,7 +106,7 @@ const ProductCard = ({
 								color: settings.discountTagTextColor,
 							}),
 						}}>
-						<p className="font-semibold px-2 py-1">
+						<p className="font-bold uppercase tracking-wide px-3 py-1">
 							{discountText}
 						</p>
 					</div>
@@ -146,7 +144,7 @@ const ProductCard = ({
 
 							{/* Price or Out of Stock */}
 							{isOutOfStock ? (
-								<p className="w-[95%] py-1.5 px-1 text-center bg-gray-200 text-base font-medium text-blue-600 rounded-md">
+								<p className="w-[95%] py-1.5 px-1 text-center bg-cream border-2 border-ink text-base font-bold text-ink rounded-full">
 									Out of stock !
 								</p>
 							) : (
@@ -177,7 +175,7 @@ const ProductCard = ({
 											className="py-0.5 sm:py-2"
 										/>
 									) : (
-										<p className="text-xs md:text-sm text-blue-700 font-semibold mt-2">
+										<p className="text-xs md:text-sm text-[#8a7a6c] font-semibold mt-2">
 											No Review Yet
 										</p>
 									)}
@@ -254,7 +252,7 @@ const RatingStars = ({
 			<svg
 				key={star}
 				className={`${size === "sm" ? "w-3 h-3" : "w-4 h-4"} ${
-					star <= rating ? "text-yellow-400" : "text-gray-300"
+					star <= rating ? "text-magenta" : "text-gray-300"
 				} fill-current`}
 				viewBox="0 0 20 20">
 				<path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -277,11 +275,11 @@ const Button = ({
 	onClick?: () => void;
 	disabled?: boolean;
 }) => {
-	const baseClasses = "px-4 py-2 rounded-lg font-medium transition-colors";
+	const baseClasses = "px-5 py-2.5 rounded-full font-bold transition-colors";
 	const typeClasses = {
-		primary: "bg-blue-600 hover:bg-blue-700 text-white",
-		secondary: "bg-green-600 hover:bg-green-700 text-white",
-		gray: "bg-gray-500 hover:bg-gray-600 text-white",
+		primary: "bg-magenta hover:bg-primary-600 text-white",
+		secondary: "bg-ink hover:bg-magenta text-white",
+		gray: "bg-ink hover:bg-magenta text-white",
 	};
 
 	return (
@@ -304,15 +302,15 @@ const getCardClasses = (
 	isOutOfStock: boolean
 ): string => {
 	let classes =
-		"w-full h-full p-0 bg-white cursor-pointer relative overflow-hidden border-[0.5px] border-gray-200 transition-all duration-300";
+		"w-full h-full p-0 bg-white cursor-pointer relative overflow-hidden border-2 border-ink rounded-xl transition-transform duration-300";
 
 	// Type-specific classes
 	if (type === "xl") classes += " ";
 	if (type === "2lg") classes += " p-0";
-	if (type === "lg") classes += " border-none rounded-sm hover:shadow-md";
+	if (type === "lg") classes += " rounded-xl";
 	if (type === "md" || type === "xs") classes += " flex items-center";
 	if (type === "full") classes += " md:flex items-center";
-	if (type === "sm") classes += " hover:shadow-md";
+	if (type === "sm") classes += " ";
 
 	// State classes
 	if (cart) classes += " bg-transparent";
@@ -360,7 +358,7 @@ const getCardTextContentsClasses = (type: ProductCardProps["type"]): string => {
 
 const getProductTitleClasses = (type: ProductCardProps["type"]): string => {
 	let classes =
-		"leading-[1.3] text-xs text-gray-800 sm:text-sm md:text-base font-semibold mt-0 overflow-hidden mb-1 line-clamp-2";
+		"leading-[1.3] text-xs text-ink sm:text-sm md:text-base font-bold mt-0 overflow-hidden mb-1 line-clamp-2";
 
 	if (type === "full") classes += " text-base";
 	if (type === "xs") classes += " text-xs sm:text-sm font-semibold w-full";
@@ -404,11 +402,11 @@ const CardPriceTag = ({
 		reverse ? "flex-row-reverse justify-end" : ""
 	} ${size === "lg" ? "text-lg" : ""} ${className}`;
 
-	const priceClasses = `text-sm md:text-base font-bold text-blue-600 ${
+	const priceClasses = `text-sm md:text-base font-bold text-ink ${
 		size === "lg" ? "text-base md:text-2xl" : ""
 	}`;
 
-	const prePriceClasses = `text-xs md:text-sm text-gray-500 relative ${
+	const prePriceClasses = `text-xs md:text-sm text-[#9a8c80] relative ${
 		size === "lg" ? "text-sm md:text-base" : ""
 	}`;
 
@@ -418,7 +416,7 @@ const CardPriceTag = ({
 
 			{!!previousPrice && previousPrice > price && (
 				<span className={prePriceClasses}>
-					<span className="absolute top-1/2 left-0 w-full h-[1px] bg-gray-500"></span>
+					<span className="absolute top-1/2 left-0 w-full h-[1px] bg-[#9a8c80]"></span>
 					{currency(previousPrice)}
 				</span>
 			)}
@@ -447,7 +445,9 @@ const CardButtons = ({
 	<div className="flex gap-2 mt-2">
 		{buyNow && (
 			<AnimatedButton
-				className={`${type === "full" ? "w-full" : "px-6"} no-click`}
+				className={`${
+					type === "full" ? "w-full" : "px-6"
+				} rounded-full font-bold no-click`}
 				btnType="secondary"
 				onClick={onBuyNow}
 				disabled={isOutOfStock}>
@@ -457,7 +457,9 @@ const CardButtons = ({
 
 		{addToCard && (
 			<AnimatedButton
-				className={`${type === "full" ? "w-full" : "px-6"} no-click`}
+				className={`${
+					type === "full" ? "w-full" : "px-6"
+				} rounded-full font-bold no-click`}
 				btnType="gray"
 				onClick={onAddToCart}
 				disabled={isOutOfStock}

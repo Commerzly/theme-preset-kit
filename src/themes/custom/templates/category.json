@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "type": "category",
+  "name": "Category page",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "category-featured-default",
+      "name": "category.featured",
+      "active": false,
+      "data": { "settings": { "title": "Featured", "limit": 10 } }
+    },
+    {
+      "id": "category-main-default",
+      "name": "category.main",
+      "active": true,
+      "data": { "settings": {} }
+    }
+  ]
+}

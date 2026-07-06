@@ -22,7 +22,7 @@ const ProductCardContainer = ({ productV2, type, settings, className, ...props }
 
 // Product Row Slider Component
 const ProductRowSlider = ({
-	products,
+	products = [],
 	loading,
 	settings,
 	colLimit = 5,

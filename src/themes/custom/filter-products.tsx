@@ -16,9 +16,9 @@ const FilterProductsLoading = () => (
 		<div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
 			{[...Array(5)].map((_, index) => (
 				<div key={index} className="animate-pulse">
-					<div className="aspect-square bg-gray-200 rounded-lg mb-2"></div>
-					<div className="h-4 bg-gray-200 rounded mb-1"></div>
-					<div className="h-3 bg-gray-200 rounded w-2/3"></div>
+					<div className="aspect-product rangeen-weave rounded-xl border-2 border-ink mb-3"></div>
+					<div className="h-4 bg-secondary-100 rounded mb-1"></div>
+					<div className="h-3 bg-secondary-100 rounded w-2/3"></div>
 				</div>
 			))}
 		</div>
@@ -29,10 +29,10 @@ const FilterProductsLoading = () => (
 const FilterProductsError = ({ error }: { error: any }) => (
 	<div className="container mx-auto px-4">
 		<div className="text-center py-8">
-			<p className="text-red-600 mb-4">Failed to load products</p>
+			<p className="text-ink font-semibold mb-4">Failed to load products</p>
 			<button
 				onClick={() => window.location.reload()}
-				className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+				className="bg-magenta text-white px-6 py-3 rounded-full font-bold hover:bg-primary-600 transition-colors">
 				Try Again
 			</button>
 		</div>
@@ -95,7 +95,9 @@ const FilterProducts = ({
 						uid={`filter-${widgetId}`}
 						colLimit={5}
 						onProductClick={(product) => {
-							ProductActionService.product?.viewProduct?.();
+							ProductActionService.product.viewProduct(
+								product.slug
+							);
 						}}
 					/>
 				)}

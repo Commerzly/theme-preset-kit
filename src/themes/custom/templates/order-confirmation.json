@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "type": "order-confirmation",
+  "name": "Order confirmation page",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "oc-main-default",
+      "name": "order-confirmation.main",
+      "active": true,
+      "data": { "settings": {} }
+    },
+    {
+      "id": "oc-details-default",
+      "name": "order-confirmation.details",
+      "active": true,
+      "data": { "settings": { "title": "Your details" } }
+    },
+    {
+      "id": "oc-reco-default",
+      "name": "order-confirmation.recommendations",
+      "active": false,
+      "data": { "settings": { "title": "You may also like", "limit": 10 } }
+    }
+  ]
+}

@@ -27,9 +27,9 @@ const CartItemCard = ({
   const itemTotal = item.totalPrice;
 
   return (
-    <div className="cart-item flex items-center gap-4 p-4 bg-white border border-gray-200 rounded-lg">
+    <div className="cart-item flex items-center gap-4 p-4 bg-white border-2 border-[#191016] rounded-xl">
       {/* Product Image */}
-      <div className="cart-item__image flex-shrink-0 w-20 h-20 relative overflow-hidden rounded-md bg-gray-100">
+      <div className="cart-item__image flex-shrink-0 w-20 h-24 relative overflow-hidden rounded-lg bg-[#efe6dc] rangeen-weave">
         {item.product.thumbnail ? (
           <Image
             src={item.product.thumbnail}
@@ -47,11 +47,11 @@ const CartItemCard = ({
 
       {/* Product Details */}
       <div className="cart-item__details flex-grow">
-        <h3 className="font-medium text-gray-900 mb-1">{item.product.name}</h3>
-        
+        <h3 className="font-semibold text-[#191016] mb-1">{item.product.name}</h3>
+
         {/* Attributes */}
         {item.sku.attributes && item.sku.attributes.length > 0 && (
-          <div className="attributes text-sm text-gray-600 mb-2">
+          <div className="attributes text-sm text-[#6f6259] mb-2">
             {item.sku.attributes.map((attr, index) => (
               <span key={index}>
                 {attr.key}: {attr.value}
@@ -63,11 +63,11 @@ const CartItemCard = ({
 
         {/* Price */}
         <div className="price-info flex items-center gap-2">
-          <span className="text-lg font-semibold text-gray-900">
+          <span className="text-lg font-bold text-[#191016]">
             ${(item.sku.discountedPrice || item.sku.price).toFixed(2)}
           </span>
           {item.sku.discountedPrice && item.sku.price > item.sku.discountedPrice && (
-            <span className="text-sm text-gray-500 line-through">
+            <span className="text-sm text-[#9a8c80] line-through">
               ${item.sku.price.toFixed(2)}
             </span>
           )}
@@ -75,7 +75,7 @@ const CartItemCard = ({
 
         {/* Stock status */}
         {item.sku.stockQuantity < 10 && (
-          <p className="text-sm text-orange-600 mt-1">
+          <p className="text-sm text-[#d6006e] font-semibold mt-1">
             Only {item.sku.stockQuantity} left in stock
           </p>
         )}
@@ -91,7 +91,7 @@ const CartItemCard = ({
         <button
           onClick={() => handleQuantityChange(item.quantity - 1)}
           disabled={isLoading || item.quantity <= 1}
-          className="w-8 h-8 flex items-center justify-center rounded-md border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-[#191016] text-[#191016] font-bold hover:bg-[#191016] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           -
         </button>
@@ -99,7 +99,7 @@ const CartItemCard = ({
         <button
           onClick={() => handleQuantityChange(item.quantity + 1)}
           disabled={isLoading || item.quantity >= item.sku.stockQuantity}
-          className="w-8 h-8 flex items-center justify-center rounded-md border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-[#191016] text-[#191016] font-bold hover:bg-[#191016] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           +
         </button>
@@ -107,7 +107,7 @@ const CartItemCard = ({
 
       {/* Item Total */}
       <div className="cart-item__total text-right">
-        <p className="text-lg font-semibold text-gray-900">
+        <p className="text-lg font-bold text-[#191016]">
           ${itemTotal.toFixed(2)}
         </p>
       </div>
@@ -148,34 +148,32 @@ const CartSummary = ({
   isLoading: boolean;
 }) => {
   return (
-    <div className="cart-summary bg-white border border-gray-200 rounded-lg p-6 sticky top-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Summary</h3>
-      
+    <div className="cart-summary bg-white border-2 border-[#191016] rounded-xl p-6 sticky top-6">
+      <h3 className="text-xl text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Order summary</h3>
+
       <div className="space-y-3 mb-4">
         <div className="flex justify-between">
-          <span className="text-gray-600">Subtotal ({itemsCount} items)</span>
-          <span className="font-medium">${subtotal.toFixed(2)}</span>
+          <span className="text-[#6f6259]">Subtotal ({itemsCount} items)</span>
+          <span className="font-semibold text-[#191016]">${subtotal.toFixed(2)}</span>
         </div>
-        
+
         {shippingCharge > 0 && (
           <div className="flex justify-between">
-            <span className="text-gray-600">Shipping</span>
-            <span className="font-medium">${shippingCharge.toFixed(2)}</span>
+            <span className="text-[#6f6259]">Shipping</span>
+            <span className="font-semibold text-[#191016]">${shippingCharge.toFixed(2)}</span>
           </div>
         )}
-        
+
         {discount > 0 && (
           <div className="flex justify-between">
-            <span className="text-green-600">Discount</span>
-            <span className="font-medium text-green-600">-${discount.toFixed(2)}</span>
+            <span className="text-[#6f6259]">Discount</span>
+            <span className="font-semibold text-[#d6006e]">-${discount.toFixed(2)}</span>
           </div>
         )}
-        
-        <hr className="border-gray-200" />
-        
-        <div className="flex justify-between text-lg font-semibold">
-          <span>Total</span>
-          <span>${totalAmount.toFixed(2)}</span>
+
+        <div className="border-t-2 border-[#191016] pt-4 flex justify-between items-baseline">
+          <span className="text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '20px' }}>Total</span>
+          <span className="text-[#d6006e]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '24px' }}>${totalAmount.toFixed(2)}</span>
         </div>
       </div>
 
@@ -183,22 +181,22 @@ const CartSummary = ({
         <button
           onClick={onProceedToCheckout}
           disabled={isLoading}
-          className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="w-full bg-[#d6006e] text-white py-3 px-4 rounded-full font-bold hover:bg-[#ff5aa8] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          {isLoading ? "Processing..." : "Proceed to Checkout"}
+          {isLoading ? "Processing..." : "Checkout"}
         </button>
-        
+
         <button
           onClick={onContinueShopping}
-          className="w-full border border-gray-300 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+          className="w-full border-2 border-[#191016] text-[#191016] py-3 px-4 rounded-full font-bold hover:bg-[#191016] hover:text-white transition-colors"
         >
           Continue Shopping
         </button>
       </div>
 
       {/* Security badges */}
-      <div className="mt-4 pt-4 border-t border-gray-200">
-        <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
+      <div className="mt-4 pt-4 border-t border-[#eee2d6]">
+        <div className="flex items-center justify-center gap-2 text-sm text-[#6f6259]">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
@@ -218,11 +216,11 @@ const EmptyCartState = ({
   return (
     <div className="empty-cart text-center py-16">
       <div className="empty-cart__icon text-6xl mb-4">🛒</div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h2>
-      <p className="text-gray-600 mb-6">Looks like you haven't added any items to your cart yet.</p>
+      <h2 className="text-2xl text-[#191016] mb-2" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Your cart is empty</h2>
+      <p className="text-[#6f6259] mb-6">Looks like you haven't added any items to your cart yet.</p>
       <button
         onClick={onContinueShopping}
-        className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+        className="bg-[#d6006e] text-white px-6 py-3 rounded-full font-bold hover:bg-[#ff5aa8] transition-colors"
       >
         Start Shopping
       </button>
@@ -354,18 +352,18 @@ const CartPage = ({
   }
 
   return (
-    <div className="cart-page max-w-7xl mx-auto px-4 py-8">
+    <div className="cart-page max-w-7xl mx-auto px-4 py-8 bg-[#faf6f1]">
       {/* Header */}
       <div className="cart-header flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Shopping Cart</h1>
-          <p className="text-gray-600 mt-1">{cartCount} item(s) in your cart</p>
+          <h1 className="text-3xl text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', letterSpacing: '-0.01em' }}>Shopping Cart</h1>
+          <p className="text-[#6f6259] mt-1">{cartCount} item(s) in your cart</p>
         </div>
-        
+
         {cartItems.length > 0 && (
           <button
             onClick={handleClearCart}
-            className="text-red-600 hover:text-red-700 font-medium"
+            className="text-[#d6006e] hover:text-[#ff5aa8] font-semibold"
           >
             Clear Cart
           </button>

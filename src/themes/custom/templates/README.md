@@ -1,0 +1,67 @@
+# Default page templates — builder section layouts
+
+This folder ships the **default layout** for the storefront's system pages
+(product, category, search, …) as data the merchant's visual builder can then
+reorder, toggle, and restyle. It complements the React page designs
+(`../single-product-page.tsx`, `../category-page.tsx`, …): the `.tsx` files
+control **how a section looks**, these JSON files control **which sections show
+and in what order**.
+
+## File shape
+
+One JSON per system page type. Each is a builder **page template**:
+
+```jsonc
+{
+  "schemaVersion": 1,         // bump-safe contract version (stamped on publish)
+  "type": "product",          // system page type (the route it customises)
+  "name": "Product page",
+  "status": "published",
+  "settings": {},             // page-level: bg, padding, customCSS, … (optional)
+  "widgets": [                // ordered list of SECTIONS
+    { "id": "...", "name": "<section-type>", "active": true, "data": { "settings": {} } }
+  ]
+}
+```
+
+A **section** reuses the builder widget shape: `name` is the section type the
+storefront renders, `active` toggles it, `data.settings` holds its options.
+Every section also accepts shared style settings: `containerType`
+(`container` | `full-width`), `paddingTop`, `paddingBottom`, `bgColor`.
+
+## Implemented pages & their sections
+
+| File | `type` | Sections (★ = required) | Notes |
+|------|--------|--------------------------|-------|
+| `product.json` | `product` | ★ `product.main`, `product.related` | related: `title`, `limit`, `source` (`category`\|`brand`) |
+| `category.json` | `category` | `category.featured`, ★ `category.main` | featured: `title`, `limit` |
+| `search.json` | `search` | ★ `search.main` | — |
+| `order-confirmation.json` | `order-confirmation` | ★ `order-confirmation.main`, `order-confirmation.details`, `order-confirmation.recommendations` | details echoes submitted checkout fields; reco: `title`, `limit` |
+| `wishlist.json` | `wishlist` | ★ `wishlist.main` | — |
+| `not-found.json` | `not-found` | ★ `not-found.main` | fields: `title`, `message`, `buttonLabel`, `buttonUrl` |
+
+Required sections can be toggled off but not deleted. `cart`, `checkout`, `login`,
+`register` and `account` are not section-customisable yet (the storefront keeps
+its hardcoded page; the builder shows them as "Coming soon").
+
+## How it renders
+
+The storefront route fetches `pages/templates/{type}.json` from S3. If present, it
+renders the sections in order via the section component map, passing each the
+route context (e.g. the current product). If absent, it falls back to the
+hardcoded theme page — so a partial theme still works, and pages roll out one at
+a time.
+
+## Custom checkout fields
+
+Merchant-defined checkout questions (gift message, delivery note, …) that persist
+to the order live in a sibling folder: see `../checkout-fields/`.
+
+## Shipping these in a theme
+
+1. Edit / add a template JSON here (and tune the matching `.tsx` design for look).
+2. `npm run validate && npm run build && npm run package`.
+3. On theme apply, the templates seed into the merchant's shop; the merchant can
+   further customise them in the dashboard (Online Shop → Default pages).
+
+Full developer reference: app 12 (`developer-doc`) → **Default page builder**.

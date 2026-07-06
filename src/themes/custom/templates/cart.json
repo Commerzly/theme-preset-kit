@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "type": "cart",
+  "name": "Cart page",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "cart-main-default",
+      "name": "cart.main",
+      "active": true,
+      "data": { "settings": {} }
+    },
+    {
+      "id": "cart-recommendations-default",
+      "name": "cart.recommendations",
+      "active": false,
+      "data": {
+        "settings": { "title": "You may also like", "limit": 10 }
+      }
+    }
+  ]
+}

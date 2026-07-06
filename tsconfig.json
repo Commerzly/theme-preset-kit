@@ -15,6 +15,7 @@
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": ".",
+    "types": ["react", "react-dom", "node", "webpack-env"],
     "paths": {
       "@theme/*": ["src/themes/custom/*"],
       "@preview/*": ["preview/*"],
@@ -22,9 +23,9 @@
       "@layouts/*": ["src/themes/custom/layouts/*"],
       "@styles/*": ["src/themes/custom/styles/*"],
       "@config/*": ["src/themes/custom/config/*"],
-      "@assets/*": ["src/themes/custom/assets/*"]
+      "@assets/*": ["src/themes/custom/assets/*"],
+      "@/*": ["src/*"]
     },
-    "types": ["react", "react-dom", "node"],
     "allowSyntheticDefaultImports": true
   },
   "include": [

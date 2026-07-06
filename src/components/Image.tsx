@@ -19,6 +19,7 @@ interface ImageProps {
   unoptimized?: boolean; // Next.js prop - ignored in our implementation
   onLoad?: () => void;
   onError?: () => void;
+  onClick?: React.MouseEventHandler<HTMLImageElement>;
 }
 
 const Image: React.FC<ImageProps> = ({
@@ -33,6 +34,7 @@ const Image: React.FC<ImageProps> = ({
   objectFit = 'cover',
   onLoad,
   onError,
+  onClick,
   // Ignore Next.js specific props
   layout,
   unoptimized,
@@ -66,6 +68,7 @@ const Image: React.FC<ImageProps> = ({
       loading={loading}
       onLoad={onLoad}
       onError={onError}
+      onClick={onClick}
     />
   );
 };

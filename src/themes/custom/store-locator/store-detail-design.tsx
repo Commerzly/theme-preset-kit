@@ -30,32 +30,32 @@ export const StoreDetailDesign = ({
     onBackToList,
 }: StoreDetailDesignProps) => {
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-cream">
             <div className="container mx-auto px-4 py-8">
                 {/* Header */}
                 <div className="mb-8">
                     <button
                         onClick={onBackToList}
-                        className="mb-4 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
+                        className="mb-4 px-6 py-2.5 border-2 border-ink text-ink font-bold rounded-full hover:bg-ink hover:text-white transition-colors"
                     >
                         ← Back to Store List
                     </button>
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">{store.name}</h1>
-                    <p className="text-gray-600">{store.address}</p>
+                    <h1 className="text-3xl font-display text-ink mb-2">{store.name}</h1>
+                    <p className="text-secondary-400">{store.address}</p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {/* Store Information */}
                     <div className="space-y-6">
                         {/* Contact Info */}
-                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                            <h2 className="text-xl font-bold text-gray-900 mb-4">Contact Information</h2>
+                        <div className="bg-white rounded-xl border-2 border-ink p-6">
+                            <h2 className="text-xl font-display text-ink mb-4">Contact Information</h2>
                             <div className="space-y-3">
-                                <p className="text-gray-600">
-                                    <span className="font-medium">📍 Address:</span> {store.address}
+                                <p className="text-secondary-400">
+                                    <span className="font-bold text-ink">📍 Address:</span> {store.address}
                                 </p>
-                                <p className="text-gray-600">
-                                    <span className="font-medium">📞 Phone:</span> {store.phone}
+                                <p className="text-secondary-400">
+                                    <span className="font-bold text-ink">📞 Phone:</span> {store.phone}
                                 </p>
                                 {store.email && (
                                     <p className="text-gray-600">
@@ -71,32 +71,32 @@ export const StoreDetailDesign = ({
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                            <h2 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
+                        <div className="bg-white rounded-xl border-2 border-ink p-6">
+                            <h2 className="text-xl font-display text-ink mb-4">Quick Actions</h2>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <button
                                     onClick={onGetDirections}
-                                    className="px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-center"
+                                    className="px-4 py-3 bg-magenta text-white font-bold rounded-full hover:bg-primary-600 transition-colors text-center"
                                 >
                                     🗺️ Get Directions
                                 </button>
                                 <button
                                     onClick={onCallStore}
-                                    className="px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-center"
+                                    className="px-4 py-3 bg-ink text-white font-bold rounded-full hover:bg-secondary-700 transition-colors text-center"
                                 >
                                     📞 Call Store
                                 </button>
                                 {store.email && (
                                     <button
                                         onClick={onEmailStore}
-                                        className="px-4 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-center"
+                                        className="px-4 py-3 border-2 border-ink text-ink font-bold rounded-full hover:bg-ink hover:text-white transition-colors text-center"
                                     >
                                         ✉️ Email Store
                                     </button>
                                 )}
                                 <button
                                     onClick={onShareStore}
-                                    className="px-4 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors text-center"
+                                    className="px-4 py-3 border-2 border-ink text-ink font-bold rounded-full hover:bg-ink hover:text-white transition-colors text-center"
                                 >
                                     📤 Share Store
                                 </button>
@@ -107,7 +107,7 @@ export const StoreDetailDesign = ({
                         {store.description && (
                             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
                                 <h2 className="text-xl font-bold text-gray-900 mb-4">About This Store</h2>
-                                <p className="text-gray-600 leading-relaxed">{store.description}</p>
+                                <p className="text-secondary-400 leading-relaxed">{store.description}</p>
                             </div>
                         )}
 
@@ -119,7 +119,7 @@ export const StoreDetailDesign = ({
                                     {store.images.map((image, index) => (
                                         <div
                                             key={index}
-                                            className="relative aspect-square cursor-pointer overflow-hidden rounded-lg border border-gray-200 hover:shadow-md transition-shadow"
+                                            className="relative aspect-square cursor-pointer overflow-hidden rounded-lg border-2 border-ink hover:opacity-90 transition-opacity"
                                             onClick={() => onImageClick(index)}
                                         >
                                             <img
@@ -136,7 +136,7 @@ export const StoreDetailDesign = ({
 
                     {/* Map */}
                     <div className="lg:sticky lg:top-8">
-                        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                        <div className="bg-white rounded-xl border-2 border-ink p-4">
                             <h2 className="text-xl font-bold text-gray-900 mb-4">Location</h2>
                             <div className="h-96">
                                 <iframe

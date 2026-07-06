@@ -8,6 +8,9 @@
 export { useState, useEffect, useRef, useCallback, useMemo, Suspense } from 'react';
 export { default as React } from 'react';
 
+// Local type imports used by inline container types below
+import type { CategoryItem } from '../types/category';
+
 // Local Image and Link Components (Next.js replacements)
 export { default as Image } from '../components/Image';
 export { default as Link } from '../components/Link';
@@ -22,21 +25,21 @@ export type { HeaderProps, ShopData } from '../types/header';
 export type { HeroSectionProps, HeroSettings, HeroSlideProps } from '../types/hero';
 export type { ProductCardProps, ProductItem, ProductItemV2, ProductDetailsSkus } from '../types/product';
 export type { BannerCardProps, ShowBannersSectionProps } from '../types/banner';
-export type { AllCategoriesSectionProps, CategoryCardProps, CategoryItem, CategoryPageProps } from '../types/category';
+export type { AllCategoriesSectionProps, CategoryCardProps, CategoryItem } from '../types/category';
 export type { CartItem, AddressItem, OrderItem as ApiOrderItem } from '../types/api-types';
-export type { PaymentGateway, CheckoutFormData, OrderItem, PaymentTypeValue } from '../types/order';
+export type { CheckoutFormData, OrderItem, DeliveryChargeItem, DeliveryChargeSettings } from '../types/order';
 export { PaymentType } from '../types/order';
+export type { PaymentGateway } from '../types/order';
 export type { LoginFormData } from '../types/auth';
 export type { RegisterFormData } from '../types/auth';
 export type { BlogDetailProps, BlogItem, BlogSectionProps, BlogCardProps, BlogWidgetProps, NumberedPaginationProps } from '../types/blog';
 export type { CarouselOptions } from '../types/carousel';
 export type { ContentEditorWidgetProps } from '../types/content-editor-widget';
 export type { FeaturedProductsProps } from '../types/product-slider';
-export type { FilterProductsProps, SectionHeaderFilterProps } from '../types/filter-products';
-export type { TabItem } from '../types/builder';
+export type { FilterProductsProps, SectionHeaderFilterProps, TabItem } from '../types/filter-products';
 export type { FooterProps, MenuItem } from '../types/footer';
 export type { WidgetSettings } from '../types/builder';
-export type { ProductDescriptionSectionProps, ProductTopSectionProps, SingleProductPageProps, ProductContentProps, ProductImageGalleryProps, SingleProductCardProps, SingleProductSectionProps } from '../types/single-prodduct';
+export type { ProductDescriptionSectionProps, ProductTopSectionProps, QuickViewSectionProps, SingleProductPageProps, ProductContentProps, ProductImageGalleryProps, SingleProductCardProps, SingleProductSectionProps } from '../types/single-prodduct';
 export type { SearchPageProps, SearchParams, SearchResultItem } from '../types/search';
 export type { SingleProductWidgetProps } from '../types/single-product-widget';
 export type { TrendingProductsProps } from '../types/trending-products';
@@ -63,6 +66,10 @@ export { default as ProductRowSlider } from '../components/product/products-slid
 export { useProductData } from '../hooks/useProductData';
 export { useFormatters } from '../contexts/locale-context';
 export { useWindowSize } from '../hooks/useWindowSize';
+export { useThemeColors, usePrimaryColors, useButtonColors } from '../hooks/useThemeColors';
+
+// Mock store selectors (kit-local; app 03 exports the real ones)
+export { useProductSettings } from '../stores/shop-store';
 
 // Mock Containers & Services for Theme Preview
 // These are simplified implementations for theme development
@@ -95,24 +102,34 @@ const ProductDescriptionContainer = ({ children, ...props }: any) => (
 	<div className="product-description-section">{children}</div>
 );
 
-// Mock ProductActionService
+// Mock ProductActionService (mirrors app 03's ProductActionService API surface)
 const ProductActionService = {
 	addToCart: () => console.log('Add to cart'),
 	addToWishlist: () => console.log('Add to wishlist'),
 	buyNow: () => console.log('Buy now'),
 	product: {
-		id: 1,
-		name: 'Sample Product',
-		slug: 'sample-product',
-		thumbnail: 'https://via.placeholder.com/300x300',
-		price: 99.99,
-		originalPrice: 129.99,
-		discount: 30,
-		rating: 4.5,
-		reviewCount: 128,
-		isNew: false,
-		isOnSale: true
-	} as Product, // Mock product property with sample data
+		viewProduct: (slug: string) => {
+			console.log('View product:', slug);
+		},
+		quickView: (productSlug: string) => {
+			console.log('Quick view:', productSlug);
+		},
+		compareProduct: (productId: string) => {
+			console.log('Compare product:', productId);
+		},
+		buyNow: (productId: string) => {
+			console.log('Buy now:', productId);
+		},
+		addToCart: async (productId: string, quantity: number = 1) => {
+			console.log('Add to cart:', { productId, quantity });
+		},
+		addToWishlist: async (productId: string) => {
+			console.log('Add to wishlist:', productId);
+		},
+		shareProduct: (productUrl: string) => {
+			console.log('Share product:', productUrl);
+		},
+	},
 };
 
 export { ProductCardContainer };
@@ -121,103 +138,254 @@ export { ProductTopContainer };
 export { ProductDescriptionContainer };
 export { ProductActionService };
 
-// Container Types (simplified for theme preview)
-export type Banner = { id: number; title: string; image: string; description?: string; cta?: string; };
-export type Product = { 
-  id: number; 
-  name: string; 
-  slug: string; 
-  thumbnail: string; 
-  image?: string;
-  price?: number;
+// Container Types (shapes mirror app 03's container-exported types exactly)
+
+// From app 03 `@/containers/home/home-container`
+export interface Banner {
+  id: number;
+  title: string;
+  description?: string;
+  image: string;
+  link?: string;
+  cta?: string;
+}
+export interface Product {
+  id: number;
+  name: string;
+  slug: string;
+  image: string;
+  price: number;
   originalPrice?: number;
-  discount?: number;
   rating?: number;
   reviewCount?: number;
   isNew?: boolean;
   isOnSale?: boolean;
-  viewProduct?: () => void;
-};
-export type Category = { id: number; name: string; slug: string; image?: string; productCount?: number; };
-export type OrderConfirmationOrderItem = { 
-  id: number; 
-  name: string; 
-  quantity: number; 
-  price: number; 
-  orderNumber?: string;
-  createdAt?: string;
-  status?: string;
-  paymentStatus?: string;
-  totalAmount?: number;
-  shippingAddress?: any;
-  billingAddress?: any;
-  paymentMethod?: string;
-  trackingNumber?: string;
-  estimatedDelivery?: string;
-  items?: Array<{
-    id: number;
+  discount?: number;
+}
+export interface Category {
+  id: number;
+  name: string;
+  slug: string;
+  image: string;
+  productCount?: number;
+}
+
+// From app 03 `@/containers/category-page-container`
+export interface CategoryPageProps {
+  // Builder layout settings (grid columns, show/hide filters & sort, heading).
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  layoutSettings?: any;
+  // Category data
+  category: CategoryItem | null;
+  subcategories: CategoryItem[];
+
+  // Products data
+  products: any[];
+  totalProducts: number;
+  productsLoading: boolean;
+
+  // Filter data
+  brands: any[];
+  attributes: any;
+
+  // Loading states
+  categoryLoading: boolean;
+
+  // Error states
+  error: string | null;
+
+  // Actions
+  onFilterChange: (filters: any) => void;
+  onProductLoadMore: (page: number) => void;
+  onBreadcrumbClick: (path: string) => void;
+
+  // Filter state
+  activeFilters: any;
+
+  // Mobile filter drawer — shared so the toolbar's "Filters" trigger and the
+  // filters drawer (separate decomposed atoms in different columns) control one
+  // open state. Optional so the monolith theme page ignores it.
+  mobileFiltersOpen?: boolean;
+  setMobileFiltersOpen?: (open: boolean) => void;
+
+  // Meta data for SEO
+  metaData: {
+    title: string;
+    description: string;
+    keywords: string;
+    image: string;
+  };
+}
+
+// From app 03 `@/containers/order-confirmation/order-confirmation-container`
+export interface OrderConfirmationOrderItemDetails {
+  id: number;
+  productId: number;
+  skuId: number;
+  quantity: number;
+  price: number;
+  totalPrice: number;
+  product: {
     name: string;
-    quantity: number;
-    price: number;
-    image?: string;
-    attributes?: Array<{
-      name: string;
+    slug: string;
+    thumbnail: string;
+  };
+  sku: {
+    sku: string;
+    attributes: Array<{
+      key: string;
       value: string;
     }>;
-  }>;
-  deliveryCharge?: number;
-  discountAmount?: number;
-  taxAmount?: number;
-  subtotal?: number;
+  };
+}
+export interface OrderConfirmationOrderItem {
+  id?: number;
+  orderNumber?: string;
+  status?: string;
+  totalAmount?: number;
+  grandTotal?: number;
   paidAmount?: number;
+  paid?: number;
+  deliveryCharge?: number;
+  shippingCharge?: number;
+  discountAmount?: number;
+  discount?: number;
+  couponDiscount?: number;
+  taxAmount?: number;
+
+  // Flexible items structure
+  items?: OrderConfirmationOrderItemDetails[];
+  products?: any[]; // saas-frontend uses products array
+
+  // Flexible customer/user structure
+  customer?: {
+    id?: number;
+    name?: string;
+    email?: string;
+    phone?: string;
+  };
+  user?: {
+    id?: number;
+    firstName?: string;
+    lastName?: string;
+    email?: string;
+    phone?: string;
+  };
+
+  // Flexible address structure
+  shippingAddress?: {
+    id?: number;
+    name?: string;
+    phone?: string;
+    email?: string;
+    address?: string;
+    street?: string;
+  };
+  shippingName?: string;
+  shippingPhone?: string;
+  shippingEmail?: string;
+  shippingStreet?: string;
+  shippingCountry?: string;
+
+  billingAddress?: {
+    id?: number;
+    name?: string;
+    phone?: string;
+    email?: string;
+    address?: string;
+  };
+
+  paymentMethod?: string;
+  paymentType?: string;
+  paymentStatus?: string;
+  deliveryStatus?: string;
   notes?: string;
-};
-export type PreOrderProduct = Product & { 
-  preOrderPrice?: number; 
-  images?: string[];
-  availableDate?: string;
+  note?: string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  estimatedDelivery?: string;
+  trackingNumber?: string;
+
+  // Additional saas-frontend fields
+  subtotal?: number;
+  subTotal?: number;
+  due?: number;
+  offer?: any;
+  [key: string]: any; // Allow any additional fields from API
+}
+
+// From app 03 `@/containers/pre-order/pre-order-container`
+export interface PreOrderProduct {
+  id: number;
+  name: string;
+  slug: string;
+  description: string;
+  images: string[];
+  basePrice: number;
   estimatedPrice?: number;
-  basePrice?: number;
-  description?: string;
-  features?: string[];
-  specifications?: Array<{ key: string; value: string; }>;
-  minQuantity?: number;
+  availableDate?: string;
+  minQuantity: number;
   maxQuantity?: number;
-  isActive?: boolean;
-};
-export type PreOrderFormData = { 
-  name: string; 
-  phone: string; 
-  email: string; 
-  quantity?: number;
+  features: string[];
+  specifications: Record<string, string>;
+  isActive: boolean;
+}
+export interface PreOrderFormData {
+  quantity: number;
+  customerName: string;
+  email: string;
+  phone: string;
+  address: string;
+  notes?: string;
+  agreeToTerms: boolean;
+}
+export interface PreOrderFormErrors {
+  quantity?: string;
   customerName?: string;
+  email?: string;
+  phone?: string;
   address?: string;
   notes?: string;
-  agreeToTerms?: boolean;
-};
-export type PreOrderFormErrors = Partial<PreOrderFormData>;
-export type RequestOrderFormData = { 
-  productName: string; 
-  quantity: number; 
-  notes?: string; 
+  agreeToTerms?: string;
+}
+
+// From app 03 `@/containers/request-order/request-order-container`
+export interface RequestOrderFormData {
+  productName: string;
+  productImage?: File;
+  customerName: string;
+  email: string;
+  phone: string;
+  address: string;
+  message?: string;
+  quantity: number;
+  targetPrice?: number;
+}
+export interface RequestOrderFormErrors {
+  productName?: string;
+  productImage?: string;
+  customerName?: string;
+  email?: string;
   phone?: string;
   address?: string;
   message?: string;
-  targetPrice?: number;
-  customerName?: string;
+  quantity?: string;
+  targetPrice?: string;
+}
+
+// From app 03 `@/containers/store-locator/store-locator-container`
+export interface Store {
+  id: number;
+  name: string;
+  slug: string;
+  address: string;
+  phone: string;
   email?: string;
-  productImage?: string;
-};
-export type RequestOrderFormErrors = Partial<RequestOrderFormData>;
-export type Store = { 
-  id: number; 
-  name: string; 
-  address: string; 
-  phone: string; 
-  email?: string;
+  lat: number;
+  lng: number;
   openTime?: string;
+  closeTime?: string;
+  openDays?: string[];
   images?: string[];
-  lat?: number;
-  lng?: number;
   description?: string;
-};
+}

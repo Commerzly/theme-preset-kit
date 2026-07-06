@@ -27,7 +27,7 @@ const VideoLoading = ({
 					: 16 / 9,
 		}}>
 		<div className="flex flex-col items-center gap-4">
-			<div className="w-12 h-12 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
+			<div className="w-12 h-12 border-4 border-gray-300 border-t-magenta rounded-full animate-spin"></div>
 			<p className="text-gray-500 text-sm">Loading video...</p>
 		</div>
 	</div>
@@ -64,7 +64,7 @@ const VideoError = ({ onRetry }: { onRetry: () => void }) => (
 			</div>
 			<button
 				onClick={onRetry}
-				className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+				className="bg-magenta text-white px-6 py-2.5 rounded-full font-bold hover:bg-primary-600 transition-colors">
 				Try Again
 			</button>
 		</div>

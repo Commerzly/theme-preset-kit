@@ -48,8 +48,8 @@ const RightIcon = ({ className }: { className?: string }) => (
 
 // Show More Button Component
 const ShowMoreButton = ({ type, text }: { type: string; text?: string }) => (
-	<button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
-		{text || "View All"}
+	<button className="bg-magenta hover:bg-primary-600 text-white px-6 py-2.5 rounded-full font-bold transition-colors">
+		{text || "View all →"}
 	</button>
 );
 
@@ -81,10 +81,10 @@ const FilterItem = ({
 	onClick: () => void;
 }) => (
 	<button
-		className={`flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors whitespace-nowrap ${
+		className={`flex items-center gap-2 px-5 py-2 rounded-full border-2 font-bold transition-colors whitespace-nowrap ${
 			isActive
-				? "bg-blue-600 text-white border-blue-600"
-				: "bg-white text-gray-700 border-gray-300 hover:border-blue-300 hover:text-blue-600"
+				? "bg-ink text-white border-ink"
+				: "bg-white text-ink border-ink hover:bg-magenta hover:text-white hover:border-magenta"
 		}`}
 		onClick={onClick}>
 		{item.logo && (
@@ -138,11 +138,11 @@ const SectionHeaderFilter = ({
 	};
 
 	return (
-		<div className="section-header filter-header bg-white border-b border-gray-200 py-4">
+		<div className="section-header filter-header bg-cream border-b-2 border-ink py-4">
 			<div className="container mx-auto px-4">
 				<div className="flex items-center justify-between gap-4">
 					<div className="flex-1 min-w-0">
-						<h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-4">
+						<h2 className="font-display text-2xl md:text-3xl tracking-tight text-ink mb-4">
 							{title}
 						</h2>
 

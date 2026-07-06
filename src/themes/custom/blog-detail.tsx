@@ -23,7 +23,7 @@ const BlogBreadcrumb = ({
   ];
 
   return (
-    <nav className="breadcrumb flex items-center space-x-2 text-sm text-gray-600 mb-6">
+    <nav className="breadcrumb flex items-center space-x-2 text-sm text-secondary-400 mb-6">
       {breadcrumbs.map((crumb, index) => (
         <div key={index} className="flex items-center">
           {index > 0 && (
@@ -33,8 +33,8 @@ const BlogBreadcrumb = ({
           )}
           <button
             onClick={crumb.onClick}
-            className={`hover:text-blue-600 transition-colors ${
-              index === breadcrumbs.length - 1 ? 'text-gray-900 font-medium' : ''
+            className={`hover:text-magenta transition-colors ${
+              index === breadcrumbs.length - 1 ? 'text-ink font-bold' : ''
             }`}
           >
             {crumb.name}
@@ -136,16 +136,16 @@ const RelatedProducts = ({
   if (!products || products.length === 0) return null;
 
   return (
-    <div className="related-products bg-gray-50 p-6 rounded-xl mb-8">
-      <h3 className="text-xl font-semibold text-gray-900 mb-4">Related Products</h3>
+    <div className="related-products bg-cream border-2 border-ink p-6 rounded-xl mb-8">
+      <h3 className="text-xl font-display text-ink mb-4">Related Products</h3>
       <div className="space-y-4">
         {products.map((product) => (
           <button
             key={product.id}
             onClick={() => onProductClick(product.slug)}
-            className="flex items-center w-full text-left hover:bg-gray-100 p-2 rounded-md transition-colors"
+            className="flex items-center w-full text-left hover:bg-white p-2 rounded-lg transition-colors"
           >
-            <div className="w-16 h-16 relative rounded-md overflow-hidden bg-gray-200 flex-shrink-0">
+            <div className="w-16 h-16 relative rounded-lg overflow-hidden border-2 border-ink rangeen-weave flex-shrink-0">
               {product.thumbnail ? (
                 <Image
                   src={product.thumbnail}
@@ -161,11 +161,11 @@ const RelatedProducts = ({
               )}
             </div>
             <div className="ml-3 flex-1">
-              <h4 className="text-sm font-medium text-gray-900 line-clamp-2">
+              <h4 className="text-sm font-bold text-ink line-clamp-2">
                 {product.name}
               </h4>
               {product.price && (
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm text-secondary-400 mt-1">
                   ${product.price}
                 </p>
               )}
@@ -199,14 +199,14 @@ const BlogSidebar = ({
 
       {/* Categories */}
       {blog?.categories && blog.categories.length > 0 && (
-        <div className="categories-widget bg-gray-50 p-6 rounded-xl">
-          <h3 className="text-xl font-semibold text-gray-900 mb-4">Categories</h3>
+        <div className="categories-widget bg-cream border-2 border-ink p-6 rounded-xl">
+          <h3 className="text-xl font-display text-ink mb-4">Categories</h3>
           <ul className="space-y-2">
             {blog.categories.map((category: any) => (
               <li key={category.id}>
                 <button
                   onClick={() => onCategoryClick(category.slug)}
-                  className="text-gray-700 hover:text-blue-600 transition-colors flex items-center justify-between w-full text-left"
+                  className="text-ink hover:text-magenta font-semibold transition-colors flex items-center justify-between w-full text-left"
                 >
                   <span>{category.name}</span>
                 </button>
@@ -218,14 +218,14 @@ const BlogSidebar = ({
 
       {/* Tags */}
       {blog?.tags && blog.tags.length > 0 && (
-        <div className="tags-widget bg-gray-50 p-6 rounded-xl">
-          <h3 className="text-xl font-semibold text-gray-900 mb-4">Tags</h3>
+        <div className="tags-widget bg-cream border-2 border-ink p-6 rounded-xl">
+          <h3 className="text-xl font-display text-ink mb-4">Tags</h3>
           <div className="flex flex-wrap gap-2">
             {blog.tags.map((tag: any) => (
               <button
                 key={tag.id}
                 onClick={() => onTagClick(tag.slug)}
-                className="text-sm px-3 py-1 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full transition-colors"
+                className="text-sm px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-white rounded-full transition-colors"
               >
                 #{tag.name}
               </button>
@@ -271,7 +271,7 @@ const BlogDetail = (props: BlogDetailProps & {
 
   if (loading) {
     return (
-      <div className="blog-detail-loading min-h-screen bg-gray-50">
+      <div className="blog-detail-loading min-h-screen bg-cream">
         <div className="container mx-auto px-4 py-8">
           <div className="animate-pulse">
             {/* Header Skeleton */}
@@ -297,18 +297,18 @@ const BlogDetail = (props: BlogDetailProps & {
 
   if (error) {
     return (
-      <div className="blog-detail-error min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="blog-detail-error min-h-screen bg-cream flex items-center justify-center">
         <div className="text-center">
           <div className="text-red-400 mb-4">
             <svg className="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
             </svg>
           </div>
-          <h2 className="text-xl font-semibold text-gray-900 mb-2">Something went wrong</h2>
-          <p className="text-gray-600 mb-4">{error}</p>
+          <h2 className="text-xl font-display text-ink mb-2">Something went wrong</h2>
+          <p className="text-secondary-400 mb-4">{error}</p>
           <button
             onClick={onBack}
-            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+            className="bg-magenta text-white font-bold px-6 py-2.5 rounded-full hover:bg-primary-600 transition-colors"
           >
             Back to Blog
           </button>
@@ -319,13 +319,13 @@ const BlogDetail = (props: BlogDetailProps & {
 
   if (!blog) {
     return (
-      <div className="blog-not-found min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="blog-not-found min-h-screen bg-cream flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-xl font-semibold text-gray-900 mb-2">Blog post not found</h2>
-          <p className="text-gray-600 mb-4">The blog post you're looking for doesn't exist.</p>
+          <h2 className="text-xl font-display text-ink mb-2">Blog post not found</h2>
+          <p className="text-secondary-400 mb-4">The blog post you're looking for doesn't exist.</p>
           <button
             onClick={onBack}
-            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+            className="bg-magenta text-white font-bold px-6 py-2.5 rounded-full hover:bg-primary-600 transition-colors"
           >
             Back to Blog
           </button>
@@ -335,7 +335,7 @@ const BlogDetail = (props: BlogDetailProps & {
   }
 
   return (
-    <div className="blog-detail bg-gray-50 min-h-screen">
+    <div className="blog-detail bg-cream min-h-screen">
       {/* Hero Section */}
       <div className="blog-hero relative">
         <div className="aspect-[16/9] md:aspect-[21/9] relative bg-gray-900 overflow-hidden">
@@ -360,7 +360,7 @@ const BlogDetail = (props: BlogDetailProps & {
                     <button
                       key={category.id}
                       onClick={() => onCategoryClick(category.slug)}
-                      className="text-sm px-3 py-1 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
+                      className="text-sm px-3 py-1 bg-magenta text-white font-bold uppercase tracking-wide rounded-full hover:bg-primary-600 transition-colors"
                     >
                       {category.name}
                     </button>
@@ -368,7 +368,7 @@ const BlogDetail = (props: BlogDetailProps & {
                 </div>
               )}
               
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-4xl mb-4">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-display text-white max-w-4xl mb-4">
                 {blog.title}
               </h1>
               
@@ -397,7 +397,7 @@ const BlogDetail = (props: BlogDetailProps & {
             {/* Article Content */}
             <article className="lg:w-2/3">
               {/* Share Buttons */}
-              <div className="flex justify-end mb-8 pb-6 border-b border-gray-200">
+              <div className="flex justify-end mb-8 pb-6 border-b-2 border-ink">
                 <ShareButtons
                   url={`${window.location.origin}${metaData.url}`}
                   title={blog.title}
@@ -422,13 +422,13 @@ const BlogDetail = (props: BlogDetailProps & {
               {/* Tags */}
               {blog.tags && blog.tags.length > 0 && (
                 <div className="tags-section mb-12">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Tags</h3>
+                  <h3 className="text-lg font-display text-ink mb-3">Tags</h3>
                   <div className="flex flex-wrap gap-2">
                     {blog.tags.map((tag: any) => (
                       <button
                         key={tag.id}
                         onClick={() => onTagClick(tag.slug)}
-                        className="text-sm px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-full transition-colors"
+                        className="text-sm px-3 py-1 border border-ink text-ink hover:bg-ink hover:text-white rounded-full transition-colors"
                       >
                         #{tag.name}
                       </button>
@@ -453,15 +453,15 @@ const BlogDetail = (props: BlogDetailProps & {
           {/* Related Blogs */}
           {relatedBlogs && relatedBlogs.length > 0 && (
             <section className="related-blogs mt-16">
-              <h2 className="text-2xl font-bold text-gray-900 mb-8">Related Posts</h2>
+              <h2 className="text-2xl font-display text-ink mb-8">Related Posts</h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {relatedBlogs.map((relatedBlog) => (
                   <article
                     key={relatedBlog.id}
-                    className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow cursor-pointer"
+                    className="bg-white rounded-xl border-2 border-ink overflow-hidden transition-colors cursor-pointer"
                     onClick={() => window.location.href = `/blog/${relatedBlog.slug}`}
                   >
-                    <div className="aspect-[16/10] relative bg-gray-200">
+                    <div className="aspect-[16/10] relative rangeen-weave">
                       {relatedBlog.featuredImage && (
                         <Image
                           src={relatedBlog.featuredImage}
@@ -473,10 +473,10 @@ const BlogDetail = (props: BlogDetailProps & {
                       )}
                     </div>
                     <div className="p-6">
-                      <h3 className="font-bold text-gray-900 mb-2 line-clamp-2">
+                      <h3 className="font-display text-ink mb-2 line-clamp-2">
                         {relatedBlog.title}
                       </h3>
-                      <p className="text-gray-600 text-sm line-clamp-2">
+                      <p className="text-secondary-400 text-sm line-clamp-2">
                         {relatedBlog.excerpt}
                       </p>
                     </div>

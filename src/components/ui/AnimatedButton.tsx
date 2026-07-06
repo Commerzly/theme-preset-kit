@@ -8,6 +8,10 @@ interface AnimatedButtonProps {
   onClick?: () => void;
   disabled?: boolean;
   isAddToCart?: boolean;
+  /** Merchant-authored overrides (product detail buttons). When set, they win
+   *  over the theme palette. */
+  bgColor?: string;
+  textColor?: string;
 }
 
 const AnimatedButton: React.FC<AnimatedButtonProps> = ({
@@ -17,6 +21,8 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
   onClick,
   disabled = false,
   isAddToCart = false,
+  bgColor,
+  textColor,
 }) => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -27,6 +33,12 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
     secondary: 'bg-green-600 hover:bg-green-700 text-white',
     gray: 'bg-gray-500 hover:bg-gray-600 text-white',
   };
+
+  // Merchant override wins (product-detail custom buttons).
+  const overrideStyle: React.CSSProperties | undefined =
+    bgColor && !(showSuccess && isAddToCart)
+      ? { backgroundColor: bgColor, color: textColor || '#FFFFFF' }
+      : undefined;
 
   const handleClick = () => {
     if (disabled || isAnimating) return;
@@ -61,6 +73,7 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
         showSuccess && isAddToCart && 'bg-green-600',
         className
       )}
+      style={overrideStyle}
       onClick={handleClick}
       disabled={disabled}
     >

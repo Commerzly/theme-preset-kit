@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "type": "wishlist",
+  "name": "Wishlist page",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "wishlist-main-default",
+      "name": "wishlist.main",
+      "active": true,
+      "data": { "settings": {} }
+    }
+  ]
+}

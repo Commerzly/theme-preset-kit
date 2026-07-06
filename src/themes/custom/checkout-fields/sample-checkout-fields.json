@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "description": "Sample custom checkout field definitions a theme can ship. Each becomes a question on the checkout form; the answer is saved on the order and shown in the admin order detail, invoice and CSV export.",
+  "fields": [
+    {
+      "key": "gift_message",
+      "label": "Gift message",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Write a message for the gift…",
+      "sortOrder": 0,
+      "active": true,
+      "flowToCourier": false
+    },
+    {
+      "key": "delivery_note",
+      "label": "Delivery instructions",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Landmark, gate, floor, preferred time…",
+      "sortOrder": 1,
+      "active": true,
+      "flowToCourier": true
+    },
+    {
+      "key": "preferred_delivery_time",
+      "label": "Preferred delivery time",
+      "type": "select",
+      "required": false,
+      "options": [
+        { "label": "Morning (9am–12pm)", "value": "morning" },
+        { "label": "Afternoon (12pm–4pm)", "value": "afternoon" },
+        { "label": "Evening (4pm–8pm)", "value": "evening" }
+      ],
+      "sortOrder": 2,
+      "active": true,
+      "flowToCourier": true
+    },
+    {
+      "key": "vat_number",
+      "label": "VAT / business number",
+      "type": "text",
+      "required": false,
+      "placeholder": "For your invoice",
+      "sortOrder": 3,
+      "active": false,
+      "flowToCourier": false
+    }
+  ]
+}

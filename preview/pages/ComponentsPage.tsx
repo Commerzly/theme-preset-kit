@@ -1,3 +1,6 @@
+// @ts-nocheck — dev-only component showcase with hand-written mock data;
+// the mocks drift from the real (synced) platform types and that is OK here.
+// Real theme code is type-checked by `npm run build` / integration CI.
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "widget-def.schema.json",
+  "title": "Theme custom widget definition (widget.json)",
+  "description": "Builder-facing definition of a custom theme widget. Lives at src/themes/custom/widgets/x-<themeSlug>-<name>/widget.json next to the widget's index.tsx component. The merchant dashboard merges this into its builder gallery while the theme is active; the component is compiled into the storefront at integration time. Field types are restricted to the dashboard's native settings controls.",
+  "type": "object",
+  "required": ["name", "label", "fields"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^x-[a-z0-9-]+-[a-z0-9][a-z0-9-]*$",
+      "description": "Globally unique widget name, namespaced x-<themeSlug>-<widget>. MUST equal the folder name."
+    },
+    "label": { "type": "string", "minLength": 1, "description": "Gallery display name." },
+    "icon": {
+      "type": "string",
+      "description": "Icon key from the dashboard's iconRegistry (e.g. Sparkles, Images, ShoppingBag). Unknown keys fall back to Sparkles."
+    },
+    "description": { "type": "string" },
+    "preview": { "type": "string", "description": "Optional screenshot URL for the gallery preview pane." },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "defaults": {
+      "type": "object",
+      "description": "Initial widget.data for a fresh instance (deep-cloned). Convention: presentation settings under data.settings."
+    },
+    "fields": {
+      "type": "array",
+      "description": "Settings-panel controls. JSON-serializable subset of the dashboard's SettingsField (no condition/validate functions).",
+      "items": {
+        "type": "object",
+        "required": ["path", "label", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Dot path into widget.data (e.g. settings.title)."
+          },
+          "label": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "textarea",
+              "number",
+              "toggle",
+              "select",
+              "color",
+              "image",
+              "link",
+              "richtext"
+            ],
+            "description": "Control type — must be one of the dashboard's natively rendered field types."
+          },
+          "group": {
+            "type": "string",
+            "enum": ["content", "layout", "advanced"],
+            "description": "Settings-panel tab/group."
+          },
+          "placeholder": { "type": "string" },
+          "help": { "type": "string" },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number" },
+          "options": {
+            "type": "array",
+            "description": "For type=select.",
+            "items": {
+              "type": "object",
+              "required": ["value", "label"],
+              "additionalProperties": false,
+              "properties": {
+                "value": { "type": ["string", "number", "boolean"] },
+                "label": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

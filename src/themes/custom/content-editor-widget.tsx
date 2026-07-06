@@ -24,7 +24,7 @@ const ContentEditorWidget = ({
 		>
 			<div className={containerClasses}>
 				<div
-					className="html-content prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none"
+					className="html-content prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none text-ink prose-headings:font-display"
 					dangerouslySetInnerHTML={{
 						__html: content,
 					}}

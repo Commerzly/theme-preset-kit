@@ -19,7 +19,8 @@ export const RegisterDesign = ({
     onNavigateToLogin,
 }: RegisterDesignProps) => {
     const [formData, setFormData] = useState<RegisterFormData>({
-        name: "",
+        firstName: "",
+        lastName: "",
         phone: "",
         email: "",
         password: "",
@@ -36,34 +37,52 @@ export const RegisterDesign = ({
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen flex items-center justify-center bg-cream py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-md w-full space-y-8">
-                <div>
-                    <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                <div className="text-center">
+                    <p className="kicker mb-3">Join Rangeen</p>
+                    <h2 className="text-center text-3xl font-display text-ink">
                         Create your account
                     </h2>
                 </div>
 
                 <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-                    <div className="rounded-md shadow-sm space-y-4">
-                        <div>
-                            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-                                Full Name *
-                            </label>
-                            <input
-                                id="name"
-                                name="name"
-                                type="text"
-                                required
-                                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                placeholder="Enter your full name"
-                                value={formData.name}
-                                onChange={(e) => handleInputChange("name", e.target.value)}
-                            />
+                    <div className="rounded-xl border-2 border-ink bg-white p-6 space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <label htmlFor="firstName" className="block text-sm font-semibold text-ink">
+                                    First Name *
+                                </label>
+                                <input
+                                    id="firstName"
+                                    name="firstName"
+                                    type="text"
+                                    required
+                                    className="mt-1 appearance-none relative block w-full px-4 py-3 border-2 border-ink placeholder-secondary-300 text-ink rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta sm:text-sm"
+                                    placeholder="First name"
+                                    value={formData.firstName}
+                                    onChange={(e) => handleInputChange("firstName", e.target.value)}
+                                />
+                            </div>
+                            <div>
+                                <label htmlFor="lastName" className="block text-sm font-semibold text-ink">
+                                    Last Name *
+                                </label>
+                                <input
+                                    id="lastName"
+                                    name="lastName"
+                                    type="text"
+                                    required
+                                    className="mt-1 appearance-none relative block w-full px-4 py-3 border-2 border-ink placeholder-secondary-300 text-ink rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta sm:text-sm"
+                                    placeholder="Last name"
+                                    value={formData.lastName}
+                                    onChange={(e) => handleInputChange("lastName", e.target.value)}
+                                />
+                            </div>
                         </div>
 
                         <div>
-                            <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
+                            <label htmlFor="phone" className="block text-sm font-semibold text-ink">
                                 Phone Number *
                             </label>
                             <input
@@ -71,7 +90,7 @@ export const RegisterDesign = ({
                                 name="phone"
                                 type="tel"
                                 required
-                                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                className="mt-1 appearance-none relative block w-full px-4 py-3 border-2 border-ink placeholder-secondary-300 text-ink rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta sm:text-sm"
                                 placeholder="Enter your phone number"
                                 value={formData.phone}
                                 onChange={(e) => handleInputChange("phone", e.target.value)}
@@ -79,14 +98,15 @@ export const RegisterDesign = ({
                         </div>
 
                         <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                                Email Address (Optional)
+                            <label htmlFor="email" className="block text-sm font-semibold text-ink">
+                                Email Address *
                             </label>
                             <input
                                 id="email"
                                 name="email"
                                 type="email"
-                                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                required
+                                className="mt-1 appearance-none relative block w-full px-4 py-3 border-2 border-ink placeholder-secondary-300 text-ink rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta sm:text-sm"
                                 placeholder="Enter your email address"
                                 value={formData.email}
                                 onChange={(e) => handleInputChange("email", e.target.value)}
@@ -94,7 +114,7 @@ export const RegisterDesign = ({
                         </div>
 
                         <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                            <label htmlFor="password" className="block text-sm font-semibold text-ink">
                                 Password *
                             </label>
                             <input
@@ -102,7 +122,7 @@ export const RegisterDesign = ({
                                 name="password"
                                 type="password"
                                 required
-                                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                className="mt-1 appearance-none relative block w-full px-4 py-3 border-2 border-ink placeholder-secondary-300 text-ink rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta sm:text-sm"
                                 placeholder="Create a password"
                                 value={formData.password}
                                 onChange={(e) => handleInputChange("password", e.target.value)}
@@ -110,7 +130,7 @@ export const RegisterDesign = ({
                         </div>
 
                         <div>
-                            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
+                            <label htmlFor="confirmPassword" className="block text-sm font-semibold text-ink">
                                 Confirm Password *
                             </label>
                             <input
@@ -118,7 +138,7 @@ export const RegisterDesign = ({
                                 name="confirmPassword"
                                 type="password"
                                 required
-                                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                className="mt-1 appearance-none relative block w-full px-4 py-3 border-2 border-ink placeholder-secondary-300 text-ink rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta sm:text-sm"
                                 placeholder="Confirm your password"
                                 value={formData.confirmPassword}
                                 onChange={(e) => handleInputChange("confirmPassword", e.target.value)}
@@ -127,7 +147,7 @@ export const RegisterDesign = ({
                     </div>
 
                     {error && (
-                        <div className="rounded-md bg-red-50 p-4">
+                        <div className="rounded-xl border-2 border-red-500 bg-red-50 p-4">
                             <p className="text-sm text-red-800">{error}</p>
                         </div>
                     )}
@@ -136,19 +156,19 @@ export const RegisterDesign = ({
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="group relative w-full flex justify-center py-3 px-4 text-sm font-bold rounded-full text-white bg-magenta hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-400 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {isLoading ? "Creating account..." : "Create Account"}
                         </button>
                     </div>
 
                     <div className="text-center">
-                        <span className="text-sm text-gray-600">
+                        <span className="text-sm text-secondary-400">
                             Already have an account?{" "}
                             <button
                                 type="button"
                                 onClick={onNavigateToLogin}
-                                className="font-medium text-indigo-600 hover:text-indigo-500"
+                                className="font-bold text-magenta hover:text-primary-600"
                             >
                                 Sign in
                             </button>

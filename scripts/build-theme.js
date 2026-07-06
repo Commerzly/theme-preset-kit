@@ -18,12 +18,15 @@ async function buildTheme() {
     console.log(chalk.yellow('→ Checking TypeScript compilation for custom theme...'));
     await checkTypeScriptErrors();
 
-    // Step 3: Create theme zip from src/themes/custom folder
-    console.log(chalk.yellow('→ Creating theme zip from src/themes/custom folder...'));
-    await createThemeZip();
+    // Step 3: Stage the theme into dist/theme (source .tsx files — the
+    // platform compiles them into the storefront at integration time) +
+    // theme.config.json alongside. package-theme.js zips this staging dir
+    // into the uploadable dist/theme.zip ({ theme/, theme.config.json, ... }).
+    console.log(chalk.yellow('→ Staging theme into dist/theme...'));
+    await createThemeDist();
 
     console.log(chalk.green.bold('\n✅ Theme built successfully!\n'));
-    console.log(chalk.cyan('Output: dist/theme.zip\n'));
+    console.log(chalk.cyan('Output: dist/theme (run "npm run package" for the uploadable zip)\n'));
 
     // Show build stats
     const stats = await getBuildStats();
@@ -61,7 +64,9 @@ async function checkTypeScriptErrors() {
         "noUnusedParameters": false,
         "exactOptionalPropertyTypes": false,
         "noImplicitReturns": true,
-        "noFallthroughCasesInSwitch": true
+        "noFallthroughCasesInSwitch": true,
+        "baseUrl": ".",
+        "paths": { "@/*": ["src/*"] }
       },
       "include": [
         "src/themes/custom/**/*",
@@ -104,54 +109,22 @@ async function checkTypeScriptErrors() {
   }
 }
 
-async function createThemeZip() {
-  return new Promise((resolve, reject) => {
-    const sourceDir = path.join(__dirname, '../src/themes/custom');
-    const outputPath = path.join(__dirname, '../dist/theme.zip');
-    
-    // Check if source directory exists
-    if (!fs.pathExistsSync(sourceDir)) {
-      reject(new Error(`Source directory not found: ${sourceDir}`));
-      return;
-    }
-    
-    // Create a file to stream archive data to
-    const output = fs.createWriteStream(outputPath);
-    const archive = archiver('zip', {
-      zlib: { level: 9 } // Maximum compression
-    });
+async function createThemeDist() {
+  const sourceDir = path.join(__dirname, '../src/themes/custom');
+  const themeDir = path.join(__dirname, '../dist/theme');
 
-    // Listen for all archive data to be written
-    output.on('close', () => {
-      const sizeInMB = (archive.pointer() / 1024 / 1024).toFixed(2);
-      console.log(chalk.green(`  ✓ Theme zip created (${sizeInMB} MB)`));
-      console.log(chalk.gray(`    → dist/theme.zip`));
-      resolve();
-    });
+  if (!await fs.pathExists(sourceDir)) {
+    throw new Error(`Source directory not found: ${sourceDir}`);
+  }
 
-    // Handle warnings (e.g., stat failures and other non-blocking errors)
-    archive.on('warning', (err) => {
-      if (err.code === 'ENOENT') {
-        console.log(chalk.yellow(`  ⚠ ${err.message}`));
-      } else {
-        reject(err);
-      }
-    });
+  await fs.copy(sourceDir, themeDir);
+  await fs.copy(
+    path.join(__dirname, '../theme.config.json'),
+    path.join(__dirname, '../dist/theme.config.json')
+  );
 
-    // Handle errors
-    archive.on('error', (err) => {
-      reject(err);
-    });
-
-    // Pipe archive data to the file
-    archive.pipe(output);
-
-    // Add the entire custom theme folder contents to the archive root
-    archive.directory(sourceDir, false);
-
-    // Finalize the archive (this will trigger the 'close' event above)
-    archive.finalize();
-  });
+  console.log(chalk.green('  ✓ Theme staged'));
+  console.log(chalk.gray('    → dist/theme + dist/theme.config.json'));
 }
 
 async function getBuildStats() {

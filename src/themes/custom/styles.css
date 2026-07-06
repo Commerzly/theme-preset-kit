@@ -1,80 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Custom CSS layers for theme customization */
+/* =========================================================================
+   RANGEEN — bold everyday fashion (magenta on cream, Archivo display type)
+   ========================================================================= */
+
 @layer base {
-  /* Base styles */
   html {
     @apply scroll-smooth;
   }
-  
+
   body {
-    @apply font-sans text-gray-900 bg-white;
+    @apply font-sans text-ink bg-cream;
+    -webkit-font-smoothing: antialiased;
   }
-  
+
+  h1, h2, h3, .display {
+    font-family: '"Archivo Black"', 'Archivo', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
   /* Dark mode base styles */
   .dark body {
-    @apply text-gray-100 bg-gray-900;
+    @apply text-cream bg-secondary-900;
   }
 }
 
 @layer components {
-  /* Custom component styles */
+  /* Pill buttons — the RANGEEN signature */
   .btn {
-    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-bold rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
   }
-  
+
   .btn-primary {
-    @apply bg-primary text-white hover:bg-primary-600 focus:ring-primary-500;
+    @apply bg-magenta text-white hover:bg-primary-600 focus:ring-primary-400;
   }
-  
+
   .btn-secondary {
-    @apply bg-secondary text-white hover:bg-secondary-600 focus:ring-secondary-500;
+    @apply bg-ink text-white hover:bg-magenta focus:ring-secondary-500;
   }
-  
+
   .btn-outline {
-    @apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-primary-500;
+    @apply border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white focus:ring-ink;
   }
-  
+
+  /* Cards — 2px ink border, no soft shadow */
   .card {
-    @apply bg-white rounded-lg shadow-soft border border-gray-200 overflow-hidden;
+    @apply bg-white rounded-xl border-2 border-ink overflow-hidden;
   }
-  
+
   .card-dark {
-    @apply bg-gray-800 border-gray-700;
+    @apply bg-secondary-800 border-secondary-700 text-cream;
   }
-  
+
   .input {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500;
+    @apply w-full px-4 py-3 border-2 border-ink rounded-full bg-white placeholder-secondary-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta;
   }
-  
+
   .input-dark {
-    @apply bg-gray-700 border-gray-600 text-white placeholder-gray-300;
+    @apply bg-secondary-800 border-secondary-600 text-white placeholder-secondary-300;
+  }
+
+  /* Eyebrow / kicker label */
+  .kicker {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-magenta;
   }
 }
 
 @layer utilities {
-  /* Custom utility classes */
   .text-balance {
     text-wrap: balance;
   }
-  
+
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
-  
+
   .aspect-product {
-    aspect-ratio: 4/3;
+    aspect-ratio: 3/4;
   }
-  
+
   .aspect-hero {
     aspect-ratio: 16/9;
+  }
+
+  /* Textured placeholder used across cards (diagonal cream weave) */
+  .rangeen-weave {
+    background: repeating-linear-gradient(45deg, #efe6dc 0 12px, #e6dacd 12px 24px);
   }
 }
 
@@ -84,36 +103,35 @@
 }
 
 .hover-lift {
-  @apply transition-transform duration-200 hover:scale-105;
+  @apply transition-transform duration-200 hover:-translate-y-0.5;
 }
 
 .focus-ring {
-  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  @apply focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2;
 }
 
 /* Product card styles */
 .product-card {
-  @apply card hover-lift;
+  @apply transition-transform duration-200;
 }
 
 .product-card:hover {
-  @apply shadow-medium;
+  @apply -translate-y-0.5;
 }
 
 /* Navigation styles */
 .nav-link {
-  @apply text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors;
+  @apply text-ink hover:text-magenta px-3 py-2 text-sm font-semibold transition-colors;
 }
 
 .nav-link.active {
-  @apply text-primary-600;
+  @apply text-magenta;
 }
 
-/* Dark mode navigation */
 .dark .nav-link {
-  @apply text-gray-300 hover:text-primary-400;
+  @apply text-cream hover:text-magenta-light;
 }
 
 .dark .nav-link.active {
-  @apply text-primary-400;
+  @apply text-magenta-light;
 }

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "type": "product",
+  "name": "Product page",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "product-main-default",
+      "name": "product.main",
+      "active": true,
+      "data": { "settings": {} }
+    },
+    {
+      "id": "product-related-default",
+      "name": "product.related",
+      "active": true,
+      "data": {
+        "settings": {
+          "title": "Related products",
+          "limit": 10,
+          "source": "category"
+        }
+      }
+    }
+  ]
+}

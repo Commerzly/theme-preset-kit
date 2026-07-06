@@ -1,0 +1,55 @@
+{
+  "name": "x-renger-hero",
+  "label": "RANGEEN Hero",
+  "icon": "Sparkles",
+  "description": "Bold full-bleed hero with kicker, Archivo-Black headline and pill CTA — from the Renger theme",
+  "version": "1.0.0",
+  "defaults": {
+    "settings": {
+      "kicker": "EID COLLECTION",
+      "title": "DRESS LOUD.",
+      "text": "New sarees, three-pieces and kurtis in the boldest colours of the season.",
+      "ctaLabel": "Shop the drop",
+      "ctaHref": "/products",
+      "bgColor": "#d6006e"
+    }
+  },
+  "fields": [
+    {
+      "path": "settings.kicker",
+      "label": "Kicker",
+      "type": "text",
+      "group": "content"
+    },
+    {
+      "path": "settings.title",
+      "label": "Title",
+      "type": "text",
+      "group": "content"
+    },
+    {
+      "path": "settings.text",
+      "label": "Text",
+      "type": "textarea",
+      "group": "content"
+    },
+    {
+      "path": "settings.ctaLabel",
+      "label": "Button label",
+      "type": "text",
+      "group": "content"
+    },
+    {
+      "path": "settings.ctaHref",
+      "label": "Button link",
+      "type": "text",
+      "group": "content"
+    },
+    {
+      "path": "settings.bgColor",
+      "label": "Background color",
+      "type": "color",
+      "group": "advanced"
+    }
+  ]
+}

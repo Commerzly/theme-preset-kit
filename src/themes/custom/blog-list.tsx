@@ -40,10 +40,10 @@ const BlogCard = ({
 
 	return (
 		<article
-			className="blog-card group bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden cursor-pointer border border-gray-100"
+			className="blog-card group bg-white rounded-xl border-2 border-ink transition-colors duration-200 overflow-hidden cursor-pointer"
 			onClick={handleCardClick}>
 			{/* Featured Image */}
-			<div className="blog-card__image-wrapper relative aspect-[16/10] overflow-hidden bg-gray-100">
+			<div className="blog-card__image-wrapper relative aspect-[16/10] overflow-hidden rangeen-weave">
 				{blog.featuredImage ? (
 					<Image
 						src={blog.featuredImage}
@@ -53,8 +53,8 @@ const BlogCard = ({
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 					/>
 				) : (
-					<div className="w-full h-full flex items-center justify-center bg-gray-200">
-						<span className="text-gray-400 text-lg">No Image</span>
+					<div className="w-full h-full flex items-center justify-center rangeen-weave">
+						<span className="text-secondary-400 text-lg">No Image</span>
 					</div>
 				)}
 
@@ -64,7 +64,7 @@ const BlogCard = ({
 						onClick={(e) =>
 							handleCategoryClick(e, blog.categories[0].slug)
 						}
-						className="absolute top-4 left-4 bg-blue-600 text-white text-xs font-medium px-3 py-1 rounded-full hover:bg-blue-700 transition-colors">
+						className="absolute top-4 left-4 bg-magenta text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full hover:bg-primary-600 transition-colors">
 						{blog.categories[0].name}
 					</button>
 				)}
@@ -72,16 +72,16 @@ const BlogCard = ({
 
 			{/* Content */}
 			<div className="blog-card__content p-6">
-				<h3 className="blog-card__title text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors">
+				<h3 className="blog-card__title text-xl font-display text-ink mb-3 line-clamp-2 group-hover:text-magenta transition-colors">
 					{blog.title}
 				</h3>
 
-				<p className="blog-card__excerpt text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3">
+				<p className="blog-card__excerpt text-secondary-400 text-sm leading-relaxed mb-4 line-clamp-3">
 					{blog.excerpt}
 				</p>
 
 				{/* Meta Information */}
-				<div className="blog-card__meta flex items-center justify-between text-xs text-gray-500">
+				<div className="blog-card__meta flex items-center justify-between text-xs text-secondary-400">
 					<time dateTime={blog.publishedAt || blog.createdAt}>
 						{formatDate(blog.publishedAt || blog.createdAt)}
 					</time>
@@ -104,7 +104,7 @@ const BlogCard = ({
 									e.stopPropagation();
 									if (onTagClick) onTagClick(tag.slug);
 								}}
-								className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-md hover:bg-gray-200 transition-colors">
+								className="text-xs border border-ink text-ink px-2 py-1 rounded-full hover:bg-ink hover:text-white transition-colors">
 								#{tag.name}
 							</button>
 						))}
@@ -118,7 +118,7 @@ const BlogCard = ({
 // Blog Card Skeleton Component
 const BlogCardSkeleton = () => {
 	return (
-		<div className="blog-skeleton bg-white rounded-lg shadow-sm overflow-hidden border border-gray-100">
+		<div className="blog-skeleton bg-white rounded-xl overflow-hidden border-2 border-ink">
 			<div className="aspect-[16/10] bg-gray-200 animate-pulse" />
 			<div className="p-6">
 				<div className="h-6 bg-gray-200 rounded mb-3 animate-pulse" />
@@ -153,7 +153,7 @@ const BlogSearch = ({
 					placeholder={placeholder}
 					value={searchQuery}
 					onChange={(e) => onSearchChange(e.target.value)}
-					className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+					className="w-full pl-10 pr-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta"
 				/>
 				<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
 					<svg
@@ -187,19 +187,19 @@ const FilterSummary = ({
 	if (!hasActiveFilters) return null;
 
 	return (
-		<div className="filter-summary mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+		<div className="filter-summary mb-6 p-4 bg-cream rounded-xl border-2 border-ink">
 			<div className="flex items-center justify-between">
 				<div className="flex items-center space-x-2">
-					<span className="text-sm font-medium text-blue-800">
+					<span className="text-sm font-bold text-ink">
 						Active filters:
 					</span>
-					<span className="text-sm text-blue-700">
+					<span className="text-sm text-secondary-400">
 						{filterSummary.join(", ")}
 					</span>
 				</div>
 				<button
 					onClick={onClearFilters}
-					className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
+					className="text-sm font-bold text-magenta hover:text-primary-600 transition-colors">
 					Clear all
 				</button>
 			</div>
@@ -224,19 +224,19 @@ const SectionHeader = ({
 	return (
 		<div className="section-header text-center mb-8">
 			{title && (
-				<h2 className="text-3xl font-bold text-gray-900 mb-2">
+				<h2 className="text-3xl font-display text-ink mb-2">
 					{title}
 				</h2>
 			)}
 			{subtitle && (
-				<p className="text-lg text-gray-600 mb-4">{subtitle}</p>
+				<p className="text-lg text-secondary-400 mb-4">{subtitle}</p>
 			)}
-			<div className="w-16 h-1 bg-pink-500 mx-auto mb-6"></div>
+			<div className="w-16 h-1 bg-magenta mx-auto mb-6"></div>
 
 			{showViewAll && onViewAllClick && (
 				<button
 					onClick={onViewAllClick}
-					className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium transition-colors">
+					className="inline-flex items-center text-magenta hover:text-primary-600 font-bold transition-colors">
 					View All Posts
 					<svg
 						className="ml-1 w-4 h-4"
@@ -280,14 +280,14 @@ const ErrorState = ({
 					/>
 				</svg>
 			</div>
-			<h3 className="text-lg font-medium text-gray-900 mb-2">
+			<h3 className="text-lg font-display text-ink mb-2">
 				Something went wrong
 			</h3>
 			<p className="text-gray-600 mb-4">{error}</p>
 			{onRetry && (
 				<button
 					onClick={onRetry}
-					className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+					className="bg-magenta text-white font-bold px-6 py-2.5 rounded-full hover:bg-primary-600 transition-colors">
 					Try Again
 				</button>
 			)}
@@ -317,7 +317,7 @@ const EmptyState = ({
 					/>
 				</svg>
 			</div>
-			<h3 className="text-lg font-medium text-gray-900 mb-2">
+			<h3 className="text-lg font-display text-ink mb-2">
 				No blogs available
 			</h3>
 			<p className="text-gray-600">{message}</p>
@@ -435,7 +435,7 @@ const BlogList = (
 							<div className="text-center mt-8">
 								<button
 									onClick={onLoadMore}
-									className="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 transition-colors">
+									className="bg-magenta text-white font-bold px-6 py-3 rounded-full hover:bg-primary-600 transition-colors">
 									Load More Posts
 								</button>
 							</div>

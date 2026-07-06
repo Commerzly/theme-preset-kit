@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "type": "home",
+  "name": "desktop home page",
+  "title": "RANGEEN — Home",
+  "status": "published",
+  "screenMode": "all",
+  "is_front_page": true,
+  "settings": {},
+  "widgets": [
+    {
+      "id": "renger-home-hero",
+      "name": "x-renger-hero",
+      "active": true,
+      "data": {
+        "settings": {
+          "kicker": "EID COLLECTION",
+          "title": "DRESS LOUD.",
+          "text": "New sarees, three-pieces and kurtis in the boldest colours of the season. Made for Bangladesh, delivered to your door.",
+          "ctaLabel": "Shop the drop",
+          "ctaHref": "/products",
+          "bgColor": "#d6006e"
+        }
+      }
+    },
+    {
+      "id": "renger-home-cat-title",
+      "name": "title",
+      "active": true,
+      "data": { "settings": { "title": "Shop by category", "align": "left" } }
+    },
+    {
+      "id": "renger-home-categories",
+      "name": "categories",
+      "active": true,
+      "data": { "settings": { "limit": 6, "col": 6, "gap": 16 } }
+    },
+    {
+      "id": "renger-home-new-title",
+      "name": "title",
+      "active": true,
+      "data": { "settings": { "title": "New this week", "align": "left" } }
+    },
+    {
+      "id": "renger-home-new-arrival",
+      "name": "new-arrival",
+      "active": true,
+      "data": { "settings": { "title": "", "limit": 8, "col": 4, "gap": 20 } }
+    },
+    {
+      "id": "renger-home-sale-banner",
+      "name": "content-editor",
+      "active": true,
+      "data": {
+        "settings": {
+          "html": "<div style=\"background:#191016;color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:44px 48px;margin:8px 0\"><div><div style=\"font-size:13px;font-weight:700;letter-spacing:.18em;color:#ff5aa8\">EID SALE — ENDS FRIDAY</div><div style=\"font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1;margin-top:12px\">UP TO 40% OFF THREE-PIECES</div></div><a href=\"/products?sort=sale\" style=\"background:#d6006e;color:#fff;font-weight:700;font-size:16px;padding:16px 34px;border-radius:999px;text-decoration:none;white-space:nowrap\">Shop the sale →</a></div>"
+        }
+      }
+    },
+    {
+      "id": "renger-home-best-title",
+      "name": "title",
+      "active": true,
+      "data": { "settings": { "title": "Best sellers", "align": "left" } }
+    },
+    {
+      "id": "renger-home-best-selling",
+      "name": "best-selling",
+      "active": true,
+      "data": { "settings": { "title": "", "limit": 8, "col": 4, "gap": 20 } }
+    },
+    {
+      "id": "renger-home-services",
+      "name": "services",
+      "active": true,
+      "data": {
+        "settings": {
+          "items": [
+            { "title": "Cash on Delivery", "subtitle": "Nationwide" },
+            { "title": "bKash & Cards", "subtitle": "Accepted" },
+            { "title": "7-day Returns", "subtitle": "Easy & free" },
+            { "title": "64 Districts", "subtitle": "We deliver everywhere" }
+          ]
+        }
+      }
+    }
+  ]
+}

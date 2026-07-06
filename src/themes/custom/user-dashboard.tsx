@@ -29,20 +29,20 @@ const StatsCard = ({
   };
 
   return (
-    <div 
+    <div
       className={`
-        p-6 bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow
-        ${onClick ? 'cursor-pointer hover:border-gray-300' : ''}
+        p-6 bg-white rounded-xl border-2 border-ink transition-colors
+        ${onClick ? 'cursor-pointer hover:bg-cream' : ''}
       `}
       onClick={onClick}
     >
       <div className="flex items-center">
-        <div className={`flex-shrink-0 p-3 rounded-lg ${colorClasses[color]}`}>
+        <div className={`flex-shrink-0 p-3 rounded-xl ${colorClasses[color]}`}>
           <span className="text-2xl">{icon}</span>
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium text-gray-600">{title}</p>
-          <p className="text-2xl font-semibold text-gray-900">{value}</p>
+          <p className="text-sm font-semibold text-secondary-400">{title}</p>
+          <p className="text-2xl font-display text-ink">{value}</p>
         </div>
       </div>
     </div>
@@ -86,19 +86,19 @@ const RecentOrderItem = ({
 
   return (
     <div 
-      className="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-lg hover:shadow-sm cursor-pointer transition-shadow"
+      className="flex items-center justify-between p-4 bg-white border-2 border-ink rounded-xl hover:bg-cream cursor-pointer transition-colors"
       onClick={() => onOrderClick(order.orderNumber || order.id?.toString() || '')}
     >
       <div className="flex-1">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-medium text-gray-900">
+          <p className="text-sm font-bold text-ink">
             Order #{order.orderNumber || order.id}
           </p>
           <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusColor(order.status)}`}>
             {order.status}
           </span>
         </div>
-        <p className="text-sm text-gray-600 mt-1">
+        <p className="text-sm text-secondary-400 mt-1">
           {formatDate(order.createdAt?.toString() || '')} • ${order.totalAmount || 0}
         </p>
       </div>
@@ -128,11 +128,11 @@ const QuickActions = ({
         <button
           key={index}
           onClick={() => onNavigate(action.href)}
-          className={`p-4 text-white rounded-lg transition-colors ${action.color}`}
+          className={`p-4 text-white rounded-full font-bold transition-colors ${action.color}`}
         >
           <div className="text-center">
             <span className="text-2xl block mb-2">{action.icon}</span>
-            <span className="text-sm font-medium">{action.title}</span>
+            <span className="text-sm font-bold">{action.title}</span>
           </div>
         </button>
       ))}
@@ -169,7 +169,7 @@ const UserDashboard = ({
   if (error) {
     return (
       <div className="user-dashboard">
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+        <div className="bg-red-50 border-2 border-red-500 rounded-xl p-4">
           <p className="text-red-700">{error}</p>
         </div>
       </div>
@@ -179,13 +179,14 @@ const UserDashboard = ({
   return (
     <div className="user-dashboard space-y-8">
       {/* Welcome Section */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl border-2 border-ink p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <p className="kicker mb-2">My Account</p>
+            <h1 className="text-2xl font-display text-ink">
               Welcome back, {user?.firstName || user?.name || 'User'}!
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-secondary-400 mt-1">
               Here's what's happening with your account today.
             </p>
           </div>
@@ -228,7 +229,7 @@ const UserDashboard = ({
 
       {/* Mobile Quick Actions */}
       <div className="md:hidden">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+        <h2 className="text-lg font-display text-ink mb-4">Quick Actions</h2>
         <QuickActions onNavigate={onNavigate} />
       </div>
 
@@ -236,10 +237,10 @@ const UserDashboard = ({
       {recentOrders && recentOrders.length > 0 && (
         <div>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Recent Orders</h2>
+            <h2 className="text-lg font-display text-ink">Recent Orders</h2>
             <button
               onClick={() => onNavigate('/user/orders')}
-              className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+              className="text-magenta hover:text-primary-600 text-sm font-bold"
             >
               View All Orders
             </button>
@@ -258,15 +259,15 @@ const UserDashboard = ({
 
       {/* Empty State for Orders */}
       {recentOrders && recentOrders.length === 0 && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-12 text-center">
+        <div className="bg-white rounded-xl border-2 border-ink p-12 text-center">
           <div className="text-6xl mb-4">📦</div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No orders yet</h3>
-          <p className="text-gray-600 mb-6">
+          <h3 className="text-lg font-display text-ink mb-2">No orders yet</h3>
+          <p className="text-secondary-400 mb-6">
             Start shopping to see your orders here.
           </p>
           <button
             onClick={() => onNavigate('/')}
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            className="bg-magenta text-white font-bold px-6 py-3 rounded-full hover:bg-primary-600 transition-colors"
           >
             Start Shopping
           </button>

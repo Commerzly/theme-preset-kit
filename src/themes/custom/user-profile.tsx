@@ -3,11 +3,14 @@
 
 import {
 	useState,
+	useEffect,
 	UserProfileProps,
 	UpdateProfileRequest,
 	ChangePasswordRequest,
 	Image,
+	usePrimaryColors,
 } from '../imports';
+import { addAlpha } from '@/lib/color-utils';
 
 const UserProfile = ({
   user,
@@ -17,6 +20,7 @@ const UserProfile = ({
   onChangePassword,
   onUploadAvatar,
 }: UserProfileProps) => {
+  const colors = usePrimaryColors();
   const [activeTab, setActiveTab] = useState<'profile' | 'security'>('profile');
   const [isEditing, setIsEditing] = useState(false);
   const [profileForm, setProfileForm] = useState<UpdateProfileRequest>({
@@ -25,7 +29,6 @@ const UserProfile = ({
     email: user?.email || '',
     phone: user?.phone || '',
     gender: user?.gender || 'male',
-    dob: user?.dob || '',
   });
   const [passwordForm, setPasswordForm] = useState<ChangePasswordRequest>({
     oldPassword: '',
@@ -34,6 +37,19 @@ const UserProfile = ({
   });
   const [submitting, setSubmitting] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+
+  // Sync form state when user data loads
+  useEffect(() => {
+    if (user) {
+      setProfileForm({
+        firstName: user.firstName || '',
+        lastName: user.lastName || '',
+        email: user.email || '',
+        phone: user.phone || '',
+        gender: user.gender || 'male',
+      });
+    }
+  }, [user]);
 
   const handleProfileSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,35 +102,38 @@ const UserProfile = ({
 
   return (
     <div className="user-profile max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Profile Settings</h1>
+      <p className="kicker mb-2">My Account</p>
+      <h1 className="text-2xl font-display text-ink mb-6">Profile Settings</h1>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+        <div className="bg-red-50 border-2 border-red-500 rounded-xl p-4 mb-6">
           <p className="text-red-700">{error}</p>
         </div>
       )}
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+      <div className="bg-white rounded-xl border-2 border-ink">
         {/* Tabs */}
-        <div className="border-b border-gray-200">
+        <div className="border-b-2 border-ink">
           <nav className="flex space-x-8 px-6">
             <button
               onClick={() => setActiveTab('profile')}
-              className={`py-4 text-sm font-medium border-b-2 transition-colors ${
+              className={`py-4 text-sm font-bold border-b-2 transition-colors ${
                 activeTab === 'profile'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? ''
+                  : 'border-transparent text-secondary-400 hover:text-ink'
               }`}
+              style={activeTab === 'profile' ? { borderBottomColor: colors.primary, color: colors.primary } : undefined}
             >
               Profile Information
             </button>
             <button
               onClick={() => setActiveTab('security')}
-              className={`py-4 text-sm font-medium border-b-2 transition-colors ${
+              className={`py-4 text-sm font-bold border-b-2 transition-colors ${
                 activeTab === 'security'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? ''
+                  : 'border-transparent text-secondary-400 hover:text-ink'
               }`}
+              style={activeTab === 'security' ? { borderBottomColor: colors.primary, color: colors.primary } : undefined}
             >
               Security
             </button>
@@ -136,8 +155,8 @@ const UserProfile = ({
                     className="w-20 h-20 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center">
-                    <span className="text-blue-600 font-semibold text-2xl">
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ backgroundColor: addAlpha(colors.primary, 0.1) }}>
+                    <span className="font-semibold text-2xl" style={{ color: colors.primary }}>
                       {user?.name?.charAt(0) || '👤'}
                     </span>
                   </div>
@@ -149,9 +168,9 @@ const UserProfile = ({
                 )}
               </div>
               <div>
-                <h3 className="text-lg font-medium text-gray-900">{user?.name || 'User'}</h3>
-                <p className="text-sm text-gray-500">{user?.email || user?.phone}</p>
-                <label className="mt-2 inline-block bg-white border border-gray-300 rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 cursor-pointer">
+                <h3 className="text-lg font-display text-ink">{user?.name || 'User'}</h3>
+                <p className="text-sm text-secondary-400">{user?.email || user?.phone}</p>
+                <label className="mt-2 inline-block bg-white border-2 border-ink rounded-full px-4 py-2 text-sm font-bold text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer">
                   Change Photo
                   <input
                     type="file"
@@ -168,33 +187,35 @@ const UserProfile = ({
             <form onSubmit={handleProfileSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    First Name
+                  <label className="block text-sm font-semibold text-ink mb-2">
+                    First Name *
                   </label>
                   <input
                     type="text"
                     value={profileForm.firstName}
                     onChange={(e) => setProfileForm({ ...profileForm, firstName: e.target.value })}
                     disabled={!isEditing}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50"
+                    required
+                    className="w-full px-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta disabled:bg-cream"
                   />
                 </div>
-                
+
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Last Name
+                  <label className="block text-sm font-semibold text-ink mb-2">
+                    Last Name *
                   </label>
                   <input
                     type="text"
                     value={profileForm.lastName}
                     onChange={(e) => setProfileForm({ ...profileForm, lastName: e.target.value })}
                     disabled={!isEditing}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50"
+                    required
+                    className="w-full px-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta disabled:bg-cream"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-ink mb-2">
                     Email
                   </label>
                   <input
@@ -202,12 +223,12 @@ const UserProfile = ({
                     value={profileForm.email}
                     onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
                     disabled={!isEditing}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50"
+                    className="w-full px-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta disabled:bg-cream"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-ink mb-2">
                     Phone
                   </label>
                   <input
@@ -215,19 +236,19 @@ const UserProfile = ({
                     value={profileForm.phone}
                     onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
                     disabled={!isEditing}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50"
+                    className="w-full px-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta disabled:bg-cream"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-ink mb-2">
                     Gender
                   </label>
                   <select
                     value={profileForm.gender}
-                    onChange={(e) => setProfileForm({ ...profileForm, gender: e.target.value as 'male' | 'female' | 'other' })}
+                    onChange={(e) => setProfileForm({ ...profileForm, gender: e.target.value })}
                     disabled={!isEditing}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50"
+                    className="w-full px-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta disabled:bg-cream"
                   >
                     <option value="male">Male</option>
                     <option value="female">Female</option>
@@ -235,18 +256,6 @@ const UserProfile = ({
                   </select>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Date of Birth
-                  </label>
-                  <input
-                    type="date"
-                    value={profileForm.dob}
-                    onChange={(e) => setProfileForm({ ...profileForm, dob: e.target.value })}
-                    disabled={!isEditing}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50"
-                  />
-                </div>
               </div>
 
               <div className="flex justify-end space-x-4 mt-8">
@@ -255,14 +264,15 @@ const UserProfile = ({
                     <button
                       type="button"
                       onClick={() => setIsEditing(false)}
-                      className="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
+                      className="px-6 py-2.5 border-2 border-ink text-ink font-bold rounded-full hover:bg-ink hover:text-white transition-colors"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
+                      className="px-6 py-2.5 text-white font-bold rounded-full transition-opacity hover:opacity-90 disabled:opacity-50"
+                      style={{ backgroundColor: colors.primary }}
                     >
                       {submitting ? 'Saving...' : 'Save Changes'}
                     </button>
@@ -271,7 +281,8 @@ const UserProfile = ({
                   <button
                     type="button"
                     onClick={() => setIsEditing(true)}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                    className="px-6 py-2.5 text-white font-bold rounded-full transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: colors.primary }}
                   >
                     Edit Profile
                   </button>
@@ -284,44 +295,44 @@ const UserProfile = ({
         {/* Security Tab */}
         {activeTab === 'security' && (
           <div className="p-6">
-            <h3 className="text-lg font-medium text-gray-900 mb-6">Change Password</h3>
+            <h3 className="text-lg font-display text-ink mb-6">Change Password</h3>
             <form onSubmit={handlePasswordSubmit} className="max-w-md">
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-ink mb-2">
                     Current Password
                   </label>
                   <input
                     type="password"
                     value={passwordForm.oldPassword}
                     onChange={(e) => setPasswordForm({ ...passwordForm, oldPassword: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-ink mb-2">
                     New Password
                   </label>
                   <input
                     type="password"
                     value={passwordForm.password}
                     onChange={(e) => setPasswordForm({ ...passwordForm, password: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-ink mb-2">
                     Confirm New Password
                   </label>
                   <input
                     type="password"
                     value={passwordForm.confirmPassword}
                     onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-3 border-2 border-ink rounded-full bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-magenta"
                     required
                   />
                 </div>
@@ -330,7 +341,8 @@ const UserProfile = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-6 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
+                className="mt-6 px-6 py-2.5 text-white font-bold rounded-full transition-opacity hover:opacity-90 disabled:opacity-50"
+                style={{ backgroundColor: colors.primary }}
               >
                 {submitting ? 'Updating...' : 'Update Password'}
               </button>

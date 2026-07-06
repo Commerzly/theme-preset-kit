@@ -1,16 +1,16 @@
 {
-  "name": "Custom Theme",
-  "slug": "custom-theme",
-  "version": "1.0.0",
+  "name": "Renger",
+  "slug": "renger",
+  "version": "1.0.1",
   "author": {
-    "name": "Your Name",
-    "email": "developer@example.com",
-    "website": "https://example.com"
+    "name": "Bitcommerz Themes",
+    "email": "themes@bitcommerz.com",
+    "website": "https://bitcommerz.com"
   },
-  "description": "A modern, customizable theme for your online store",
+  "description": "Bold everyday fashion storefront for Bangladesh — sarees, three-piece, kurtis. Magenta-on-cream, Archivo Black display type, COD-first.",
   "compatibleVersion": "^1.0.0",
-  "category": "modern",
-  "tags": ["minimal", "clean", "responsive", "modern", "ecommerce"],
+  "category": "fashion",
+  "tags": ["fashion", "clothing", "bangladesh", "bold", "editorial", "ecommerce"],
   "features": {
     "darkMode": true,
     "rtl": true,
@@ -31,31 +31,31 @@
   },
   "colorSchemes": {
     "default": {
-      "primary": "#3B82F6",
-      "secondary": "#10B981",
-      "accent": "#F59E0B",
-      "neutral": "#6B7280",
-      "error": "#EF4444",
+      "primary": "#d6006e",
+      "secondary": "#191016",
+      "accent": "#1e3d34",
+      "neutral": "#6f6259",
+      "error": "#d6006e",
       "warning": "#F59E0B",
-      "success": "#10B981",
-      "info": "#3B82F6"
+      "success": "#1e3d34",
+      "info": "#191016"
     },
     "dark": {
-      "primary": "#60A5FA",
-      "secondary": "#34D399",
-      "accent": "#FBBF24",
-      "neutral": "#9CA3AF",
-      "error": "#F87171",
+      "primary": "#ff5aa8",
+      "secondary": "#faf6f1",
+      "accent": "#2f6f5e",
+      "neutral": "#9a8c80",
+      "error": "#ff5aa8",
       "warning": "#FBBF24",
-      "success": "#34D399",
-      "info": "#60A5FA"
+      "success": "#2f6f5e",
+      "info": "#faf6f1"
     }
   },
   "typography": {
     "fontFamily": {
-      "heading": "'Inter', sans-serif",
-      "body": "'Inter', sans-serif",
-      "mono": "'Fira Code', monospace"
+      "heading": "'Archivo Black', 'Archivo', sans-serif",
+      "body": "'Archivo', system-ui, sans-serif",
+      "mono": "ui-monospace, Menlo, monospace"
     },
     "fontSize": {
       "base": "16px",

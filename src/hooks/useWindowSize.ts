@@ -20,14 +20,16 @@ export const useWindowSize = (): WindowSize => {
 		};
 
 		// Check if window is available (for SSR compatibility)
-		if (typeof window !== "undefined") {
-			// Call handler right away so state gets updated with initial window size
-			handleResize();
-			
-			window.addEventListener("resize", handleResize);
-			
-			return () => window.removeEventListener("resize", handleResize);
+		if (typeof window === "undefined") {
+			return undefined;
 		}
+
+		// Call handler right away so state gets updated with initial window size
+		handleResize();
+
+		window.addEventListener("resize", handleResize);
+
+		return () => window.removeEventListener("resize", handleResize);
 	}, []);
 
 	return windowSize;

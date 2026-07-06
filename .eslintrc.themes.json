@@ -1,0 +1,86 @@
+{
+  "$comment": "Security lint for third-party theme code compiled into the storefront (src/themes/<external-slug>/). Themes may only import from React/Next, the shared theme barrel, and their own files \u2014 no node built-ins, no arbitrary packages. Run by CI (integrate-themes workflow); the theme kit ships the same config so developers hit violations locally.",
+  "root": true,
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module",
+    "ecmaFeatures": {
+      "jsx": true
+    }
+  },
+  "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "fs",
+              "fs/*",
+              "path",
+              "os",
+              "child_process",
+              "crypto",
+              "net",
+              "http",
+              "https",
+              "dns",
+              "tls",
+              "cluster",
+              "worker_threads",
+              "node:*",
+              "process"
+            ],
+            "message": "Theme code may not import Node.js built-ins."
+          },
+          {
+            "group": [
+              "axios",
+              "node-fetch",
+              "undici",
+              "got",
+              "request"
+            ],
+            "message": "Theme code may not make its own network calls \u2014 use the data passed via props/context."
+          },
+          {
+            "group": [
+              "@/actions/*",
+              "@/lib/api/*",
+              "@/services/*"
+            ],
+            "message": "Theme code may not call server actions or API clients directly \u2014 import from the theme barrel (@/themes/imports) instead."
+          }
+        ]
+      }
+    ],
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "eval",
+        "message": "eval() is not allowed in theme code."
+      },
+      {
+        "name": "Function",
+        "message": "new Function() is not allowed in theme code."
+      },
+      {
+        "name": "process",
+        "message": "process is not allowed in theme code."
+      }
+    ],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "CallExpression[callee.name='eval']",
+        "message": "eval() is not allowed in theme code."
+      },
+      {
+        "selector": "NewExpression[callee.name='Function']",
+        "message": "new Function() is not allowed in theme code."
+      }
+    ],
+    "react/no-danger": "off"
+  }
+}

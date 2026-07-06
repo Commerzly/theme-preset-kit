@@ -28,12 +28,12 @@ const Breadcrumb = ({
 	];
 
 	return (
-		<nav className="breadcrumb flex items-center space-x-2 text-sm text-gray-600 mb-6">
+		<nav className="breadcrumb flex items-center space-x-2 text-sm text-secondary-400 mb-6">
 			{breadcrumbs.map((crumb, index) => (
 				<div key={crumb.path} className="flex items-center">
 					{index > 0 && (
 						<svg
-							className="w-4 h-4 mx-2 text-gray-400"
+							className="w-4 h-4 mx-2 text-secondary-300"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24">
@@ -47,9 +47,9 @@ const Breadcrumb = ({
 					)}
 					<button
 						onClick={() => onBreadcrumbClick(crumb.path)}
-						className={`hover:text-blue-600 transition-colors ${
+						className={`hover:text-magenta transition-colors ${
 							index === breadcrumbs.length - 1
-								? "text-gray-900 font-medium"
+								? "text-ink font-semibold"
 								: ""
 						}`}>
 						{crumb.name}
@@ -71,10 +71,10 @@ const CategoryHeader = ({
 	if (!category) return null;
 
 	return (
-		<div className="category-header mb-8">
+		<div className="category-header mb-10">
 			<div className="flex items-start space-x-6">
 				{category.logo && (
-					<div className="category-image flex-shrink-0 w-24 h-24 bg-gray-100 rounded-lg overflow-hidden">
+					<div className="category-image flex-shrink-0 w-24 h-24 rangeen-weave border-2 border-ink rounded-xl overflow-hidden">
 						<Image
 							src={getS3ImageUrl(category.logo)}
 							alt={category.name}
@@ -86,17 +86,18 @@ const CategoryHeader = ({
 				)}
 
 				<div className="category-info flex-1">
-					<h1 className="category-title text-3xl font-bold text-gray-900 mb-2">
+					<div className="kicker mb-2">Shop the collection</div>
+					<h1 className="category-title font-display text-4xl md:text-5xl text-ink tracking-tight mb-3">
 						{category.name}
 					</h1>
 
-					<p className="category-count text-gray-600 mb-4">
-						{totalProducts} products found
+					<p className="category-count text-secondary-400 font-semibold mb-4">
+						{totalProducts} styles found
 					</p>
 
 					{category.description && (
 						<div
-							className="category-description text-gray-700 prose max-w-none"
+							className="category-description text-secondary-400 prose max-w-none"
 							dangerouslySetInnerHTML={{
 								__html: category.description,
 							}}
@@ -118,34 +119,69 @@ const SubcategoriesSection = ({
 }) => {
 	if (!subcategories || subcategories.length === 0) return null;
 
+	const tileStyles = [
+		{
+			card: "bg-magenta text-white border-ink",
+			kicker: "MOST LOVED",
+			kickerColor: "text-white/80",
+			sub: "text-white/80",
+		},
+		{
+			card: "bg-accent text-white border-ink",
+			kicker: "EID READY",
+			kickerColor: "text-white/80",
+			sub: "text-white/80",
+		},
+		{
+			card: "bg-white text-ink border-ink",
+			kicker: "NEW IN",
+			kickerColor: "text-magenta",
+			sub: "text-secondary-400",
+		},
+	];
+
 	return (
-		<div className="subcategories-section mb-8">
-			<h3 className="text-lg font-semibold text-gray-900 mb-4">
-				Subcategories
-			</h3>
+		<div className="subcategories-section mb-12">
+			<div className="mb-6">
+				<div className="kicker mb-2">Browse the edit</div>
+				<h2 className="font-display text-3xl md:text-4xl text-ink tracking-tight">
+					Shop by category
+				</h2>
+			</div>
 
 			<div className="subcategories-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
-				{subcategories.map((subcat) => (
-					<button
-						key={subcat.id}
-						onClick={() => onCategoryClick(subcat.slug)}
-						className="subcategory-item bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow text-center group">
-						{subcat.logo && (
-							<div className="subcategory-image w-12 h-12 mx-auto mb-2 bg-gray-50 rounded-lg overflow-hidden">
-								<Image
-									src={subcat.logo}
-									alt={subcat.name}
-									width={48}
-									height={48}
-									className="w-full h-full object-contain group-hover:scale-105 transition-transform"
-								/>
-							</div>
-						)}
-						<span className="subcategory-name text-sm font-medium text-gray-900 group-hover:text-blue-600 transition-colors">
-							{subcat.name}
-						</span>
-					</button>
-				))}
+				{subcategories.map((subcat, index) => {
+					const style = tileStyles[index % tileStyles.length];
+					return (
+						<button
+							key={subcat.id}
+							onClick={() => onCategoryClick(subcat.slug)}
+							className={`subcategory-item flex flex-col items-start rounded-xl border-2 p-5 text-left transition-transform hover:-translate-y-0.5 group ${style.card}`}>
+							<span
+								className={`text-2xs font-bold uppercase tracking-[0.18em] mb-3 ${style.kickerColor}`}>
+								{style.kicker}
+							</span>
+							{subcat.logo && (
+								<div className="subcategory-image w-12 h-12 mb-3 bg-white/85 rounded-lg overflow-hidden border-2 border-ink">
+									<Image
+										src={subcat.logo}
+										alt={subcat.name}
+										width={48}
+										height={48}
+										className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+									/>
+								</div>
+							)}
+							<span className="subcategory-name font-display text-lg leading-tight">
+								{subcat.name}
+							</span>
+							<span
+								className={`mt-1 text-xs font-semibold ${style.sub}`}>
+								Shop the edit →
+							</span>
+						</button>
+					);
+				})}
 			</div>
 		</div>
 	);
@@ -276,8 +312,8 @@ const FilterSidebar = ({
 
 	return (
 		<div
-			className={`filter-sidebar bg-white rounded-lg border border-gray-200 p-6 sticky top-4 ${className}`}>
-			<h3 className="filter-title text-lg font-semibold text-gray-900 mb-6">
+			className={`filter-sidebar bg-white rounded-xl border-2 border-ink p-6 sticky top-4 ${className}`}>
+			<h3 className="filter-title font-display text-xl text-ink mb-6">
 				Filters
 			</h3>
 
@@ -285,12 +321,12 @@ const FilterSidebar = ({
 			{Object.keys(activeFilters).length > 0 && (
 				<div className="active-filters mb-6">
 					<div className="flex items-center justify-between mb-3">
-						<h4 className="text-sm font-medium text-gray-700">
+						<h4 className="text-sm font-bold text-ink">
 							Active Filters
 						</h4>
 						<button
 							onClick={() => onFilterChange({})}
-							className="text-sm text-blue-600 hover:text-blue-700">
+							className="text-2xs font-bold uppercase tracking-wide px-3 py-1 rounded-full border-2 border-ink text-ink hover:bg-ink hover:text-white transition-colors">
 							Clear All
 						</button>
 					</div>
@@ -299,11 +335,11 @@ const FilterSidebar = ({
 						{activeFilters.brands?.map((brand: string) => (
 							<span
 								key={brand}
-								className="filter-tag inline-flex items-center px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800">
+								className="filter-tag inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-magenta text-white">
 								{brand}
 								<button
 									onClick={() => handleBrandFilter(brand)}
-									className="ml-1 hover:text-blue-600">
+									className="ml-1 hover:text-white/70">
 									×
 								</button>
 							</span>
@@ -317,7 +353,7 @@ const FilterSidebar = ({
 				<div className="filter-section mb-6">
 					<button
 						onClick={() => toggleSection("brands")}
-						className="filter-section-header w-full flex items-center justify-between py-2 text-sm font-medium text-gray-700 hover:text-gray-900">
+						className="filter-section-header w-full flex items-center justify-between py-2 text-sm font-bold text-ink hover:text-magenta transition-colors">
 						Brands
 						<svg
 							className={`w-4 h-4 transition-transform ${
@@ -353,9 +389,9 @@ const FilterSidebar = ({
 										onChange={() =>
 											handleBrandFilter(brand.slug)
 										}
-										className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+										className="rounded border-2 border-ink text-magenta focus:ring-magenta"
 									/>
-									<span className="text-sm text-gray-700">
+									<span className="text-sm font-medium text-ink">
 										{brand.name}
 									</span>
 								</label>
@@ -370,7 +406,7 @@ const FilterSidebar = ({
 				<div className="flex items-center justify-between">
 					<button
 						onClick={() => toggleSection("price")}
-						className="filter-section-header flex items-center py-2 text-sm font-medium text-gray-700 hover:text-gray-900">
+						className="filter-section-header flex items-center py-2 text-sm font-bold text-ink hover:text-magenta transition-colors">
 						Price Range
 						<svg
 							className={`w-4 h-4 ml-2 transition-transform ${
@@ -393,7 +429,7 @@ const FilterSidebar = ({
 					{(activeFilters.priceMin || activeFilters.priceMax) && (
 						<button
 							onClick={clearPriceFilter}
-							className="text-xs text-red-600 hover:text-red-700 font-medium">
+							className="text-2xs font-bold uppercase tracking-wide px-3 py-1 rounded-full border-2 border-ink text-ink hover:bg-ink hover:text-white transition-colors">
 							Clear
 						</button>
 					)}
@@ -405,12 +441,12 @@ const FilterSidebar = ({
 						<div className="space-y-3">
 							<div className="flex space-x-3">
 								<div className="flex-1">
-									<label className="block text-xs font-medium text-gray-600 mb-1">
+									<label className="block text-xs font-semibold text-secondary-400 mb-1">
 										Min Price
 									</label>
 									<div className="relative">
-										<span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
-											$
+										<span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-secondary-400 text-sm">
+											৳
 										</span>
 										<input
 											type="text"
@@ -427,26 +463,26 @@ const FilterSidebar = ({
 													value
 												);
 											}}
-											className={`w-full pl-8 pr-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+											className={`w-full pl-8 pr-3 py-2 border-2 rounded-full text-sm text-ink focus:outline-none focus:ring-2 focus:ring-magenta ${
 												priceError
-													? "border-red-300 focus:ring-red-500"
-													: "border-gray-300"
+													? "border-red-400 focus:ring-red-500"
+													: "border-ink"
 											}`}
 										/>
 									</div>
 								</div>
 
 								<div className="flex items-end">
-									<div className="w-8 h-px bg-gray-300 mb-4"></div>
+									<div className="w-8 h-0.5 bg-ink mb-4"></div>
 								</div>
 
 								<div className="flex-1">
-									<label className="block text-xs font-medium text-gray-600 mb-1">
+									<label className="block text-xs font-semibold text-secondary-400 mb-1">
 										Max Price
 									</label>
 									<div className="relative">
-										<span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">
-											$
+										<span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-secondary-400 text-sm">
+											৳
 										</span>
 										<input
 											type="text"
@@ -463,10 +499,10 @@ const FilterSidebar = ({
 													value
 												);
 											}}
-											className={`w-full pl-8 pr-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+											className={`w-full pl-8 pr-3 py-2 border-2 rounded-full text-sm text-ink focus:outline-none focus:ring-2 focus:ring-magenta ${
 												priceError
-													? "border-red-300 focus:ring-red-500"
-													: "border-gray-300"
+													? "border-red-400 focus:ring-red-500"
+													: "border-ink"
 											}`}
 										/>
 									</div>
@@ -494,19 +530,19 @@ const FilterSidebar = ({
 							{(activeFilters.priceMin ||
 								activeFilters.priceMax) &&
 								!priceError && (
-									<div className="mt-3 p-2 bg-blue-50 rounded-md">
-										<div className="text-xs text-blue-800">
-											<span className="font-medium">
+									<div className="mt-3 p-2 bg-cream border-2 border-ink rounded-lg">
+										<div className="text-xs text-ink">
+											<span className="font-bold">
 												Current range:
 											</span>
-											<span className="ml-1">
-												$
+											<span className="ml-1 font-semibold">
+												৳
 												{activeFilters.priceMin
 													? formatCurrency(
 															activeFilters.priceMin.toString()
 													  )
 													: "0"}{" "}
-												- $
+												- ৳
 												{activeFilters.priceMax
 													? formatCurrency(
 															activeFilters.priceMax.toString()
@@ -519,29 +555,29 @@ const FilterSidebar = ({
 
 							{/* Quick Price Range Buttons */}
 							<div className="mt-4">
-								<div className="text-xs font-medium text-gray-600 mb-2">
+								<div className="text-xs font-semibold text-secondary-400 mb-2">
 									Quick ranges:
 								</div>
 								<div className="grid grid-cols-2 gap-2">
 									{[
 										{
-											label: "Under $25",
+											label: "Under ৳1,000",
 											min: "",
-											max: "25",
+											max: "1000",
 										},
 										{
-											label: "$25 - $50",
-											min: "25",
-											max: "50",
+											label: "৳1,000 - ৳2,500",
+											min: "1000",
+											max: "2500",
 										},
 										{
-											label: "$50 - $100",
-											min: "50",
-											max: "100",
+											label: "৳2,500 - ৳5,000",
+											min: "2500",
+											max: "5000",
 										},
 										{
-											label: "Over $100",
-											min: "100",
+											label: "Over ৳5,000",
+											min: "5000",
 											max: "",
 										},
 									].map((range) => {
@@ -568,10 +604,10 @@ const FilterSidebar = ({
 														range.max
 													);
 												}}
-												className={`px-2 py-1 text-xs rounded-md border transition-colors ${
+												className={`px-3 py-1.5 text-xs font-semibold rounded-full border-2 transition-colors ${
 													isActive
-														? "bg-blue-100 border-blue-300 text-blue-800"
-														: "bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100"
+														? "bg-magenta border-ink text-white"
+														: "bg-white border-ink text-ink hover:bg-cream"
 												}`}>
 												{range.label}
 											</button>
@@ -604,13 +640,13 @@ const SortDropdown = ({
 
 	return (
 		<div className="sort-dropdown">
-			<label className="text-sm font-medium text-gray-700 mr-3">
+			<label className="text-sm font-semibold text-ink mr-3">
 				Sort by:
 			</label>
 			<select
 				value={activeSort || "newest"}
 				onChange={(e) => onSortChange(e.target.value)}
-				className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+				className="border-2 border-ink rounded-full px-4 py-2 text-sm font-semibold text-ink bg-white focus:outline-none focus:ring-2 focus:ring-magenta">
 				{sortOptions.map((option) => (
 					<option key={option.value} value={option.value}>
 						{option.label}
@@ -640,11 +676,11 @@ const ProductsGrid = ({
 					{Array.from({ length: 8 }).map((_, i) => (
 						<div
 							key={i}
-							className="bg-white rounded-lg border border-gray-200 overflow-hidden animate-pulse">
-							<div className="aspect-square bg-gray-200" />
+							className="bg-white rounded-xl border-2 border-ink overflow-hidden animate-pulse">
+							<div className="aspect-product rangeen-weave" />
 							<div className="p-4">
-								<div className="h-4 bg-gray-200 rounded mb-2" />
-								<div className="h-3 bg-gray-200 rounded w-2/3" />
+								<div className="h-4 bg-secondary-100 rounded mb-2" />
+								<div className="h-3 bg-secondary-100 rounded w-2/3" />
 							</div>
 						</div>
 					))}
@@ -656,7 +692,7 @@ const ProductsGrid = ({
 	if (!loading && products.length === 0) {
 		return (
 			<div className="products-empty text-center py-12">
-				<div className="text-gray-400 mb-4">
+				<div className="text-secondary-300 mb-4">
 					<svg
 						className="mx-auto h-12 w-12"
 						fill="none"
@@ -670,10 +706,10 @@ const ProductsGrid = ({
 						/>
 					</svg>
 				</div>
-				<h3 className="text-lg font-medium text-gray-900 mb-2">
+				<h3 className="font-display text-xl text-ink mb-2">
 					No products found
 				</h3>
-				<p className="text-gray-600">
+				<p className="text-secondary-400">
 					Try adjusting your filters or search terms
 				</p>
 			</div>
@@ -687,8 +723,8 @@ const ProductsGrid = ({
 					<Link
 						key={product.p_id}
 						href={`/product/${product.slug}`}
-						className="product-card group bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
-						<div className="product-image aspect-square bg-gray-100 overflow-hidden">
+						className="product-card group bg-white rounded-xl border-2 border-ink overflow-hidden transition-transform hover:-translate-y-0.5">
+						<div className="product-image relative aspect-product rangeen-weave overflow-hidden">
 							<Image
 								src={getS3ImageUrl(
 									getImageArray(product.thumbnail)[0]
@@ -698,20 +734,32 @@ const ProductsGrid = ({
 								height={300}
 								className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
 							/>
+							{product.price &&
+								product.price >
+									product.discounted_price && (
+									<span className="absolute top-3 left-3 bg-magenta text-white text-2xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-full">
+										Sale
+									</span>
+								)}
+							<span
+								aria-hidden="true"
+								className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white border-2 border-ink flex items-center justify-center text-sm">
+								♡
+							</span>
 						</div>
 
 						<div className="product-info p-4">
-							<h3 className="product-name text-sm font-medium text-gray-900 mb-2 line-clamp-2">
+							<h3 className="product-name text-sm font-semibold text-ink mb-2 line-clamp-2">
 								{product.name}
 							</h3>
-							<div className="product-price">
-								<span className="text-lg font-bold text-gray-900">
+							<div className="product-price flex items-baseline gap-2">
+								<span className="text-base font-bold text-ink">
 									${product.price}
 								</span>
 								{product.price &&
 									product.price >
 										product.discounted_price && (
-										<span className="text-sm text-gray-500 line-through ml-2">
+										<span className="text-sm text-secondary-300 line-through">
 											${product.discounted_price}
 										</span>
 									)}
@@ -723,7 +771,7 @@ const ProductsGrid = ({
 
 			{loading && products.length > 0 && (
 				<div className="products-loading-more flex justify-center mt-8">
-					<div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
+					<div className="animate-spin rounded-full h-6 w-6 border-b-2 border-magenta"></div>
 				</div>
 			)}
 
@@ -733,7 +781,7 @@ const ProductsGrid = ({
 						onClick={() =>
 							onLoadMore(Math.ceil(products.length / 20) + 1)
 						}
-						className="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 transition-colors">
+						className="bg-magenta text-white px-8 py-3 rounded-full font-bold hover:bg-primary-600 transition-colors">
 						Load More Products
 					</button>
 				</div>
@@ -763,21 +811,21 @@ const CategoryPage = ({
 
 	if (categoryLoading) {
 		return (
-			<div className="category-page-loading min-h-screen bg-gray-50">
+			<div className="category-page-loading min-h-screen bg-cream">
 				<div className="container mx-auto px-4 py-8">
 					<div className="animate-pulse">
-						<div className="h-8 bg-gray-200 rounded w-1/3 mb-6" />
-						<div className="h-12 bg-gray-200 rounded w-1/2 mb-4" />
-						<div className="h-4 bg-gray-200 rounded w-1/4 mb-8" />
+						<div className="h-8 bg-secondary-100 rounded w-1/3 mb-6" />
+						<div className="h-12 bg-secondary-100 rounded w-1/2 mb-4" />
+						<div className="h-4 bg-secondary-100 rounded w-1/4 mb-8" />
 						<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
 							{Array.from({ length: 8 }).map((_, i) => (
 								<div
 									key={i}
-									className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-									<div className="aspect-square bg-gray-200" />
+									className="bg-white rounded-xl border-2 border-ink overflow-hidden">
+									<div className="aspect-product rangeen-weave" />
 									<div className="p-4">
-										<div className="h-4 bg-gray-200 rounded mb-2" />
-										<div className="h-3 bg-gray-200 rounded w-2/3" />
+										<div className="h-4 bg-secondary-100 rounded mb-2" />
+										<div className="h-3 bg-secondary-100 rounded w-2/3" />
 									</div>
 								</div>
 							))}
@@ -790,9 +838,9 @@ const CategoryPage = ({
 
 	if (error) {
 		return (
-			<div className="category-page-error min-h-screen bg-gray-50 flex items-center justify-center">
+			<div className="category-page-error min-h-screen bg-cream flex items-center justify-center">
 				<div className="text-center">
-					<div className="text-red-400 mb-4">
+					<div className="text-magenta mb-4">
 						<svg
 							className="mx-auto h-12 w-12"
 							fill="none"
@@ -806,13 +854,13 @@ const CategoryPage = ({
 							/>
 						</svg>
 					</div>
-					<h2 className="text-xl font-semibold text-gray-900 mb-2">
+					<h2 className="font-display text-2xl text-ink mb-2">
 						Something went wrong
 					</h2>
-					<p className="text-gray-600 mb-4">{error}</p>
+					<p className="text-secondary-400 mb-4">{error}</p>
 					<button
 						onClick={() => window.location.reload()}
-						className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+						className="bg-magenta text-white px-6 py-3 rounded-full font-bold hover:bg-primary-600 transition-colors">
 						Try Again
 					</button>
 				</div>
@@ -821,7 +869,7 @@ const CategoryPage = ({
 	}
 
 	return (
-		<div className="category-page bg-gray-50 min-h-screen">
+		<div className="category-page bg-cream min-h-screen">
 			<div className="container mx-auto px-4 py-8">
 				<Breadcrumb
 					category={category}
@@ -868,7 +916,7 @@ const CategoryPage = ({
 								{/* Mobile Filter Toggle */}
 								<button
 									onClick={() => setShowMobileFilter(true)}
-									className="lg:hidden flex items-center space-x-2 px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+									className="lg:hidden flex items-center space-x-2 px-4 py-2 border-2 border-ink rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-white transition-colors">
 									<svg
 										className="w-4 h-4"
 										fill="none"
@@ -885,7 +933,7 @@ const CategoryPage = ({
 								</button>
 							</div>
 
-							<span className="text-sm text-gray-600">
+							<span className="text-sm font-semibold text-secondary-400">
 								{totalProducts || 0} products
 							</span>
 						</div>
@@ -906,17 +954,17 @@ const CategoryPage = ({
 							className="fixed inset-0 bg-black bg-opacity-50"
 							onClick={() => setShowMobileFilter(false)}
 						/>
-						<div className="fixed right-0 top-0 h-full w-80 bg-white shadow-xl overflow-y-auto">
-							<div className="p-4 border-b border-gray-200">
+						<div className="fixed right-0 top-0 h-full w-80 bg-cream border-l-2 border-ink shadow-xl overflow-y-auto">
+							<div className="p-4 border-b-2 border-ink">
 								<div className="flex items-center justify-between">
-									<h3 className="text-lg font-semibold text-gray-900">
+									<h3 className="font-display text-xl text-ink">
 										Filters
 									</h3>
 									<button
 										onClick={() =>
 											setShowMobileFilter(false)
 										}
-										className="text-gray-400 hover:text-gray-600">
+										className="text-ink hover:text-magenta transition-colors">
 										<svg
 											className="w-6 h-6"
 											fill="none"

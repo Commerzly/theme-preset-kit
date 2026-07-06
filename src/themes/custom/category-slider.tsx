@@ -23,7 +23,7 @@ const CategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {
 			onClick={handleClick}
 			className="p-2 pt-0 text-center flex flex-col items-center cursor-pointer group">
 			{/* Image Container */}
-			<div className="mb-2 md:mb-4 overflow-hidden w-[4rem] h-[4rem] sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-[6.5rem] lg:h-[6.5rem] relative rounded-full group-hover:shadow-lg transition-shadow">
+			<div className="mb-2 md:mb-4 overflow-hidden w-[4rem] h-[4rem] sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-[6.5rem] lg:h-[6.5rem] relative rounded-full border-2 border-ink rangeen-weave transition-transform group-hover:-translate-y-0.5">
 				<Image
 					src={
 						category.logo
@@ -48,7 +48,7 @@ const CategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {
 
 			{/* Title */}
 			<div>
-				<h4 className="px-[1px] overflow-hidden text-gray-800 text-[0.58rem] sm:text-[0.73rem] md:text-[0.85rem] font-bold line-clamp-2 group-hover:text-blue-600 transition-colors">
+				<h4 className="px-[1px] overflow-hidden text-ink text-[0.58rem] sm:text-[0.73rem] md:text-[0.85rem] font-bold line-clamp-2 group-hover:text-magenta transition-colors">
 					{category.name}
 				</h4>
 			</div>
@@ -71,20 +71,20 @@ const SectionHeader = ({
 	if (!title && !subtitle) return null;
 
 	return (
-		<div className="flex justify-between items-center mb-6">
+		<div className="flex justify-between items-end gap-4 mb-6">
 			<div>
 				{title && (
-					<h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
+					<h2 className="font-display text-3xl md:text-4xl tracking-tight text-ink mb-2">
 						{title}
 					</h2>
 				)}
-				{subtitle && <p className="text-gray-600">{subtitle}</p>}
+				{subtitle && <p className="text-[#6f6259]">{subtitle}</p>}
 			</div>
 			{showViewAll && onViewAllClick && (
 				<button
 					onClick={onViewAllClick}
-					className="text-blue-600 hover:text-blue-700 font-medium transition-colors">
-					View All
+					className="shrink-0 text-sm font-bold text-magenta border-b-2 border-magenta transition-colors">
+					View all →
 				</button>
 			)}
 		</div>
@@ -111,7 +111,7 @@ const CategoriesError = ({ error }: { error: string }) => (
 		<p className="text-red-600 mb-4">Failed to load categories: {error}</p>
 		<button
 			onClick={() => window.location.reload()}
-			className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+			className="bg-magenta text-white px-6 py-2.5 rounded-full font-bold hover:bg-primary-600 transition-colors">
 			Try Again
 		</button>
 	</div>

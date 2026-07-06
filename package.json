@@ -7,6 +7,7 @@
     "dev": "node preview-server.js",
     "build": "node scripts/build-theme.js",
     "validate": "node scripts/validate-theme.js",
+    "scaffold:widget": "node scripts/scaffold-widget.js",
     "package": "npm run validate && npm run build && node scripts/package-theme.js",
     "preview": "webpack serve --mode development --open",
     "test": "jest",
@@ -30,6 +31,7 @@
     "react-router-dom": "^6.15.0",
     "swiper": "^10.2.0",
     "tailwind-merge": "^3.3.1",
+    "yet-another-react-lightbox": "^3.32.0",
     "zustand": "^4.4.1"
   },
   "devDependencies": {
@@ -39,8 +41,10 @@
     "@types/node": "^20.5.7",
     "@types/react": "^18.2.21",
     "@types/react-dom": "^18.2.7",
+    "@types/webpack-env": "^1.18.8",
     "@typescript-eslint/eslint-plugin": "^6.5.0",
     "@typescript-eslint/parser": "^6.5.0",
+    "ajv": "^8.20.0",
     "archiver": "^6.0.1",
     "autoprefixer": "^10.4.15",
     "chalk": "^4.1.2",

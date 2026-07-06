@@ -58,10 +58,17 @@ const HeroLoading = ({ settings }: { settings: HeroSettings }) => {
 
 	return (
 		<div
-			className="w-full bg-gray-200 animate-pulse"
+			className="w-full bg-magenta animate-pulse rounded-xl overflow-hidden"
 			style={{ aspectRatio: width / height }}>
 			<div className="w-full h-full flex items-center justify-center">
-				<div className="text-gray-400">Loading...</div>
+				<div
+					className="text-white font-display text-2xl md:text-4xl tracking-tight uppercase"
+					style={{
+						fontFamily:
+							'"Archivo Black",Archivo,sans-serif',
+					}}>
+					Dress Loud.
+				</div>
 			</div>
 		</div>
 	);

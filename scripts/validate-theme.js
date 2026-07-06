@@ -79,7 +79,14 @@ async function validateTheme() {
     
     // Check package.json
     await validatePackageJson();
-    
+
+    // Check default-page templates + header/footer presets against the
+    // canonical widget/section contract
+    await validateTemplates();
+
+    // Check custom widget defs (widgets/x-<slug>-<name>/widget.json)
+    await validateCustomWidgets();
+
     // Display results
     displayResults();
     
@@ -299,6 +306,185 @@ async function validatePackageJson() {
   } catch (error) {
     errors.push(`Invalid package.json: ${error.message}`);
   }
+}
+
+async function validateTemplates() {
+  console.log(chalk.yellow('→ Checking default-page templates...'));
+
+  const schemaPath = path.join(__dirname, '../schemas/canonical-widgets.json');
+  if (!await fs.pathExists(schemaPath)) {
+    warnings.push('schemas/canonical-widgets.json missing - template names not validated');
+    return;
+  }
+  const canonical = await fs.readJson(schemaPath);
+  const known = new Set([...(canonical.widgets || []), ...(canonical.sections || [])]);
+  const systemTypes = new Set(canonical.systemPageTypes || []);
+
+  let themeSlug = '';
+  try {
+    themeSlug = (await fs.readJson(path.join(__dirname, '../theme.config.json'))).slug || '';
+  } catch { /* config errors reported earlier */ }
+  // Custom theme widgets must be namespaced x-<slug>-<name>
+  const customWidgetRe = themeSlug
+    ? new RegExp(`^x-${themeSlug}-[a-z0-9][a-z0-9-]*$`)
+    : null;
+
+  const isKnown = (name) =>
+    known.has(name) || (customWidgetRe && customWidgetRe.test(name));
+
+  // Deep walk: widgets[] + nested row cells (data.cells: Widget[][])
+  const collectUnknown = (widgets, acc) => {
+    for (const w of widgets || []) {
+      if (w && typeof w.name === 'string' && w.name && !isKnown(w.name)) {
+        acc.add(w.name);
+      }
+      if (w && w.data && Array.isArray(w.data.cells)) {
+        for (const cell of w.data.cells) collectUnknown(cell, acc);
+      }
+    }
+    return acc;
+  };
+
+  const templatesDir = path.join(__dirname, '../src/themes/custom/templates');
+  if (!await fs.pathExists(templatesDir)) {
+    warnings.push('templates/ directory missing - theme ships no default-page layouts');
+    return;
+  }
+
+  let checked = 0;
+  for (const file of await fs.readdir(templatesDir)) {
+    if (!file.endsWith('.json')) continue;
+    const type = file.replace(/\.json$/, '');
+    let tpl;
+    try {
+      tpl = await fs.readJson(path.join(templatesDir, file));
+    } catch (e) {
+      errors.push(`templates/${file} is not valid JSON: ${e.message}`);
+      continue;
+    }
+    if (!systemTypes.has(type)) {
+      errors.push(`templates/${file}: "${type}" is not a system page type`);
+      continue;
+    }
+    if (tpl.type && tpl.type !== type) {
+      errors.push(`templates/${file}: "type" field (${tpl.type}) must match the filename`);
+    }
+    if (!Array.isArray(tpl.widgets)) {
+      errors.push(`templates/${file}: "widgets" must be an array`);
+      continue;
+    }
+    const unknown = collectUnknown(tpl.widgets, new Set());
+    for (const name of unknown) {
+      errors.push(
+        `templates/${file}: unknown section/widget "${name}" ` +
+        `(not in canonical contract${themeSlug ? ` and not x-${themeSlug}-*` : ''})`
+      );
+    }
+    checked++;
+  }
+
+  // header/footer presets: JSON-parse check only (shape owned by the
+  // header/footer builder)
+  const hfDir = path.join(__dirname, '../src/themes/custom/header-footer');
+  if (await fs.pathExists(hfDir)) {
+    for (const file of await fs.readdir(hfDir)) {
+      if (!file.endsWith('.json')) continue;
+      try {
+        await fs.readJson(path.join(hfDir, file));
+      } catch (e) {
+        errors.push(`header-footer/${file} is not valid JSON: ${e.message}`);
+      }
+    }
+  }
+
+  console.log(chalk.green(`  ✓ ${checked} default-page template(s) checked`));
+}
+
+async function validateCustomWidgets() {
+  console.log(chalk.yellow('→ Checking custom theme widgets...'));
+
+  const widgetsDir = path.join(__dirname, '../src/themes/custom/widgets');
+  if (!await fs.pathExists(widgetsDir)) {
+    console.log(chalk.green('  ✓ No custom widgets (widgets/ absent) — OK'));
+    return;
+  }
+
+  let themeSlug = '';
+  try {
+    themeSlug = (await fs.readJson(path.join(__dirname, '../theme.config.json'))).slug || '';
+  } catch { /* reported earlier */ }
+  const nameRe = themeSlug
+    ? new RegExp(`^x-${themeSlug}-[a-z0-9][a-z0-9-]*$`)
+    : /^x-[a-z0-9-]+-[a-z0-9][a-z0-9-]*$/;
+  const FIELD_TYPES = new Set([
+    'text', 'textarea', 'number', 'toggle', 'select', 'color', 'image', 'link', 'richtext',
+  ]);
+
+  const entries = (await fs.readdir(widgetsDir, { withFileTypes: true }))
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name);
+
+  let checked = 0;
+  for (const dir of entries) {
+    if (!nameRe.test(dir)) {
+      errors.push(`widgets/${dir}: folder must be namespaced x-${themeSlug || '<slug>'}-<name>`);
+      continue;
+    }
+    const defPath = path.join(widgetsDir, dir, 'widget.json');
+    const hasComponent =
+      (await fs.pathExists(path.join(widgetsDir, dir, 'index.tsx'))) ||
+      (await fs.pathExists(path.join(widgetsDir, dir, 'index.ts')));
+    if (!hasComponent) {
+      errors.push(`widgets/${dir}: missing index.tsx component`);
+    }
+    if (!await fs.pathExists(defPath)) {
+      errors.push(`widgets/${dir}: missing widget.json definition`);
+      continue;
+    }
+    let def;
+    try {
+      def = await fs.readJson(defPath);
+    } catch (e) {
+      errors.push(`widgets/${dir}/widget.json is not valid JSON: ${e.message}`);
+      continue;
+    }
+    if (def.name !== dir) {
+      errors.push(`widgets/${dir}/widget.json: "name" (${def.name}) must equal the folder name`);
+    }
+    if (!def.label) errors.push(`widgets/${dir}/widget.json: "label" is required`);
+    if (!Array.isArray(def.fields)) {
+      errors.push(`widgets/${dir}/widget.json: "fields" must be an array`);
+    } else {
+      def.fields.forEach((f, i) => {
+        if (!f || !f.path || !f.label || !f.type) {
+          errors.push(`widgets/${dir}/widget.json: fields[${i}] needs path, label, type`);
+        } else if (!FIELD_TYPES.has(f.type)) {
+          errors.push(
+            `widgets/${dir}/widget.json: fields[${i}].type "${f.type}" is not a supported control ` +
+            `(${[...FIELD_TYPES].join(', ')})`
+          );
+        }
+      });
+    }
+    checked++;
+  }
+
+  // widgets/index.ts must exist and reference every widget dir
+  if (entries.length > 0) {
+    const indexPath = path.join(widgetsDir, 'index.ts');
+    if (!await fs.pathExists(indexPath)) {
+      errors.push('widgets/index.ts missing — must export every custom widget');
+    } else {
+      const src = await fs.readFile(indexPath, 'utf8');
+      for (const dir of entries) {
+        if (!src.includes(`"./${dir}"`) && !src.includes(`'./${dir}'`)) {
+          errors.push(`widgets/index.ts does not export "${dir}"`);
+        }
+      }
+    }
+  }
+
+  console.log(chalk.green(`  ✓ ${checked} custom widget(s) checked`));
 }
 
 function displayResults() {

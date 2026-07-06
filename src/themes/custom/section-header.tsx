@@ -13,20 +13,20 @@ const SectionHeader = ({
 	if (!title && !subtitle) return null;
 
 	return (
-		<div className="flex justify-between items-center mb-6">
+		<div className="flex justify-between items-end gap-4 mb-6">
 			<div>
 				{title && (
-					<h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
+					<h2 className="font-display text-3xl md:text-4xl tracking-tight text-ink mb-2">
 						{title}
 					</h2>
 				)}
-				{subtitle && <p className="text-gray-600">{subtitle}</p>}
+				{subtitle && <p className="text-[#6f6259]">{subtitle}</p>}
 			</div>
 			{showViewAll && onViewAllClick && (
 				<button
 					onClick={onViewAllClick}
-					className="text-blue-600 hover:text-blue-700 font-medium transition-colors">
-					View All
+					className="shrink-0 text-sm font-bold text-magenta border-b-2 border-magenta transition-colors">
+					View all →
 				</button>
 			)}
 		</div>

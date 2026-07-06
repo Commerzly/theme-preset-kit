@@ -74,13 +74,29 @@ const Footer = ({
 
 	return (
 		<footer
-			className="py-10 pb-20 md:pb-4 bg-gray-800 text-white"
+			className="pb-20 md:pb-4 bg-[#faf6f1] text-[#191016] border-t-2 border-[#191016] font-sans"
 			style={{
 				...(footerSettings?.bgColor && {
 					backgroundColor: footerSettings.bgColor,
 				}),
 			}}>
-			<div className="container mx-auto">
+			{/* Trust Strip */}
+			<div className="bg-[#191016] text-white flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 items-center sm:justify-between px-6 md:px-10 py-5 text-center sm:text-left">
+				{[
+					"Cash on Delivery",
+					"bKash & Cards accepted",
+					"7-day easy returns",
+					"Delivery to all 64 districts",
+				].map((item, index) => (
+					<div
+						key={index}
+						className="flex items-center gap-3 text-sm font-semibold">
+						<span className="w-2.5 h-2.5 rounded-full bg-[#d6006e] flex-shrink-0"></span>
+						{item}
+					</div>
+				))}
+			</div>
+			<div className="container mx-auto pt-10">
 				{/* Top Section */}
 				<div className="lg:flex gap-4 justify-between md:flex-row-reverse">
 					{/* Left Section - Social Links & Newsletter */}
@@ -144,7 +160,7 @@ const Footer = ({
 									onClick={() =>
 										onSocialLinkClick(social.href)
 									}
-									className="p-2 rounded-full bg-gray-700 hover:bg-blue-600 transition-colors"
+									className="p-2 rounded-full bg-[#191016] hover:bg-[#d6006e] transition-colors"
 									title={social.title}>
 									<social.Icon className="text-white" />
 								</button>
@@ -180,7 +196,7 @@ const Footer = ({
 				</div>
 
 				{/* Bottom Section */}
-				<div className="flex flex-col md:flex-row items-center text-center justify-between sm:gap-4 pt-6 border-t border-gray-700 mt-8">
+				<div className="flex flex-col md:flex-row items-center text-center justify-between sm:gap-4 pt-6 border-t border-[#191016]/15 mt-8">
 					<div className="mb-4 md:mb-0">
 						<p className="text-sm font-medium">
 							{footerSettings?.footerText ||
@@ -198,7 +214,7 @@ const Footer = ({
 											"https://bitcommerz.com/"
 										)
 									}
-									className="text-blue-400 hover:text-blue-300 transition-colors">
+									className="text-[#d6006e] hover:text-[#b80560] font-semibold transition-colors">
 									BitCommerz.
 								</button>
 							</p>
@@ -222,7 +238,7 @@ const FooterLinks = ({
 }) => {
 	return (
 		<div className="mb-6 md:mb-0">
-			<h2 className="text-xl font-medium mb-4 text-center md:text-left">
+			<h2 className="text-lg font-display tracking-tight mb-4 text-center md:text-left text-[#191016]">
 				{title}
 			</h2>
 
@@ -230,7 +246,7 @@ const FooterLinks = ({
 				{links.map((link, index) => (
 					<li
 						key={index}
-						className="mb-4 text-sm hover:text-blue-400 transition-colors">
+						className="mb-3 text-sm text-[#6f6259] hover:text-[#d6006e] transition-colors">
 						<button
 							onClick={() =>
 								onLinkClick(
@@ -238,7 +254,7 @@ const FooterLinks = ({
 									link.url || ""
 								)
 							}
-							className="text-sm font-normal hover:text-blue-400 transition-colors">
+							className="text-sm font-medium text-[#6f6259] hover:text-[#d6006e] transition-colors">
 							{link.name}
 						</button>
 					</li>

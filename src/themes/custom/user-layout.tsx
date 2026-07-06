@@ -38,12 +38,12 @@ const UserSidebar = ({
 
       {/* Sidebar */}
       <div className={`
-        fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out
+        fixed lg:static inset-y-0 left-0 z-50 w-64 bg-ink text-cream border-r-2 border-ink transform transition-transform duration-300 ease-in-out
         ${isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
         <div className="flex flex-col h-full">
           {/* User Profile Header */}
-          <div className="p-6 border-b border-gray-200">
+          <div className="p-6 border-b border-secondary-700">
             <div className="flex items-center space-x-3">
               <div className="flex-shrink-0">
                 {user?.avatar ? (
@@ -52,21 +52,21 @@ const UserSidebar = ({
                     alt="Profile"
                     width={48}
                     height={48}
-                    className="w-12 h-12 rounded-full object-cover"
+                    className="w-12 h-12 rounded-full object-cover border-2 border-magenta"
                   />
                 ) : (
-                  <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                    <span className="text-blue-600 font-semibold text-lg">
+                  <div className="w-12 h-12 bg-magenta rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold text-lg">
                       {user?.name?.charAt(0) || '👤'}
                     </span>
                   </div>
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-gray-900 truncate">
+                <p className="text-sm font-bold text-white truncate">
                   {user?.name || 'User'}
                 </p>
-                <p className="text-xs text-gray-500 truncate">
+                <p className="text-xs text-secondary-200 truncate">
                   {user?.email || user?.phone}
                 </p>
               </div>
@@ -86,10 +86,10 @@ const UserSidebar = ({
                     onMobileClose();
                   }}
                   className={`
-                    w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg transition-colors
+                    w-full flex items-center justify-between px-3 py-2 text-sm font-bold rounded-full transition-colors
                     ${isActive
-                      ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700'
-                      : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
+                      ? 'bg-magenta text-white'
+                      : 'text-secondary-100 hover:bg-secondary-700 hover:text-white'
                     }
                   `}
                 >
@@ -98,7 +98,7 @@ const UserSidebar = ({
                     <span>{item.title}</span>
                   </div>
                   {item.count !== undefined && item.count > 0 && (
-                    <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full">
+                    <span className="bg-cream text-ink text-xs font-bold px-2 py-0.5 rounded-full">
                       {item.count}
                     </span>
                   )}
@@ -108,10 +108,10 @@ const UserSidebar = ({
           </nav>
 
           {/* Logout Button */}
-          <div className="p-3 border-t border-gray-200">
+          <div className="p-3 border-t border-secondary-700">
             <button
               onClick={onLogout}
-              className="w-full flex items-center space-x-3 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+              className="w-full flex items-center space-x-3 px-3 py-2 text-sm font-bold text-red-300 hover:bg-secondary-700 hover:text-white rounded-full transition-colors"
             >
               <span className="text-lg">🚪</span>
               <span>Logout</span>
@@ -143,22 +143,22 @@ const UserLayout = ({
   };
 
   return (
-    <div className="user-layout min-h-screen bg-gray-50">
+    <div className="user-layout min-h-screen bg-cream">
       {/* Mobile Header */}
-      <div className="lg:hidden bg-white shadow-sm border-b border-gray-200 px-4 py-3">
+      <div className="lg:hidden bg-cream border-b-2 border-ink px-4 py-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <button
               onClick={handleMobileMenuToggle}
-              className="p-2 rounded-md text-gray-600 hover:bg-gray-100"
+              className="p-2 rounded-full text-ink hover:bg-secondary-100"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <h1 className="text-lg font-semibold text-gray-900">My Account</h1>
+            <h1 className="text-lg font-display text-ink">My Account</h1>
           </div>
-          
+
           <div className="flex items-center space-x-2">
             {user?.avatar ? (
               <Image
@@ -166,11 +166,11 @@ const UserLayout = ({
                 alt="Profile"
                 width={32}
                 height={32}
-                className="w-8 h-8 rounded-full object-cover"
+                className="w-8 h-8 rounded-full object-cover border-2 border-ink"
               />
             ) : (
-              <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                <span className="text-blue-600 font-semibold text-sm">
+              <div className="w-8 h-8 bg-magenta rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-sm">
                   {user?.name?.charAt(0) || '👤'}
                 </span>
               </div>

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "type": "checkout",
+  "name": "Checkout page",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "checkout-main-default",
+      "name": "checkout.main",
+      "active": true,
+      "data": { "settings": {} }
+    }
+  ]
+}

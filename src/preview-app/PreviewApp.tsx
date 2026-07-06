@@ -8,6 +8,7 @@ import { ProductPage } from '../../preview/pages/ProductPage';
 import { CategoryPage } from '../../preview/pages/CategoryPage';
 import { CartPage } from '../../preview/pages/CartPage';
 import { ComponentsPage } from '../../preview/pages/ComponentsPage';
+import { WidgetsPage } from '../../preview/pages/WidgetsPage';
 
 export const PreviewApp: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -62,6 +63,7 @@ export const PreviewApp: React.FC = () => {
               <li><Link to="/components/ecommerce">E-commerce</Link></li>
               <li><Link to="/components/blog">Blog Components</Link></li>
               <li><Link to="/components/auth">User & Auth</Link></li>
+              <li><Link to="/widgets">Custom Widgets</Link></li>
             </ul>
           </div>
           <div className="nav-section">
@@ -82,6 +84,7 @@ export const PreviewApp: React.FC = () => {
             <Route path="/cart" element={<CartPage />} />
             <Route path="/components" element={<ComponentsPage />} />
             <Route path="/components/:section" element={<ComponentsPage />} />
+            <Route path="/widgets" element={<WidgetsPage />} />
           </Routes>
         </main>
       </div>

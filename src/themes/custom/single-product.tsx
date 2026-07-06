@@ -27,14 +27,14 @@ const CardPriceTag = ({
 	const { numberWithCommas } = useProductData();
 
 	return (
-		<div className={`flex items-center gap-x-2 flex-wrap ${className}`}>
-			<span className="text-lg md:text-xl font-bold text-blue-600">
+		<div className={`flex items-baseline gap-x-2 flex-wrap ${className}`}>
+			<span className="font-display text-xl md:text-2xl text-magenta">
 				Tk. {numberWithCommas(price)}
 			</span>
 
 			{!!previousPrice && previousPrice > price && (
-				<span className="text-sm md:text-base text-gray-500 relative">
-					<span className="absolute top-1/2 left-0 w-full h-[1px] bg-gray-500"></span>
+				<span className="text-sm md:text-base text-secondary-300 relative">
+					<span className="absolute top-1/2 left-0 w-full h-[1px] bg-secondary-300"></span>
 					Tk. {numberWithCommas(previousPrice)}
 				</span>
 			)}
@@ -58,7 +58,7 @@ const RatingStars = ({
 				<svg
 					key={star}
 					className={`w-4 h-4 ${
-						star <= rating ? "text-yellow-400" : "text-gray-300"
+						star <= rating ? "text-magenta" : "text-secondary-200"
 					} fill-current`}
 					viewBox="0 0 20 20">
 					<path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -87,10 +87,10 @@ const ProductImageGallery = ({
 						<button
 							key={index}
 							onClick={() => onImageSelect(index)}
-							className={`cursor-pointer relative w-full h-full bg-white border-2 transition-colors ${
+							className={`cursor-pointer relative w-full h-full bg-white rounded-lg border-2 transition-colors ${
 								selectedImageIndex === index
-									? "border-blue-500"
-									: "border-gray-200"
+									? "border-magenta"
+									: "border-ink/20"
 							}`}>
 							<Image
 								src={getS3ImageUrl(image)}
@@ -106,7 +106,7 @@ const ProductImageGallery = ({
 			)}
 
 			{/* Main Image */}
-			<div className="relative lg:col-span-3 bg-white">
+			<div className="relative lg:col-span-3 bg-cream rounded-xl border-2 border-ink overflow-hidden">
 				<Image
 					src={getS3ImageUrl(mainImage)}
 					alt={productName}
@@ -137,33 +137,33 @@ const ProductContent = ({
 		/>
 
 		{/* Title */}
-		<h2 className="text-xl lg:text-2xl font-bold text-gray-800 mb-3">
+		<h2 className="font-display text-xl lg:text-3xl text-ink mb-3">
 			{product.formattedName}
 		</h2>
 
 		{/* Rating and Stock Row */}
 		<div className="flex justify-between lg:block pt-1 mb-4">
 			<RatingStars rating={product.rating} className="mb-2 lg:mb-0" />
-			<p className="text-blue-600 py-2 pb-3 font-medium">In Stock</p>
+			<p className="text-magenta py-2 pb-3 font-semibold">In Stock</p>
 		</div>
 
 		{/* Progress Loader (hidden on mobile) */}
 		<div className="w-full mb-4 overflow-hidden rounded-full hidden lg:block">
-			<div className="w-full h-2 bg-blue-600 rounded-full"></div>
+			<div className="w-full h-2 bg-magenta rounded-full"></div>
 		</div>
 
 		{/* Action Buttons */}
 		<div className="flex gap-3 mt-4">
 			<AnimatedButton
 				onClick={() => onAddToCart(product)}
-				className="px-6"
+				className="px-6 rounded-full font-bold"
 				btnType="primary"
 				isAddToCart={true}>
 				Add to Cart
 			</AnimatedButton>
 			<button
 				onClick={() => onQuickView(product)}
-				className="border border-gray-300 hover:border-blue-500 text-gray-700 hover:text-blue-600 px-6 py-2 rounded-lg font-medium transition-colors">
+				className="border-2 border-ink hover:bg-ink text-ink hover:text-white px-6 py-2 rounded-full font-bold transition-colors">
 				Quick View
 			</button>
 		</div>
@@ -179,7 +179,7 @@ const SingleProductCard = ({
 	onAddToCart,
 	onQuickView,
 }: SingleProductCardProps) => (
-	<div className="bg-blue-50 flex flex-col lg:items-center lg:flex-row p-6 md:p-12 lg:p-14">
+	<div className="bg-cream rounded-xl border-2 border-ink flex flex-col lg:items-center lg:flex-row p-6 md:p-12 lg:p-14">
 		{/* Product Images */}
 		<div className="flex-shrink-0">
 			<ProductImageGallery
@@ -205,7 +205,7 @@ const SingleProductCard = ({
 const SingleProductLoading = () => (
 	<div className="py-4">
 		<div className="container mx-auto px-4">
-			<div className="bg-blue-50 flex flex-col lg:flex-row p-6 md:p-12 lg:p-14 animate-pulse">
+			<div className="bg-cream rounded-xl border-2 border-ink flex flex-col lg:flex-row p-6 md:p-12 lg:p-14 animate-pulse">
 				<div className="flex flex-row-reverse justify-end lg:grid lg:grid-cols-4 gap-4 mb-6 lg:mb-0">
 					<div className="grid grid-rows-3 gap-4">
 						{[1, 2, 3].map((i) => (

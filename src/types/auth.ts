@@ -5,7 +5,8 @@ export interface LoginFormData {
 }
 
 export interface RegisterFormData {
-	name: string;
+	firstName: string;
+	lastName: string;
 	phone: string;
 	email?: string;
 	password: string;

@@ -18,6 +18,7 @@ module.exports = (env, argv) => {
     resolve: {
       extensions: ['.ts', '.tsx', '.js', '.jsx', '.css'],
       alias: {
+        '@': path.resolve(__dirname, 'src'),
         '@theme': path.resolve(__dirname, 'src/themes/custom'),
         '@preview': path.resolve(__dirname, 'preview'),
         '@components': path.resolve(__dirname, 'src/themes/custom'),

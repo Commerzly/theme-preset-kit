@@ -14,11 +14,11 @@ const CategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {
   };
 
   return (
-    <div 
-      className="category-card group cursor-pointer bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden border border-gray-100"
+    <div
+      className="category-card group cursor-pointer bg-white rounded-xl border-2 border-ink transition-transform duration-200 overflow-hidden"
       onClick={handleClick}
     >
-      <div className="category-card__image-wrapper relative aspect-square bg-gray-50">
+      <div className="category-card__image-wrapper relative aspect-[3/4] rangeen-weave">
         {category.logo ? (
           <Image
             src={category.logo}
@@ -28,20 +28,20 @@ const CategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gray-100">
-            <span className="text-gray-400 text-2xl font-bold">
+          <div className="w-full h-full flex items-center justify-center">
+            <span className="text-ink text-2xl font-display">
               {category.name.charAt(0).toUpperCase()}
             </span>
           </div>
         )}
       </div>
-      
+
       <div className="category-card__content p-4">
-        <h3 className="category-card__title text-sm font-medium text-gray-900 text-center truncate">
+        <h3 className="category-card__title text-sm font-bold text-ink text-center truncate">
           {category.name}
         </h3>
         {category.productCount !== undefined && (
-          <p className="category-card__count text-xs text-gray-500 text-center mt-1">
+          <p className="category-card__count text-xs text-[#8a7a6c] text-center mt-1">
             {category.productCount} products
           </p>
         )}
@@ -65,26 +65,26 @@ const SectionHeader = ({
   if (!title && !subtitle) return null;
 
   return (
-    <div className="section-header flex items-center justify-between mb-6">
+    <div className="section-header flex items-end justify-between gap-4 mb-6">
       <div>
         {title && (
-          <h2 className="section-header__title text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="section-header__title font-display text-3xl md:text-4xl tracking-tight text-ink mb-2">
             {title}
           </h2>
         )}
         {subtitle && (
-          <p className="section-header__subtitle text-gray-600">
+          <p className="section-header__subtitle text-[#6f6259]">
             {subtitle}
           </p>
         )}
       </div>
-      
+
       {showViewAll && onViewAllClick && (
         <button
           onClick={onViewAllClick}
-          className="section-header__view-all text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
+          className="section-header__view-all shrink-0 text-sm font-bold text-magenta border-b-2 border-magenta transition-colors"
         >
-          View All →
+          View all →
         </button>
       )}
     </div>
@@ -98,9 +98,9 @@ const CategoryGridSkeleton = ({ count = 8 }: { count?: number }) => {
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="category-skeleton bg-white rounded-lg shadow-sm overflow-hidden border border-gray-100"
+          className="category-skeleton bg-white rounded-xl overflow-hidden border-2 border-ink"
         >
-          <div className="skeleton-image aspect-square bg-gray-200 animate-pulse" />
+          <div className="skeleton-image aspect-[3/4] rangeen-weave animate-pulse" />
           <div className="skeleton-content p-4">
             <div className="skeleton-title h-4 bg-gray-200 rounded animate-pulse mb-2" />
             <div className="skeleton-count h-3 bg-gray-200 rounded animate-pulse w-2/3 mx-auto" />
@@ -138,7 +138,7 @@ const ErrorState = ({ error, onRetry }: { error: string; onRetry?: () => void })
       {onRetry && (
         <button
           onClick={onRetry}
-          className="error-retry-btn bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+          className="error-retry-btn bg-magenta text-white px-6 py-2.5 rounded-full font-bold hover:bg-primary-600 transition-colors"
         >
           Try Again
         </button>
@@ -275,7 +275,7 @@ const CategoryList = ({
         
         {loading && categories.length > 0 && (
           <div className="loading-more flex justify-center mt-6">
-            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
+            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-magenta"></div>
           </div>
         )}
       </div>

@@ -25,8 +25,8 @@ const BannerCard = ({
 		objectFit = "contain",
 	} = settings;
 
-	const bannerClasses = `relative transition-shadow duration-[400ms] hover:shadow-lg ${
-		!showButton && banner.title ? "rounded-lg overflow-hidden" : ""
+	const bannerClasses = `relative rounded-xl overflow-hidden border-2 border-ink ${
+		!showButton && banner.title ? "" : ""
 	}`;
 
 	const handleClick = () => {
@@ -59,14 +59,19 @@ const BannerCard = ({
 
 			{showButton ? (
 				<div className="absolute left-0 top-0 w-full h-full z-50 pl-2 sm:pl-[5%] pr-2 flex flex-col justify-center items-start bg-black/50">
-					<p className="text-xs md:text-sm xl:text-base font-semibold text-white/95 uppercase mb-1 md:mb-2">
+					<p className="text-xs md:text-sm xl:text-base font-bold text-white uppercase tracking-[0.18em] mb-1 md:mb-2">
 						{banner.title}
 					</p>
-					<h3 className="text-xl sm:text-2xl xl:text-4xl font-bold text-white capitalize mb-4 md:mb-6">
+					<h3
+						className="text-2xl sm:text-3xl xl:text-5xl font-display leading-[1.05] tracking-tight text-white capitalize mb-4 md:mb-6"
+						style={{
+							fontFamily:
+								'"Archivo Black",Archivo,sans-serif',
+						}}>
 						{banner.description}
 					</h3>
 					<button
-						className="py-1 md:py-[9px] px-3 md:px-[28px] inline-block rounded-sm md:rounded-lg bg-blue-600 text-white text-xs md:text-base font-medium hover:bg-blue-700 transition-colors"
+						className="py-2 md:py-[13px] px-5 md:px-8 inline-block rounded-full bg-magenta text-white text-xs md:text-base font-bold hover:bg-primary-600 transition-colors"
 						onClick={handleButtonClick}>
 						<p>
 							{isLandingPage
@@ -77,7 +82,7 @@ const BannerCard = ({
 				</div>
 			) : (
 				banner.title && (
-					<p className="text-center text-lg md:text-xl font-bold py-2 bg-white">
+					<p className="text-center text-lg md:text-xl font-bold py-2 bg-white text-ink">
 						{banner.title}
 					</p>
 				)

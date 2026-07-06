@@ -86,17 +86,21 @@ const Header = ({
 	}, []);
 	return (
 		<>
-			<header className="sticky top-0 z-50 w-full bg-white shadow-lg border-b border-gray-100">
+			<header className="sticky top-0 z-50 w-full bg-[#faf6f1] border-b-2 border-[#191016] font-sans">
+				{/* Announcement Bar */}
+				<div className="bg-[#d6006e] text-white text-center py-2 px-4 text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase">
+					Free delivery in Dhaka on orders over ৳2,000 · Cash on delivery nationwide
+				</div>
 				{/* Top Header */}
-				<div className="bg-gradient-to-r from-slate-50 to-gray-50 border-b border-gray-200 py-3 md:py-4">
+				<div className="bg-[#faf6f1] border-b border-[#191016]/10 py-3 md:py-4">
 					<div className="container">
 						<div className="w-full flex items-center justify-between gap-4">
 							{/* Mobile Menu Button */}
 							<button
-								className="md:hidden p-3 rounded-lg hover:bg-gray-100 transition-colors"
+								className="md:hidden p-3 rounded-full hover:bg-[#191016]/5 transition-colors"
 								onClick={onMobileMenuToggle}>
 								<svg
-									className="w-6 h-6 text-gray-800"
+									className="w-6 h-6 text-[#191016]"
 									fill="none"
 									stroke="currentColor"
 									viewBox="0 0 24 24">
@@ -119,8 +123,8 @@ const Header = ({
 								<div className="relative w-full group">
 									<input
 										type="text"
-										placeholder="Search products..."
-										className="w-full px-5 py-3 pl-12 text-sm border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white group-hover:border-gray-300"
+										placeholder="Search styles…"
+										className="w-full px-5 py-3 pl-12 text-sm border-[1.5px] border-[#191016] rounded-full focus:outline-none focus:ring-2 focus:ring-[#d6006e]/25 focus:border-[#d6006e] transition-all duration-200 bg-white text-[#191016] placeholder:text-[#8a7a6c]"
 										onKeyPress={(e) => {
 											if (e.key === "Enter") {
 												onSearch(e.currentTarget.value);
@@ -128,7 +132,7 @@ const Header = ({
 										}}
 									/>
 									<svg
-										className="absolute left-4 top-3.5 w-5 h-5 text-gray-400 group-hover:text-gray-600 transition-colors"
+										className="absolute left-4 top-3.5 w-5 h-5 text-[#8a7a6c] group-hover:text-[#191016] transition-colors"
 										fill="none"
 										stroke="currentColor"
 										viewBox="0 0 24 24">
@@ -141,9 +145,9 @@ const Header = ({
 							{/* Mobile Search Button */}
 							<button
 								onClick={onSearchToggle}
-								className="md:hidden p-3 rounded-lg hover:bg-gray-100 transition-colors">
+								className="md:hidden p-3 rounded-full hover:bg-[#191016]/5 transition-colors">
 								<svg
-									className="w-5 h-5 text-gray-600"
+									className="w-5 h-5 text-[#191016]"
 									fill="none"
 									stroke="currentColor"
 									viewBox="0 0 24 24">
@@ -162,16 +166,16 @@ const Header = ({
 								{/* Cart Button */}
 								<button
 									onClick={onCartClick}
-									className="hidden md:flex items-center gap-2 relative px-4 py-2.5 lg:px-5 lg:py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105">
+									className="hidden md:flex items-center gap-2 relative px-4 py-2.5 lg:px-5 lg:py-3 bg-[#191016] hover:bg-[#2c1f27] text-white rounded-full font-semibold transition-all duration-200">
 									<svg
 										className="w-5 h-5"
 										fill="currentColor"
 										viewBox="0 0 24 24">
 										<path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03L21.7 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
 									</svg>
-									<span className="hidden lg:inline text-sm font-medium">Cart</span>
+									<span className="hidden lg:inline text-sm font-semibold">Bag</span>
 									{cartCount > 0 && (
-										<span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold shadow-lg animate-pulse">
+										<span className="absolute -top-2 -right-2 bg-[#d6006e] text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
 											{cartCount}
 										</span>
 									)}
@@ -186,12 +190,12 @@ const Header = ({
 										onClick={
 											!isLoggedIn ? onLogin : undefined
 										}
-										className="flex items-center gap-2 px-4 py-2.5 lg:px-5 lg:py-3 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-800 hover:to-gray-900 text-white rounded-xl transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105">
+										className="flex items-center gap-2 px-4 py-2.5 lg:px-5 lg:py-3 border-2 border-[#191016] text-[#191016] hover:bg-[#191016] hover:text-white rounded-full font-semibold transition-all duration-200">
 										{user?.avatar ? (
 											<img
 												src={user.avatar}
 												alt="Avatar"
-												className="w-6 h-6 rounded-full border-2 border-white"
+												className="w-6 h-6 rounded-full border-2 border-current"
 											/>
 										) : (
 											<svg
@@ -201,8 +205,8 @@ const Header = ({
 												<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
 											</svg>
 										)}
-										<span className="hidden lg:inline text-sm font-medium">
-											{isLoggedIn ? user?.firstName || "User" : "Login"}
+										<span className="hidden lg:inline text-sm font-semibold">
+											{isLoggedIn ? user?.firstName || "Account" : "Account"}
 										</span>
 									</button>
 
@@ -221,15 +225,15 @@ const Header = ({
 				</div>
 
 				{/* Bottom Header - Desktop Navigation */}
-				<div 
-					className="hidden md:block bg-gradient-to-r from-blue-600 to-blue-800 text-white relative"
+				<div
+					className="hidden md:block bg-[#faf6f1] text-[#191016] relative"
 					onMouseLeave={handleDropdownClose}
 				>
 					<div className="container">
 						<div className="flex items-center gap-6 py-2">
 							{/* Categories Button */}
 							<button
-								className="flex items-center gap-3 px-4 py-2 bg-blue-800 hover:bg-blue-900 rounded-lg transition-colors border-r border-blue-400 pr-6"
+								className="flex items-center gap-3 px-5 py-2 bg-[#191016] hover:bg-[#2c1f27] text-white rounded-full font-semibold transition-colors"
 								onMouseEnter={onMobileMenuToggle}>
 								<svg
 									className="w-5 h-5 text-white"
@@ -258,7 +262,7 @@ const Header = ({
 							{phoneNumber && (
 								<button
 									onClick={() => onCall(phoneNumber)}
-									className="hidden lg:flex items-center gap-3 text-sm font-semibold bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg transition-colors">
+									className="hidden lg:flex items-center gap-3 text-sm font-semibold text-white bg-[#d6006e] hover:bg-[#b80560] px-5 py-2 rounded-full transition-colors">
 									<svg
 										className="w-5 h-5 text-white"
 										fill="currentColor"
@@ -302,13 +306,13 @@ const Header = ({
 
 			{/* Search Modal */}
 			{isSearchOpen && (
-				<div className="fixed inset-0 z-50 bg-white animate-fade-in">
-					<div className="p-4 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-white">
+				<div className="fixed inset-0 z-50 bg-[#faf6f1] animate-fade-in font-sans">
+					<div className="p-4 border-b-2 border-[#191016] bg-[#faf6f1]">
 						<div className="flex items-center gap-4">
-							<button 
-								onClick={onSearchToggle} 
-								className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-								<svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<button
+								onClick={onSearchToggle}
+								className="p-2 hover:bg-[#191016]/5 rounded-full transition-colors">
+								<svg className="w-6 h-6 text-[#191016]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 									<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
 								</svg>
 							</button>
@@ -316,8 +320,8 @@ const Header = ({
 								<div className="relative">
 									<input
 										type="text"
-										placeholder="Search products, categories, brands..."
-										className="w-full px-5 py-4 pl-12 text-lg border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+										placeholder="Search sarees, kurtis, three-piece…"
+										className="w-full px-5 py-4 pl-12 text-lg border-[1.5px] border-[#191016] rounded-full focus:outline-none focus:ring-2 focus:ring-[#d6006e]/25 focus:border-[#d6006e] bg-white text-[#191016] placeholder:text-[#8a7a6c]"
 										autoFocus
 										onKeyPress={(e) => {
 											if (e.key === "Enter") {
@@ -325,7 +329,7 @@ const Header = ({
 											}
 										}}
 									/>
-									<svg className="absolute left-4 top-4.5 w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<svg className="absolute left-4 top-4.5 w-6 h-6 text-[#8a7a6c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 										<circle cx="11" cy="11" r="8"></circle>
 										<path d="m21 21-4.35-4.35"></path>
 									</svg>
@@ -334,13 +338,13 @@ const Header = ({
 						</div>
 					</div>
 					<div className="p-4">
-						<h3 className="text-lg font-semibold text-gray-800 mb-4">Popular Searches</h3>
+						<h3 className="text-lg font-semibold text-[#191016] mb-4">Popular Searches</h3>
 						<div className="flex flex-wrap gap-2">
-							{["Electronics", "Clothing", "Home & Garden", "Sports", "Books"].map((term) => (
+							{["Sarees", "Three-Piece", "Kurtis", "Western", "Modest"].map((term) => (
 								<button
 									key={term}
 									onClick={() => onSearch(term)}
-									className="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-blue-100 hover:text-blue-700 transition-colors">
+									className="px-4 py-2 border-[1.5px] border-[#191016] text-[#191016] rounded-full text-sm font-semibold hover:bg-[#d6006e] hover:text-white hover:border-[#d6006e] transition-colors">
 									{term}
 								</button>
 							))}
@@ -408,7 +412,7 @@ export const MobileFooter = ({
 						<path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03L21.7 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
 					</svg>
 					{cartCount > 0 && (
-						<span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
+						<span className="absolute -top-2 -right-2 bg-[#d6006e] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
 							{cartCount}
 						</span>
 					)}
@@ -434,16 +438,16 @@ export const MobileFooter = ({
 	];
 
 	return (
-		<div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-2xl">
+		<div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#faf6f1] border-t-2 border-[#191016]">
 			<div className="grid grid-cols-4 gap-1 px-1 py-2">
 				{footerButtons.map((button, index) => (
 					<button
 						key={index}
 						onClick={button.action}
-						className={`py-3 px-2 flex flex-col items-center gap-1.5 rounded-lg transition-all duration-200 ${
-							button.isActive 
-								? "bg-blue-50 text-blue-600" 
-								: "text-gray-600 hover:text-blue-600 hover:bg-gray-50"
+						className={`py-3 px-2 flex flex-col items-center gap-1.5 rounded-xl transition-all duration-200 ${
+							button.isActive
+								? "bg-[#d6006e]/10 text-[#d6006e]"
+								: "text-[#191016] hover:text-[#d6006e] hover:bg-[#191016]/5"
 						}`}>
 						{button.icon}
 						<span className="text-xs font-medium truncate">
@@ -453,7 +457,7 @@ export const MobileFooter = ({
 				))}
 			</div>
 			{/* Safe area for phones with home indicator */}
-			<div className="h-safe-area-inset-bottom bg-white"></div>
+			<div className="h-safe-area-inset-bottom bg-[#faf6f1]"></div>
 		</div>
 	);
 };
@@ -466,7 +470,7 @@ export const HeaderLanding = ({
 	shopData?: ShopData;
 	onBuyNow: () => void;
 }) => (
-	<header className="bg-white border-b border-gray-200">
+	<header className="bg-[#faf6f1] border-b-2 border-[#191016] font-sans">
 		<div className="container mx-auto px-4 py-3">
 			<div className="flex items-center justify-between">
 				<div className="flex-1">
@@ -477,14 +481,14 @@ export const HeaderLanding = ({
 							className="h-8 md:h-10 w-auto"
 						/>
 					) : (
-						<div className="text-xl md:text-2xl font-bold text-gray-800">
-							Logo
+						<div className="text-xl md:text-2xl font-display tracking-tight text-[#191016]">
+							RANGEEN<span className="text-[#d6006e]">.</span>
 						</div>
 					)}
 				</div>
 				<button
 					onClick={onBuyNow}
-					className="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-6 py-2 rounded-lg font-medium transition-colors">
+					className="bg-[#d6006e] hover:bg-[#b80560] text-white px-5 md:px-7 py-2.5 rounded-full font-semibold transition-colors">
 					Buy Now
 				</button>
 			</div>

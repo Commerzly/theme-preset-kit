@@ -28,10 +28,10 @@ const AddressSelection = ({
   return (
     <div className="address-selection">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">Delivery Address</h3>
+        <h3 className="text-lg text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Delivery Address</h3>
         <button
           onClick={onAddNew}
-          className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+          className="text-[#d6006e] hover:text-[#ff5aa8] text-sm font-semibold"
         >
           + Add New Address
         </button>
@@ -52,18 +52,18 @@ const AddressSelection = ({
             <div
               key={address.id}
               onClick={() => onSelectAddress(address)}
-              className={`address-card p-4 border rounded-lg cursor-pointer transition-colors ${
+              className={`address-card p-4 border-2 rounded-xl cursor-pointer transition-colors ${
                 selectedAddress?.id === address.id
-                  ? 'border-blue-500 bg-blue-50'
-                  : 'border-gray-200 hover:border-gray-300'
+                  ? 'border-[#191016] bg-[#fdf2f8]'
+                  : 'border-[#e0d5c8] hover:border-[#191016]'
               }`}
             >
               <div className="flex items-start justify-between">
                 <div className="flex-grow">
                   <div className="flex items-center gap-2">
-                    <h4 className="font-medium text-gray-900">{address.name}</h4>
+                    <h4 className="font-semibold text-[#191016]">{address.name}</h4>
                     {address.isDefault && (
-                      <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
+                      <span className="text-xs bg-[#fdf2f8] text-[#d6006e] font-semibold px-2 py-1 rounded-full">
                         Default
                       </span>
                     )}
@@ -81,8 +81,8 @@ const AddressSelection = ({
                 <div className="flex-shrink-0">
                   <div className={`w-4 h-4 rounded-full border-2 ${
                     selectedAddress?.id === address.id
-                      ? 'border-blue-500 bg-blue-500'
-                      : 'border-gray-300'
+                      ? 'border-[#d6006e] bg-[#d6006e]'
+                      : 'border-[#c9bbac]'
                   }`}>
                     {selectedAddress?.id === address.id && (
                       <div className="w-full h-full rounded-full bg-white scale-50"></div>
@@ -95,10 +95,10 @@ const AddressSelection = ({
 
           {addresses.length === 0 && (
             <div className="text-center py-8">
-              <p className="text-gray-600 mb-4">No addresses found</p>
+              <p className="text-[#6f6259] mb-4">No addresses found</p>
               <button
                 onClick={onAddNew}
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+                className="bg-[#d6006e] text-white px-4 py-2 rounded-full font-bold hover:bg-[#ff5aa8]"
               >
                 Add Your First Address
               </button>
@@ -126,88 +126,88 @@ const PaymentMethodSelection = ({
 }) => {
   return (
     <div className="payment-method-selection">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Payment Method</h3>
+      <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Payment Method</h3>
 
       <div className="space-y-3">
         {/* Cash on Delivery */}
         <div
           onClick={() => onSelectPaymentType(PaymentType.COD)}
-          className={`payment-option p-4 border rounded-lg cursor-pointer transition-colors ${
+          className={`payment-option p-4 border-2 rounded-xl cursor-pointer transition-colors ${
             paymentType === PaymentType.COD
-              ? 'border-blue-500 bg-blue-50'
-              : 'border-gray-200 hover:border-gray-300'
+              ? 'border-[#191016] bg-[#fdf2f8]'
+              : 'border-[#e0d5c8] hover:border-[#191016]'
           }`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className={`w-4 h-4 rounded-full border-2 ${
+              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                 paymentType === PaymentType.COD
-                  ? 'border-blue-500 bg-blue-500'
-                  : 'border-gray-300'
+                  ? 'border-[#d6006e]'
+                  : 'border-[#c9bbac]'
               }`}>
                 {paymentType === PaymentType.COD && (
-                  <div className="w-full h-full rounded-full bg-white scale-50"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#d6006e]"></div>
                 )}
               </div>
               <div>
-                <h4 className="font-medium text-gray-900">Cash on Delivery</h4>
-                <p className="text-sm text-gray-600">Pay when you receive your order</p>
+                <h4 className="font-bold text-[#191016]">Cash on Delivery</h4>
+                <p className="text-sm text-[#6f6259]">Pay when you receive your order</p>
               </div>
             </div>
-            <div className="text-2xl">💰</div>
+            <span className="font-mono text-xs text-[#9a8c80]">COD</span>
           </div>
         </div>
 
         {/* Online Payment */}
         <div
           onClick={() => onSelectPaymentType(PaymentType.ONLINE)}
-          className={`payment-option p-4 border rounded-lg cursor-pointer transition-colors ${
+          className={`payment-option p-4 border-2 rounded-xl cursor-pointer transition-colors ${
             paymentType === PaymentType.ONLINE
-              ? 'border-blue-500 bg-blue-50'
-              : 'border-gray-200 hover:border-gray-300'
+              ? 'border-[#191016] bg-[#fdf2f8]'
+              : 'border-[#e0d5c8] hover:border-[#191016]'
           }`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className={`w-4 h-4 rounded-full border-2 ${
+              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                 paymentType === PaymentType.ONLINE
-                  ? 'border-blue-500 bg-blue-500'
-                  : 'border-gray-300'
+                  ? 'border-[#d6006e]'
+                  : 'border-[#c9bbac]'
               }`}>
                 {paymentType === PaymentType.ONLINE && (
-                  <div className="w-full h-full rounded-full bg-white scale-50"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#d6006e]"></div>
                 )}
               </div>
               <div>
-                <h4 className="font-medium text-gray-900">Online Payment</h4>
-                <p className="text-sm text-gray-600">Pay securely online</p>
+                <h4 className="font-bold text-[#191016]">Online Payment</h4>
+                <p className="text-sm text-[#6f6259]">Pay securely online — bKash / cards</p>
               </div>
             </div>
-            <div className="text-2xl">💳</div>
+            <span className="font-mono text-xs text-[#9a8c80]">bKash · Card</span>
           </div>
         </div>
 
         {/* Payment Gateways */}
         {paymentType === PaymentType.ONLINE && paymentGateways.length > 0 && (
           <div className="gateway-selection ml-6 mt-3 space-y-2">
-            <p className="text-sm font-medium text-gray-700">Select Payment Gateway:</p>
+            <p className="text-sm font-semibold text-[#191016]">Select Payment Gateway:</p>
             {paymentGateways.map((gateway) => (
               <div
                 key={gateway.id}
                 onClick={() => onSelectGateway(gateway)}
-                className={`gateway-option p-3 border rounded-md cursor-pointer transition-colors ${
+                className={`gateway-option p-3 border-2 rounded-xl cursor-pointer transition-colors ${
                   selectedGateway?.id === gateway.id
-                    ? 'border-blue-400 bg-blue-25'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-[#191016] bg-[#fdf2f8]'
+                    : 'border-[#e0d5c8] hover:border-[#191016]'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <div className={`w-3 h-3 rounded-full border ${
+                  <div className={`w-3 h-3 rounded-full border-2 ${
                     selectedGateway?.id === gateway.id
-                      ? 'border-blue-400 bg-blue-400'
-                      : 'border-gray-300'
+                      ? 'border-[#d6006e] bg-[#d6006e]'
+                      : 'border-[#c9bbac]'
                   }`}></div>
-                  <span className="text-sm font-medium">{gateway.name}</span>
+                  <span className="text-sm font-semibold">{gateway.name}</span>
                   {gateway.image && (
                     <img src={gateway.image} alt={gateway.name} className="h-4 w-auto" />
                   )}
@@ -236,13 +236,13 @@ const OrderItemsReview = ({
   return (
     <div className="order-items-review">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>
           Order Items ({itemsCount})
         </h3>
         {onToggleCollapse && (
           <button
             onClick={onToggleCollapse}
-            className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+            className="text-[#d6006e] hover:text-[#ff5aa8] text-sm font-semibold"
           >
             {isCollapsed ? "Show Items" : "Hide Items"}
           </button>
@@ -252,8 +252,8 @@ const OrderItemsReview = ({
       {!isCollapsed && (
         <div className="space-y-3">
           {items.map((item) => (
-            <div key={item.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-              <div className="w-12 h-12 relative overflow-hidden rounded-md bg-gray-100">
+            <div key={item.id} className="flex items-center gap-3 p-3 bg-[#faf6f1] border-2 border-[#191016] rounded-xl">
+              <div className="w-12 h-14 relative overflow-hidden rounded-lg bg-[#efe6dc] rangeen-weave">
                 {item.product.thumbnail ? (
                   <Image
                     src={item.product.thumbnail}
@@ -270,17 +270,17 @@ const OrderItemsReview = ({
               </div>
               
               <div className="flex-grow">
-                <h4 className="font-medium text-gray-900 text-sm">{item.product.name}</h4>
+                <h4 className="font-semibold text-[#191016] text-sm">{item.product.name}</h4>
                 {item.sku.attributes && item.sku.attributes.length > 0 && (
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-[#6f6259]">
                     {item.sku.attributes.map(attr => `${attr.key}: ${attr.value}`).join(", ")}
                   </p>
                 )}
               </div>
-              
+
               <div className="text-right">
-                <p className="text-sm font-medium">Qty: {item.quantity}</p>
-                <p className="text-sm font-semibold">
+                <p className="text-sm font-medium text-[#6f6259]">Qty: {item.quantity}</p>
+                <p className="text-sm font-bold text-[#191016]">
                   ${item.totalPrice.toFixed(2)}
                 </p>
               </div>
@@ -317,16 +317,16 @@ const CouponInput = ({
   return (
     <div className="coupon-input">
       {hasCoupon ? (
-        <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+        <div className="flex items-center justify-between p-3 bg-[#fdf2f8] border-2 border-[#191016] rounded-xl">
           <div className="flex items-center gap-2">
-            <span className="text-green-600">✓</span>
-            <span className="text-sm font-medium text-green-800">
+            <span className="text-[#d6006e]">✓</span>
+            <span className="text-sm font-semibold text-[#191016]">
               Coupon "{couponCode}" applied
             </span>
           </div>
           <button
             onClick={onRemoveCoupon}
-            className="text-green-600 hover:text-green-700 text-sm font-medium"
+            className="text-[#d6006e] hover:text-[#ff5aa8] text-sm font-semibold"
           >
             Remove
           </button>
@@ -339,23 +339,23 @@ const CouponInput = ({
               placeholder="Enter coupon code"
               value={couponInputValue}
               onChange={(e) => setCouponInputValue(e.target.value)}
-              className="flex-grow px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="flex-grow px-4 py-2 border-2 border-[#e0d5c8] rounded-full focus:outline-none focus:border-[#191016]"
             />
             <button
               onClick={onApplyCoupon}
               disabled={!couponInputValue.trim() || isApplying}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-5 py-2 bg-[#191016] text-white rounded-full font-bold hover:bg-[#d6006e] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {isApplying ? "Applying..." : "Apply"}
             </button>
           </div>
-          
+
           {error && (
-            <p className="text-sm text-red-600">{error}</p>
+            <p className="text-sm text-[#d6006e]">{error}</p>
           )}
-          
+
           {success && (
-            <p className="text-sm text-green-600">{success}</p>
+            <p className="text-sm text-[#1e3d34] font-semibold">{success}</p>
           )}
         </div>
       )}
@@ -398,40 +398,40 @@ const OrderSummary = ({
   couponSuccess?: string;
 }) => {
   return (
-    <div className="order-summary bg-white border border-gray-200 rounded-lg p-6 sticky top-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Summary</h3>
-      
+    <div className="order-summary bg-white border-2 border-[#191016] rounded-xl p-6 sticky top-6">
+      <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Order Summary</h3>
+
       <div className="space-y-3 mb-4">
         <div className="flex justify-between">
-          <span className="text-gray-600">Subtotal</span>
-          <span className="font-medium">${subtotal.toFixed(2)}</span>
+          <span className="text-[#6f6259]">Subtotal</span>
+          <span className="font-semibold text-[#191016]">${subtotal.toFixed(2)}</span>
         </div>
-        
+
         {shippingCharge > 0 && (
           <div className="flex justify-between">
-            <span className="text-gray-600">Shipping</span>
-            <span className="font-medium">${shippingCharge.toFixed(2)}</span>
+            <span className="text-[#6f6259]">Shipping</span>
+            <span className="font-semibold text-[#191016]">${shippingCharge.toFixed(2)}</span>
           </div>
         )}
-        
+
         {discount > 0 && (
           <div className="flex justify-between">
-            <span className="text-green-600">Discount</span>
-            <span className="font-medium text-green-600">-${discount.toFixed(2)}</span>
+            <span className="text-[#6f6259]">Discount</span>
+            <span className="font-semibold text-[#d6006e]">-${discount.toFixed(2)}</span>
           </div>
         )}
-        
+
         {couponDiscount > 0 && (
           <div className="flex justify-between">
-            <span className="text-green-600">Coupon Discount</span>
-            <span className="font-medium text-green-600">-${couponDiscount.toFixed(2)}</span>
+            <span className="text-[#6f6259]">Coupon Discount</span>
+            <span className="font-semibold text-[#d6006e]">-${couponDiscount.toFixed(2)}</span>
           </div>
         )}
-        
+
         {taxAmount > 0 && (
           <div className="flex justify-between">
-            <span className="text-gray-600">Tax</span>
-            <span className="font-medium">${taxAmount.toFixed(2)}</span>
+            <span className="text-[#6f6259]">Tax</span>
+            <span className="font-semibold text-[#191016]">${taxAmount.toFixed(2)}</span>
           </div>
         )}
       </div>
@@ -451,11 +451,11 @@ const OrderSummary = ({
         />
       </div>
 
-      <hr className="border-gray-200 mb-4" />
-      
-      <div className="flex justify-between text-lg font-semibold mb-4">
-        <span>Total</span>
-        <span>${totalAmount.toFixed(2)}</span>
+      <div className="border-t-2 border-[#191016] mb-4"></div>
+
+      <div className="flex justify-between items-baseline mb-4">
+        <span className="text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '20px' }}>Total</span>
+        <span className="text-[#d6006e]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', fontSize: '24px' }}>${totalAmount.toFixed(2)}</span>
       </div>
     </div>
   );
@@ -563,13 +563,13 @@ const CheckoutPage = ({
 
   if (isEmpty) {
     return (
-      <div className="checkout-empty text-center py-16">
+      <div className="checkout-empty text-center py-16 bg-[#faf6f1]">
         <div className="text-6xl mb-4">🛒</div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h2>
-        <p className="text-gray-600 mb-6">Add some items to your cart before checking out.</p>
+        <h2 className="text-2xl text-[#191016] mb-2" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Your cart is empty</h2>
+        <p className="text-[#6f6259] mb-6">Add some items to your cart before checking out.</p>
         <button
           onClick={onBackToCart}
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700"
+          className="bg-[#d6006e] text-white px-6 py-3 rounded-full font-bold hover:bg-[#ff5aa8]"
         >
           Go to Cart
         </button>
@@ -578,15 +578,15 @@ const CheckoutPage = ({
   }
 
   return (
-    <div className="checkout-page max-w-7xl mx-auto px-4 py-8">
+    <div className="checkout-page max-w-7xl mx-auto px-4 py-8 bg-[#faf6f1]">
       {/* Header */}
       <div className="checkout-header mb-8">
-        <div className="flex items-center gap-2 text-sm text-gray-600 mb-4">
-          <button onClick={onBackToCart} className="hover:text-blue-600">Cart</button>
+        <div className="flex items-center gap-2 text-sm text-[#6f6259] mb-4">
+          <button onClick={onBackToCart} className="hover:text-[#d6006e]">Cart</button>
           <span>›</span>
-          <span className="font-medium text-gray-900">Checkout</span>
+          <span className="font-semibold text-[#191016]">Checkout</span>
         </div>
-        <h1 className="text-3xl font-bold text-gray-900">Checkout</h1>
+        <h1 className="text-4xl text-[#191016]" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif', letterSpacing: '-0.02em' }}>Checkout</h1>
       </div>
 
       {error && (
@@ -628,13 +628,13 @@ const CheckoutPage = ({
 
           {/* Order Notes */}
           <div className="order-notes">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Order Notes (Optional)</h3>
+            <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Order Notes (Optional)</h3>
             <textarea
               value={notes || ""}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Special instructions for your order..."
               rows={3}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-3 border-2 border-[#e0d5c8] rounded-xl focus:outline-none focus:border-[#191016]"
             />
           </div>
 
@@ -646,19 +646,19 @@ const CheckoutPage = ({
                 id="terms"
                 checked={agreeToTerms}
                 onChange={(e) => setAgreeToTerms(e.target.checked)}
-                className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                className="w-4 h-4 accent-[#d6006e] border-[#191016] rounded"
               />
-              <label htmlFor="terms" className="text-sm text-gray-600">
-                I agree to the <a href="/terms" className="text-blue-600 hover:text-blue-700">Terms & Conditions</a>
+              <label htmlFor="terms" className="text-sm text-[#6f6259]">
+                I agree to the <a href="/terms" className="text-[#d6006e] hover:text-[#ff5aa8] font-semibold">Terms & Conditions</a>
               </label>
             </div>
 
             <button
               onClick={handleCreateOrder}
               disabled={!canProceedToPayment || !agreeToTerms || isCreatingOrder}
-              className="w-full bg-blue-600 text-white py-4 px-6 rounded-lg font-semibold text-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="w-full bg-[#d6006e] text-white py-4 px-6 rounded-full font-bold text-lg hover:bg-[#ff5aa8] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
-              {isCreatingOrder ? "Placing Order..." : `Place Order - $${totalAmount.toFixed(2)}`}
+              {isCreatingOrder ? "Placing Order..." : `Place order - $${totalAmount.toFixed(2)}`}
             </button>
           </div>
         </div>

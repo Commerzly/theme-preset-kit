@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "type": "search",
+  "name": "Search results page",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "search-main-default",
+      "name": "search.main",
+      "active": true,
+      "data": { "settings": {} }
+    }
+  ]
+}

@@ -55,7 +55,7 @@ const TrendingProductsError = ({ error }: { error: any }) => (
 			<p className="text-red-600 mb-4">Failed to load trending products</p>
 			<button
 				onClick={() => window.location.reload()}
-				className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+				className="bg-magenta text-white px-6 py-2.5 rounded-full font-bold hover:bg-primary-600 transition-colors">
 				Try Again
 			</button>
 		</div>

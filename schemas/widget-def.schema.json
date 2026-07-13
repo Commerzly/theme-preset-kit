@@ -43,14 +43,25 @@
               "text",
               "textarea",
               "number",
-              "toggle",
-              "select",
+              "range",
               "color",
-              "image",
+              "switch",
+              "select",
+              "richtext",
+              "media",
+              "image-list",
+              "bg-image",
               "link",
-              "richtext"
+              "product-picker",
+              "category-picker",
+              "brand-picker",
+              "logical-builder",
+              "repeater",
+              "tabs",
+              "toggle",
+              "image"
             ],
-            "description": "Control type — must be one of the dashboard's natively rendered field types."
+            "description": "Control type — one of the dashboard's natively rendered field types (app 11 FieldType). 'toggle'/'image' are legacy aliases of 'switch'/'media'."
           },
           "group": {
             "type": "string",
@@ -62,6 +73,12 @@
           "min": { "type": "number" },
           "max": { "type": "number" },
           "step": { "type": "number" },
+          "addLabel": { "type": "string", "description": "For type=repeater: label of the add-item button." },
+          "itemFields": {
+            "type": "array",
+            "description": "For type=repeater: the per-item sub-controls (same field shape, paths relative to the item).",
+            "items": { "type": "object" }
+          },
           "options": {
             "type": "array",
             "description": "For type=select.",

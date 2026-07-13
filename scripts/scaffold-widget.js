@@ -50,7 +50,14 @@ async function main() {
     .join(' ');
   const componentName = pretty.replace(/\s+/g, '');
 
-  // widget.json — builder-facing definition (gallery + settings panel)
+  // widget.json — builder-facing definition (gallery + settings panel).
+  //
+  // LAW 5: `defaults` must carry a REAL, presentable value for EVERY declared
+  // field (never `image: ""` — an empty image renders as a blank box on a
+  // fresh storefront AND an empty builder panel). The dashboard back-fills
+  // empty widget instances from these defaults, so they are exactly what the
+  // merchant sees and edits — keep the component's per-field fallbacks equal
+  // to them.
   await fs.writeJson(
     path.join(dir, 'widget.json'),
     {
@@ -62,13 +69,20 @@ async function main() {
       defaults: {
         settings: {
           title: pretty,
-          text: '',
-          bgColor: '',
+          text: 'A short supporting line for this section.',
+          image:
+            'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
+          ctaLabel: 'Shop now',
+          ctaHref: '/categories',
+          bgColor: '#ffffff',
         },
       },
       fields: [
         { path: 'settings.title', label: 'Title', type: 'text', group: 'content' },
         { path: 'settings.text', label: 'Text', type: 'textarea', group: 'content' },
+        { path: 'settings.image', label: 'Image', type: 'media', group: 'content' },
+        { path: 'settings.ctaLabel', label: 'Button text', type: 'text', group: 'content' },
+        { path: 'settings.ctaHref', label: 'Button link', type: 'link', group: 'content' },
         { path: 'settings.bgColor', label: 'Background color', type: 'color', group: 'advanced' },
       ],
     },
@@ -84,6 +98,23 @@ async function main() {
 // Rendered by the storefront when a merchant drops it onto a page while this
 // theme is active. Props: the builder widget object ({ id, name, data }) —
 // read your settings from widget.data.settings (shape = widget.json defaults).
+//
+// PORTABILITY LAWS (violations pass tsc/build but break on the live store):
+//  - Law 1: style with arbitrary Tailwind literals (bg-[#hex], text-[16px]) —
+//    NEVER config-token classes (bg-primary/font-display); the storefront
+//    compiles this file with ITS OWN Tailwind and ignores the kit's config.
+//  - Law 4b: media-picker values are shop-relative S3 keys — ALWAYS render
+//    them through widgetMedia() below; raw values 404 the moment a merchant
+//    picks their own image (absolute-URL defaults hide the bug in preview).
+//  - Law 5: keep every \`s.x || fallback\` equal to widget.json defaults, and
+//    give template instances of this widget FULL data (never settings:{}).
+
+import { getS3ImageUrl } from "../../../imports";
+
+// Resolve a media value: shop-relative S3 key → absolute media URL;
+// absolute URLs (e.g. the widget.json placeholder defaults) pass through.
+const widgetMedia = (src?: string): string =>
+  src ? getS3ImageUrl(src, "MEDIA") : "";
 
 interface WidgetProps {
   widget: {
@@ -96,14 +127,35 @@ interface WidgetProps {
 
 export default function ${componentName}({ widget }: WidgetProps) {
   const s = widget?.data?.settings || {};
+  // Per-field fallbacks — keep these EQUAL to widget.json defaults (Law 5).
+  const title = s.title || ${JSON.stringify(pretty)};
+  const text = s.text || "A short supporting line for this section.";
+  const image = widgetMedia(s.image);
+  const ctaLabel = s.ctaLabel || "Shop now";
+  const ctaHref = s.ctaHref || "/categories";
+
   return (
     <section
-      className="w-full py-8"
+      className="w-full py-10"
       style={s.bgColor ? { backgroundColor: s.bgColor } : undefined}
     >
-      <div className="mx-auto max-w-7xl px-4">
-        {s.title && <h2 className="text-2xl font-bold">{s.title}</h2>}
-        {s.text && <p className="mt-2 text-gray-600">{s.text}</p>}
+      <div className="mx-auto max-w-7xl px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 className="text-[28px] font-bold text-[#191016]">{title}</h2>
+          {text && <p className="mt-3 text-[15px] leading-[24px] text-[#6f6259]">{text}</p>}
+          {ctaLabel && (
+            <a
+              href={ctaHref}
+              className="mt-6 inline-block rounded-full bg-[#d6006e] px-7 py-3 text-[13px] font-bold uppercase tracking-[0.08em] text-white hover:bg-[#b8005f] transition-colors"
+            >
+              {ctaLabel}
+            </a>
+          )}
+        </div>
+        <div
+          className="aspect-[4/3] rounded-[12px] border-2 border-[#191016] bg-cover bg-center"
+          style={{ backgroundImage: image ? \`url('\${image}')\` : "linear-gradient(135deg,#faf6f1,#efe7dd)" }}
+        />
       </div>
     </section>
   );

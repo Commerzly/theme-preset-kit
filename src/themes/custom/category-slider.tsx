@@ -13,6 +13,43 @@ import {
 } from "../imports";
 
 // Category Card Component (same as before)
+// SQUARE card — honors the builder's "Style" control (settings.uiType).
+// The container forwards uiType; a theme that ignores it leaves the merchant's
+// Circle/Square/Slider choice with no effect on the storefront or the preview.
+const SquareCategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {
+	const handleClick = () => {
+		onCategoryClick(category.slug);
+	};
+
+	return (
+		<button
+			onClick={handleClick}
+			className="group flex flex-col gap-3 text-left cursor-pointer w-full">
+			<div className="relative w-full h-[220px] md:h-[300px] overflow-hidden bg-[#eee2d6] border border-[#191016]">
+				<Image
+					src={
+						category.logo
+							? getS3ImageUrl(category.logo, "MEDIA")
+							: placeholderImage
+					}
+					alt={category.name}
+					fill
+					unoptimized={true}
+					className="object-cover transition-opacity duration-500 group-hover:opacity-90"
+				/>
+			</div>
+			<div className="flex justify-between items-baseline gap-3 text-[12px] tracking-[0.08em] uppercase">
+				<span className="text-[#191016] truncate">{category.name}</span>
+				{typeof category.productCount === "number" ? (
+					<span className="text-[#6f6259] whitespace-nowrap">
+						{category.productCount} items
+					</span>
+				) : null}
+			</div>
+		</button>
+	);
+};
+
 const CategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {
 	const handleClick = () => {
 		onCategoryClick(category.slug);
@@ -126,9 +163,23 @@ const AllCategoriesSection = ({
 	windowWidth,
 	settings,
 	className = "",
+	uiType = "circle",
 	onCategoryClick,
 	onViewAllClick,
 }: AllCategoriesSectionProps) => {
+	// Builder "Style" control (settings.uiType), forwarded by the container.
+	const isSquare = uiType === "square";
+	// "Slider" style = carousel at every breakpoint. The separate "Slider mode"
+	// switch (settings.isSlider, default true) keeps the mobile/tablet carousel;
+	// turning it OFF renders a static grid at every breakpoint. Both controls are
+	// offered by the builder, so both must do something.
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	const sliderMode = (settings as any)?.isSlider !== false;
+	const isSliderOnly = uiType === "slider";
+	const Card = isSquare ? SquareCategoryCard : CategoryCard;
+	const gridClasses = isSquare
+		? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-3"
+		: "grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8";
 	// Show loading state
 	if (loading) {
 		return (
@@ -164,8 +215,22 @@ const AllCategoriesSection = ({
 		return null;
 	}
 
-	// Carousel options matching original Swiper configuration
-	const carouselOptions: CarouselOptions = {
+	// Carousel options — wider slides for square tiles, dense rows for circles.
+	const carouselOptions: CarouselOptions = isSquare
+		? {
+				slidesPerView: 1,
+				spaceBetween: 20,
+				breakpoints: {
+					320: { slidesPerView: 1 },
+					640: { slidesPerView: 2 },
+					1024: { slidesPerView: 3 },
+				},
+				pagination: { clickable: true },
+				loop: false,
+				dragFree: false,
+				containScroll: "trimSnaps",
+		  }
+		: {
 		slidesPerView: 3,
 		spaceBetween: 16,
 		breakpoints: {
@@ -185,7 +250,7 @@ const AllCategoriesSection = ({
 		loop: false,
 		dragFree: false,
 		containScroll: "trimSnaps",
-	};
+	  };
 
 	return (
 		<div className={`py-8 ${className}`}>
@@ -196,11 +261,12 @@ const AllCategoriesSection = ({
 					onViewAllClick={onViewAllClick}
 				/>
 
-				{/* Categories Grid - Static Layout for Large Screens */}
-				<div className="hidden lg:block">
-					<div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 gap-4">
+				{/* Static grid on desktop — skipped when the merchant picked "Slider" */}
+				{!isSliderOnly ? (
+				<div className={sliderMode ? "hidden lg:block" : "block"}>
+					<div className={`grid ${gridClasses} gap-4`}>
 						{categories.map((category) => (
-							<CategoryCard
+							<Card
 								key={category.id}
 								category={category}
 								onCategoryClick={onCategoryClick}
@@ -208,15 +274,16 @@ const AllCategoriesSection = ({
 						))}
 					</div>
 				</div>
+				) : null}
 
-				{/* Categories Embla Carousel - Mobile/Tablet */}
-				<div className="lg:hidden">
+				{/* Carousel — mobile/tablet always, every breakpoint for "Slider" */}
+				<div className={isSliderOnly ? "block" : sliderMode ? "lg:hidden" : "hidden"}>
 					<Carousel
 						options={carouselOptions}
 						windowWidth={windowWidth}
 						className="pb-8">
 						{categories.map((category) => (
-							<CategoryCard
+							<Card
 								key={category.id}
 								category={category}
 								onCategoryClick={onCategoryClick}

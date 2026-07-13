@@ -304,7 +304,7 @@ const OrderConfirmationPage = ({ order }: { order: OrderItem }) => {
   };
 
   const handleContinueShopping = () => {
-    window.location.href = '/products';
+    window.location.href = '/categories';
   };
 
   const handleTrackOrder = () => {

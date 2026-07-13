@@ -23,7 +23,7 @@ export default function Hero({ widget }: WidgetProps) {
     s.text ||
     "New sarees, three-pieces and kurtis in the boldest colours of the season.";
   const ctaLabel = s.ctaLabel || "Shop the drop";
-  const ctaHref = s.ctaHref || "/products";
+  const ctaHref = s.ctaHref || "/categories";
 
   return (
     <section className="w-full" style={{ backgroundColor: bg, color: "#ffffff" }}>

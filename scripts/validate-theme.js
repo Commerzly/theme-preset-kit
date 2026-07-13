@@ -419,8 +419,14 @@ async function validateCustomWidgets() {
   const nameRe = themeSlug
     ? new RegExp(`^x-${themeSlug}-[a-z0-9][a-z0-9-]*$`)
     : /^x-[a-z0-9-]+-[a-z0-9][a-z0-9-]*$/;
+  // Aligned with the dashboard's FieldType union (app 11 widget-registry.ts).
+  // Legacy aliases (toggle/image) kept for back-compat with older themes.
   const FIELD_TYPES = new Set([
-    'text', 'textarea', 'number', 'toggle', 'select', 'color', 'image', 'link', 'richtext',
+    'text', 'textarea', 'number', 'range', 'color', 'switch', 'select', 'richtext',
+    'media', 'image-list', 'bg-image', 'link', 'product-picker', 'category-picker',
+    'brand-picker', 'logical-builder', 'repeater', 'tabs',
+    // legacy aliases
+    'toggle', 'image',
   ]);
 
   const entries = (await fs.readdir(widgetsDir, { withFileTypes: true }))

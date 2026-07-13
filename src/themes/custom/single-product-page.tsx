@@ -70,6 +70,7 @@ const SingleProductPage = ({
 	onImageClick,
 	onShare,
 	onNotifyMe,
+	themeSlug,
 }: SingleProductPageProps) => {
 	// Show loading state
 	if (isLoading && !product) {
@@ -94,6 +95,7 @@ const SingleProductPage = ({
 			{/* Product Top Section */}
 			{!product.displayOnly && (
 				<ProductTopContainer
+					themeSlug={themeSlug}
 					product={product}
 					selectedSku={selectedSku}
 					quantity={quantity}
@@ -114,6 +116,7 @@ const SingleProductPage = ({
 
 			{/* Product Description Section */}
 			<ProductDescriptionContainer
+				themeSlug={themeSlug}
 				product={product}
 			/>
 		</div>

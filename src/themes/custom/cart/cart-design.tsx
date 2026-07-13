@@ -3,6 +3,7 @@
 import {
 	CartItem,
 	Image,
+	getS3ImageUrl,
 } from "../../imports";
 
 export interface CartDesignProps {
@@ -249,7 +250,7 @@ const CartItemCard = ({
         <div className="flex-shrink-0 w-20 h-24 relative overflow-hidden rounded-lg bg-[#efe6dc] rangeen-weave">
           {item.product.thumbnail ? (
             <Image
-              src={item.product.thumbnail}
+              src={getS3ImageUrl(item.product.thumbnail)}
               alt={item.product.name}
               fill
               className="object-cover"

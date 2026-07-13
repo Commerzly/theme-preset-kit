@@ -11,6 +11,7 @@ import {
 	OrderItem,
 	Image,
 	AddAddressForm,
+	getS3ImageUrl,
 } from "../../imports";
 
 export interface CheckoutDesignProps {
@@ -384,7 +385,7 @@ export const CheckoutDesign = ({
                       <div className="w-16 h-20 relative overflow-hidden rounded-lg bg-[#efe6dc] rangeen-weave flex-shrink-0">
                         {product?.thumbnail ? (
                           <Image
-                            src={product.thumbnail}
+                            src={getS3ImageUrl(product.thumbnail)}
                             alt={product?.name}
                             fill
                             className="object-cover"
@@ -483,7 +484,7 @@ export const CheckoutDesign = ({
                       <div className="aspect-[2/1] relative">
                         {gateway.image ? (
                           <Image
-                            src={gateway.image}
+                            src={getS3ImageUrl(gateway.image)}
                             alt={gateway.name}
                             fill
                             className="object-contain"
@@ -540,7 +541,7 @@ export const CheckoutDesign = ({
                       <div className="w-12 h-14 relative overflow-hidden rounded-lg bg-[#efe6dc] rangeen-weave flex-shrink-0">
                         {product?.thumbnail ? (
                           <Image
-                            src={product.thumbnail}
+                            src={getS3ImageUrl(product.thumbnail)}
                             alt={product?.name}
                             fill
                             className="object-cover"

@@ -422,22 +422,6 @@ const AttributeSelection = ({
 	</div>
 );
 
-// Quantity Selector Component
-const QuantitySelector = ({
-	quantity,
-	maxQuantity,
-	onQuantityChange,
-}: {
-	quantity: number;
-	maxQuantity?: number;
-	onQuantityChange: (quantity: number) => void;
-}) => (
-	<div className="flex items-center space-x-3">
-		<span className="font-medium text-gray-900 text-sm">Stock Quantity:</span>
-		{maxQuantity !== undefined && <span className="text-base font-normal">{maxQuantity}</span>}
-	</div>
-);
-
 // Action Buttons Component
 const ActionButtons = ({
 	isOutOfStock,
@@ -543,7 +527,6 @@ const ProductTopSection = ({
 	product,
 	productSettings,
 	selectedSku,
-	quantity,
 	selectedAttributes,
 	attributes,
 	images,
@@ -566,7 +549,6 @@ const ProductTopSection = ({
 	onAddToCart,
 	onBuyNow,
 	onAttributeSelect,
-	onQuantityChange,
 	onImageSelect,
 	onMouseMove,
 	onMouseEnter,
@@ -698,22 +680,17 @@ const ProductTopSection = ({
 						)}
 
 						{/* Selected SKU Info */}
-						{selectedSku && !isOutOfStock && (
-							<div className="flex gap-4 items-center mt-8 !mb-0 flex-wrap">
-								<QuantitySelector
-									quantity={quantity}
-									maxQuantity={selectedSku.stockQuantity}
-									onQuantityChange={onQuantityChange}
-								/>
-
-								{showStock && !!selectedSku.stockQuantity && (
+						{selectedSku &&
+							!isOutOfStock &&
+							showStock &&
+							!!selectedSku.stockQuantity && (
+								<div className="flex gap-4 items-center mt-8 !mb-0 flex-wrap">
 									<p className="text-sm font-medium">
 										Stock Quantity:{" "}
 										<span className="text-base font-normal">{selectedSku.stockQuantity}</span>
 									</p>
-								)}
-							</div>
-						)}
+								</div>
+							)}
 
 						{/* Warranty */}
 						{(product as ExtendedProductDetails).warrantyType && (

@@ -10,6 +10,8 @@ import {
 	ProductCardProps,
 	Image,
 	AnimatedButton,
+	useProductCardStyle,
+	type ResolvedProductCardStyle,
 } from "../imports";
 
 // Main ProductCard Component
@@ -41,6 +43,9 @@ const ProductCard = ({
 }: ProductCardProps) => {
 	const { convertNameChar, getImageArray } = useProductData();
 	const { currency } = useFormatters();
+	// Merchant overrides (per-section settings → theme-wide Appearance).
+	// Every value may be undefined — then the theme's own look below stands.
+	const cardStyle = useProductCardStyle(settings);
 
 	const cardWidth = settings?.cardWidth || 500;
 	const cardHeight = settings?.cardHeight || 500;
@@ -53,6 +58,10 @@ const ProductCard = ({
 				wishlist || false,
 				isOutOfStock
 			)}
+			style={{
+				backgroundColor: cardStyle.card.bg,
+				borderColor: cardStyle.card.border,
+			}}
 			onClick={(e) => {
 				e.stopPropagation();
 				const target = e.target as HTMLElement;
@@ -99,12 +108,14 @@ const ProductCard = ({
 							type === "xs" ? "text-[10px]" : "text-xs"
 						}`}
 						style={{
-							...(settings?.discountTagBGColor && {
-								backgroundColor: settings.discountTagBGColor,
-							}),
-							...(settings?.discountTagTextColor && {
-								color: settings.discountTagTextColor,
-							}),
+							backgroundColor:
+								cardStyle.discountTag.bg ??
+								settings?.discountTagBGColor ??
+								undefined,
+							color:
+								cardStyle.discountTag.text ??
+								settings?.discountTagTextColor ??
+								undefined,
 						}}>
 						<p className="font-bold uppercase tracking-wide px-3 py-1">
 							{discountText}
@@ -140,6 +151,7 @@ const ProductCard = ({
 							<ProductTitle
 								className={getProductTitleClasses(type)}
 								title={convertNameChar(product.name)}
+								color={cardStyle.title.color}
 							/>
 
 							{/* Price or Out of Stock */}
@@ -157,6 +169,8 @@ const ProductCard = ({
 												? prices.previousPrice
 												: undefined
 										}
+										color={cardStyle.price.color}
+										saleColor={cardStyle.price.saleColor}
 									/>
 								)
 							)}
@@ -209,6 +223,7 @@ const ProductCard = ({
 						onAddToCart={onAddToCart}
 						onBuyNow={onBuyNow}
 						isOutOfStock={isOutOfStock}
+						cardStyle={cardStyle}
 					/>
 				)}
 
@@ -371,11 +386,14 @@ const getProductTitleClasses = (type: ProductCardProps["type"]): string => {
 const ProductTitle = ({
 	title,
 	className = "",
+	color,
 }: {
 	title: string;
 	className?: string;
+	/** Merchant override; undefined keeps the theme's `text-ink` class. */
+	color?: string;
 }) => (
-	<h4 className={className} title={title}>
+	<h4 className={className} title={title} style={{ color }}>
 		{title}
 	</h4>
 );
@@ -388,6 +406,8 @@ const CardPriceTag = ({
 	className = "",
 	reverse = false,
 	size = "md",
+	color,
+	saleColor,
 }: {
 	price: number;
 	previousPrice?: number;
@@ -395,6 +415,9 @@ const CardPriceTag = ({
 	className?: string;
 	reverse?: boolean;
 	size?: "md" | "lg";
+	/** Merchant overrides; undefined keeps the theme's `text-ink` class. */
+	color?: string;
+	saleColor?: string;
 }) => {
 	const { currency } = useFormatters();
 
@@ -410,9 +433,16 @@ const CardPriceTag = ({
 		size === "lg" ? "text-sm md:text-base" : ""
 	}`;
 
+	// Sale color wins on the current price only when the product is discounted.
+	// The struck-through original price keeps the theme's own muted color.
+	const hasDiscount = !!previousPrice && previousPrice > price;
+	const currentColor = hasDiscount ? saleColor ?? color : color;
+
 	return (
 		<p className={priceTagClasses}>
-			<span className={priceClasses}>{currency(price)}</span>
+			<span className={priceClasses} style={{ color: currentColor }}>
+				{currency(price)}
+			</span>
 
 			{!!previousPrice && previousPrice > price && (
 				<span className={prePriceClasses}>
@@ -434,6 +464,7 @@ const CardButtons = ({
 	onAddToCart,
 	onBuyNow,
 	isOutOfStock = false,
+	cardStyle,
 }: {
 	type?: "full" | "md";
 	addToCard?: boolean;
@@ -441,6 +472,7 @@ const CardButtons = ({
 	onAddToCart?: () => void;
 	onBuyNow?: () => void;
 	isOutOfStock?: boolean;
+	cardStyle?: ResolvedProductCardStyle;
 }) => (
 	<div className="flex gap-2 mt-2">
 		{buyNow && (
@@ -450,7 +482,10 @@ const CardButtons = ({
 				} rounded-full font-bold no-click`}
 				btnType="secondary"
 				onClick={onBuyNow}
-				disabled={isOutOfStock}>
+				disabled={isOutOfStock}
+				bgColor={cardStyle?.buyNow.bg}
+				textColor={cardStyle?.buyNow.text}
+				hoverBgColor={cardStyle?.buyNow.hoverBg}>
 				Buy Now
 			</AnimatedButton>
 		)}
@@ -463,7 +498,10 @@ const CardButtons = ({
 				btnType="gray"
 				onClick={onAddToCart}
 				disabled={isOutOfStock}
-				isAddToCart={true}>
+				isAddToCart={true}
+				bgColor={cardStyle?.addToCart.bg}
+				textColor={cardStyle?.addToCart.text}
+				hoverBgColor={cardStyle?.addToCart.hoverBg}>
 				Add to Cart
 			</AnimatedButton>
 		)}

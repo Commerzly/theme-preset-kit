@@ -12,6 +12,8 @@ interface AnimatedButtonProps {
    *  over the theme palette. */
   bgColor?: string;
   textColor?: string;
+  /** Optional hover background for the merchant override. Falls back to bgColor. */
+  hoverBgColor?: string;
 }
 
 const AnimatedButton: React.FC<AnimatedButtonProps> = ({
@@ -23,9 +25,11 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
   isAddToCart = false,
   bgColor,
   textColor,
+  hoverBgColor,
 }) => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const baseClasses = 'px-4 py-2 rounded-lg font-medium transition-all duration-300 relative overflow-hidden';
   const typeClasses = {
@@ -34,10 +38,14 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
     gray: 'bg-gray-500 hover:bg-gray-600 text-white',
   };
 
-  // Merchant override wins (product-detail custom buttons).
+  // Merchant override wins (product-detail / product-card custom buttons).
+  // Unset => undefined => the Tailwind typeClasses keep the theme's own look.
   const overrideStyle: React.CSSProperties | undefined =
     bgColor && !(showSuccess && isAddToCart)
-      ? { backgroundColor: bgColor, color: textColor || '#FFFFFF' }
+      ? {
+          backgroundColor: isHovered ? hoverBgColor || bgColor : bgColor,
+          color: textColor || '#FFFFFF',
+        }
       : undefined;
 
   const handleClick = () => {
@@ -76,6 +84,8 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
       style={overrideStyle}
       onClick={handleClick}
       disabled={disabled}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <span className={cn(
         'inline-flex items-center justify-center',

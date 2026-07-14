@@ -67,6 +67,14 @@ export { useProductData } from '../hooks/useProductData';
 export { useFormatters } from '../contexts/locale-context';
 export { useWindowSize } from '../hooks/useWindowSize';
 export { useThemeColors, usePrimaryColors, useButtonColors } from '../hooks/useThemeColors';
+// Product-card style contract — theme-wide (Appearance) + per-section (builder)
+// colors for card bg/border, title, price, buttons and the discount tag.
+export { useProductCardStyle, PRODUCT_CARD_STYLE_KEYS } from '../hooks/useProductCardStyle';
+export type {
+	ResolvedProductCardStyle,
+	ProductCardStyleKey,
+	ProductCardStyleSettings,
+} from '../hooks/useProductCardStyle';
 
 // Mock store selectors (kit-local; app 03 exports the real ones)
 export { useProductSettings } from '../stores/shop-store';

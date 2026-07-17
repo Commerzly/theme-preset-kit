@@ -166,7 +166,20 @@ Edit `tailwind.config.js` theme.extend.colors section
 Add CSS classes in `@layer components` in `styles.css`
 
 ### Modifying Existing Components
-Edit files in `src/themes/custom/` while maintaining original APIs
+Edit files in `src/themes/custom/` while maintaining original APIs.
+
+**Exception — product widgets own no geometry.** The 7 product widgets
+(`trending-products`, `popular-products`, `new-arrival`, `featured-products`
+[= `product-slider`], `filter-products`, `three-banner-products`, and
+`best-selling` which delegates to trending) render through a single SHARED
+layout in the storefront (`src/components/product/widgets/<widget>-layout.tsx`).
+In this kit their `src/themes/custom/<widget>.tsx` files are one-line
+re-exports of that shared layout — do NOT add geometry to them. Theme authors
+customize how these widgets look ONLY via `product-card.tsx` and the
+product-card style contract (see `src/themes/custom/CUSTOMIZATION.md`). This
+keeps every theme's product widgets pixel-identical in structure (e.g. trending
+= 4 products left / feature image centered / 4 right) and prevents the
+per-theme divergence that dropped merchant settings on the storefront.
 
 ### Adding Assets
 Place bundled banners/images in `src/themes/custom/assets/` (`banners/`, `images/`) —

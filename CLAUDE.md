@@ -181,6 +181,15 @@ keeps every theme's product widgets pixel-identical in structure (e.g. trending
 = 4 products left / feature image centered / 4 right) and prevents the
 per-theme divergence that dropped merchant settings on the storefront.
 
+### Shipping Landing Page Templates
+Place ready-made landing pages in `src/themes/custom/landing-templates/*.json`
+(widgets-v1 format: `{ name, description?, widgets[], pageSettings? }`). Each
+becomes a card in the merchant dashboard's "New landing page" picker while the
+theme is active. Widgets may be any canonical widget (`custom-html` is the main
+block — raw HTML + scoped CSS) or the theme's own `x-<slug>-*` widgets.
+Optional; `npm run validate` checks format + widget names. See
+`src/themes/custom/landing-templates/README.md`.
+
 ### Adding Assets
 Place bundled banners/images in `src/themes/custom/assets/` (`banners/`, `images/`) —
 copied to `dist/theme/assets/` and referenced via the `@assets` alias. Optionally list

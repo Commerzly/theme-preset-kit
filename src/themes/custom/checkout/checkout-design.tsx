@@ -13,6 +13,7 @@ import {
 	AddAddressForm,
 	getS3ImageUrl,
 } from "../../imports";
+import CheckoutCustomFields from "@/components/checkout/checkout-custom-fields";
 
 export interface CheckoutDesignProps {
   cartItems: CartItem[];
@@ -57,6 +58,12 @@ export interface CheckoutDesignProps {
   onDeleteAddress: (id: number) => Promise<{success: boolean; error?: string}>;
   onSetDefaultAddress: (id: number) => Promise<{success: boolean; error?: string}>;
   onBackToCart: () => void;
+  // On-page "Order Form (Checkout)" landing widget support. Optional so the
+  // normal store checkout — which never passes them — is unaffected.
+  isLandingPage?: boolean;
+  showAdditionalDetails?: boolean;
+  onUpdateQuantity?: (skuId: number, quantity: number) => void;
+  onRemoveFromLandingCart?: (skuId: number) => void;
 }
 
 export const CheckoutDesign = ({
@@ -101,6 +108,10 @@ export const CheckoutDesign = ({
   onDeleteAddress,
   onSetDefaultAddress,
   onBackToCart,
+  isLandingPage = false,
+  showAdditionalDetails = true,
+  onUpdateQuantity,
+  onRemoveFromLandingCart,
 }: CheckoutDesignProps) => {
   const [couponInput, setCouponInput] = useState('');
   const [showAddressForm, setShowAddressForm] = useState(addresses.length === 0);
@@ -215,7 +226,8 @@ export const CheckoutDesign = ({
 
   return (
     <div className="min-h-screen bg-[#faf6f1] py-8">
-      {/* Breadcrumb */}
+      {/* Breadcrumb — hidden on the on-page landing checkout (no store nav) */}
+      {!isLandingPage && (
       <div className="container mx-auto px-4 mb-6">
         <nav className="flex" aria-label="Breadcrumb">
           <ol className="inline-flex items-center space-x-1 md:space-x-3">
@@ -233,7 +245,8 @@ export const CheckoutDesign = ({
           </ol>
         </nav>
       </div>
-      
+      )}
+
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
@@ -370,7 +383,17 @@ export const CheckoutDesign = ({
 
             </div>
 
-            {/* Order Products Section */}
+            {/* Additional details (custom checkout fields). On the landing
+                order form, shown right after Shipping Details when enabled;
+                self-hides when the shop has no active fields. On the normal
+                checkout the container appends it below instead (unchanged). */}
+            {isLandingPage && showAdditionalDetails && (
+              <CheckoutCustomFields />
+            )}
+
+            {/* Order Products Section — hidden on landing (the Order Summary
+                already lists items). */}
+            {!isLandingPage && (
             <div className="bg-white rounded-xl border-2 border-[#191016] p-6">
               <h3 className="text-lg text-[#191016] mb-4" style={{ fontFamily: '"Archivo Black",Archivo,sans-serif' }}>Order Products</h3>
 
@@ -427,6 +450,7 @@ export const CheckoutDesign = ({
                 })}
               </div>
             </div>
+            )}
 
             {/* Payment Method Section */}
             <div className="bg-white rounded-xl border-2 border-[#191016] p-6">
@@ -570,10 +594,48 @@ export const CheckoutDesign = ({
                         )}
 
                         <div className="flex items-center justify-between">
-                          {cartItem.quantity > 1 && (
-                            <span className="text-sm text-[#6f6259] font-medium">
-                              x{cartItem.quantity}
-                            </span>
+                          {isLandingPage ? (
+                            // Editable quantity + remove for the on-page order form.
+                            <div className="flex items-center gap-2">
+                              <div className="flex items-center border border-[#e0d5c8] rounded-full">
+                                <button
+                                  type="button"
+                                  aria-label="Decrease quantity"
+                                  className="w-6 h-6 flex items-center justify-center text-[#191016] hover:text-[#d6006e] disabled:opacity-40"
+                                  disabled={cartItem.quantity <= 1}
+                                  onClick={() => onUpdateQuantity?.(cartItem.skuId, cartItem.quantity - 1)}
+                                >
+                                  −
+                                </button>
+                                <span className="min-w-[1.5rem] text-center text-sm font-semibold text-[#191016]">
+                                  {cartItem.quantity}
+                                </span>
+                                <button
+                                  type="button"
+                                  aria-label="Increase quantity"
+                                  className="w-6 h-6 flex items-center justify-center text-[#191016] hover:text-[#d6006e]"
+                                  onClick={() => onUpdateQuantity?.(cartItem.skuId, cartItem.quantity + 1)}
+                                >
+                                  +
+                                </button>
+                              </div>
+                              <button
+                                type="button"
+                                aria-label="Remove item"
+                                className="text-[#c9bbac] hover:text-[#d6006e]"
+                                onClick={() => onRemoveFromLandingCart?.(cartItem.skuId)}
+                              >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                              </button>
+                            </div>
+                          ) : (
+                            cartItem.quantity > 1 && (
+                              <span className="text-sm text-[#6f6259] font-medium">
+                                x{cartItem.quantity}
+                              </span>
+                            )
                           )}
                           <p className="text-sm font-bold text-[#191016]">
                             ${(price * cartItem.quantity).toFixed(2)}

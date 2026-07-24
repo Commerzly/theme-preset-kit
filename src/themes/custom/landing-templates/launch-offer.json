@@ -1,0 +1,38 @@
+{
+  "name": "Launch Offer",
+  "description": "Full-bleed custom hero, product grid, and a closing call-to-action.",
+  "widgets": [
+    {
+      "id": "custom-html-hero",
+      "name": "custom-html",
+      "active": true,
+      "wType": "widgets",
+      "data": {
+        "html": "<section class=\"lp-hero\">\n  <h1>Big launch. Bigger savings.</h1>\n  <p>Limited-time offer — grab yours before it's gone.</p>\n  <a href=\"#offer\" class=\"lp-hero-cta\">Shop the offer</a>\n</section>",
+        "css": ".lp-hero{padding:96px 16px;text-align:center;background:#111827;color:#fff}\n.lp-hero h1{font-size:44px;margin:0 0 12px}\n.lp-hero p{font-size:18px;opacity:.85;margin:0 0 28px}\n.lp-hero-cta{display:inline-block;padding:14px 32px;background:#fff;color:#111827;border-radius:9999px;font-weight:600;text-decoration:none}",
+        "settings": { "containerType": "full-width" }
+      }
+    },
+    {
+      "id": "filter-products-offer",
+      "name": "filter-products",
+      "active": true,
+      "wType": "widgets",
+      "data": {
+        "settings": { "containerType": "container", "productLimit": 8 }
+      }
+    },
+    {
+      "id": "button-cta",
+      "name": "button",
+      "active": true,
+      "wType": "widgets",
+      "data": {
+        "content": "Shop now",
+        "link": { "url": "/", "urlType": "custom", "hyperLinkText": "" },
+        "settings": { "containerType": "container", "textAlign": "center" }
+      }
+    }
+  ],
+  "pageSettings": { "showHeader": false, "showFooter": false }
+}

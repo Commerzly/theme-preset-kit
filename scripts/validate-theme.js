@@ -87,6 +87,9 @@ async function validateTheme() {
     // Check custom widget defs (widgets/x-<slug>-<name>/widget.json)
     await validateCustomWidgets();
 
+    // Check theme-shipped landing page templates (landing-templates/*.json)
+    await validateLandingTemplates();
+
     // Check marketplace screenshots/thumbnail + bundled static assets
     await validateAssets();
 
@@ -403,6 +406,84 @@ async function validateTemplates() {
   console.log(chalk.green(`  ✓ ${checked} default-page template(s) checked`));
 }
 
+/**
+ * landing-templates/<name>.json — ready-made landing pages the theme ships.
+ * Served to the merchant dashboard's "New landing page" picker while the
+ * theme is active (backend table theme_landing_templates, synced at
+ * materialize-seed time). Shape: { name, description?, widgets[], pageSettings? }
+ * in the app-11 "widgets-v1" format. Optional — most themes ship 1-3.
+ */
+async function validateLandingTemplates() {
+  console.log(chalk.yellow('→ Checking landing page templates...'));
+
+  const dir = path.join(__dirname, '../src/themes/custom/landing-templates');
+  if (!await fs.pathExists(dir)) {
+    console.log(chalk.green('  ✓ No landing templates (landing-templates/ absent) — OK'));
+    return;
+  }
+
+  const schemaPath = path.join(__dirname, '../schemas/canonical-widgets.json');
+  const canonical = (await fs.pathExists(schemaPath))
+    ? await fs.readJson(schemaPath)
+    : { widgets: [], sections: [] };
+  const known = new Set([...(canonical.widgets || []), ...(canonical.sections || [])]);
+
+  let themeSlug = '';
+  try {
+    themeSlug = (await fs.readJson(path.join(__dirname, '../theme.config.json'))).slug || '';
+  } catch { /* reported earlier */ }
+  const customWidgetRe = themeSlug
+    ? new RegExp(`^x-${themeSlug}-[a-z0-9][a-z0-9-]*$`)
+    : null;
+  const isKnown = (name) =>
+    known.has(name) || (customWidgetRe && customWidgetRe.test(name));
+
+  const collectUnknown = (widgets, acc) => {
+    for (const w of widgets || []) {
+      if (w && typeof w.name === 'string' && w.name && !isKnown(w.name)) {
+        acc.add(w.name);
+      }
+      if (w && w.data && Array.isArray(w.data.cells)) {
+        for (const cell of w.data.cells) collectUnknown(cell, acc);
+      }
+    }
+    return acc;
+  };
+
+  let checked = 0;
+  for (const file of await fs.readdir(dir)) {
+    if (!file.endsWith('.json')) continue;
+    let tpl;
+    try {
+      tpl = await fs.readJson(path.join(dir, file));
+    } catch (e) {
+      errors.push(`landing-templates/${file} is not valid JSON: ${e.message}`);
+      continue;
+    }
+    // Backend syncLandingTemplates enforces the same two requirements.
+    if (!tpl.name || typeof tpl.name !== 'string') {
+      errors.push(`landing-templates/${file}: "name" (display name) is required`);
+    }
+    if (!Array.isArray(tpl.widgets)) {
+      errors.push(`landing-templates/${file}: "widgets" must be an array`);
+      continue;
+    }
+    if (!tpl.widgets.length) {
+      warnings.push(`landing-templates/${file}: widgets[] is empty — template seeds a blank page`);
+    }
+    const unknown = collectUnknown(tpl.widgets, new Set());
+    for (const name of unknown) {
+      errors.push(
+        `landing-templates/${file}: unknown widget "${name}" ` +
+        `(not in canonical contract${themeSlug ? ` and not x-${themeSlug}-*` : ''})`
+      );
+    }
+    checked++;
+  }
+
+  console.log(chalk.green(`  ✓ ${checked} landing template(s) checked`));
+}
+
 async function validateCustomWidgets() {
   console.log(chalk.yellow('→ Checking custom theme widgets...'));
 
@@ -423,8 +504,8 @@ async function validateCustomWidgets() {
   // Legacy aliases (toggle/image) kept for back-compat with older themes.
   const FIELD_TYPES = new Set([
     'text', 'textarea', 'number', 'range', 'color', 'switch', 'select', 'richtext',
-    'media', 'image-list', 'bg-image', 'link', 'product-picker', 'category-picker',
-    'brand-picker', 'logical-builder', 'repeater', 'tabs',
+    'code', 'media', 'image-list', 'bg-image', 'link', 'product-picker',
+    'category-picker', 'brand-picker', 'logical-builder', 'repeater', 'tabs',
     // legacy aliases
     'toggle', 'image',
   ]);

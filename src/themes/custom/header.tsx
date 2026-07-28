@@ -432,7 +432,7 @@ export const MobileFooter = ({
 				</svg>
 			),
 			label: isLoggedIn ? "Profile" : "Login",
-			action: () => onNavigate(isLoggedIn ? "/profile" : "/login"),
+			action: () => onNavigate(isLoggedIn ? "/user/profile" : "/auth/login"),
 			isActive: false,
 		},
 	];

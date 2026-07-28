@@ -50,7 +50,7 @@ headers are auto-upgraded on load).
                 "gap": 28, "items": [ { "label": "Home", "url": "/" } ] } ],
   "right":  [ { "id": "search-1", "type": "search", "variant": "icon", "placeholder": "Search…", "categories": [] },
               { "id": "act-1", "type": "action", "action": "cart" },
-              { "id": "btn-1", "type": "button", "variant": "solid", "label": "Sale", "url": "/shop", "background": "#e11d48", "color": "#ffffff" } ]
+              { "id": "btn-1", "type": "button", "variant": "solid", "label": "Sale", "url": "/categories", "background": "#e11d48", "color": "#ffffff" } ]
 }
 ```
 
@@ -77,7 +77,7 @@ A footer is a **grid of columns**; each column holds an ordered list of
   ] },
   { "id": "col-2", "elements": [
       { "id": "h-2", "type": "heading", "text": "Shop" },
-      { "id": "l-1", "type": "links", "links": [ { "label": "All products", "url": "/shop" } ] }
+      { "id": "l-1", "type": "links", "links": [ { "label": "All products", "url": "/categories" } ] }
   ] },
   { "id": "col-4", "elements": [
       { "id": "n-1", "type": "newsletter", "title": "Newsletter",

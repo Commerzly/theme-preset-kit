@@ -1,5 +1,5 @@
 {
- "$comment": "Canonical widget + section contract the storefront can render. Copied from app 01 src/modules/marketplace-package/widget-registry.ts \u2014 keep in sync. `npm run validate` checks templates/*.json section names against this list; a theme's own custom widgets must be namespaced x-<themeSlug>-<name>.",
+ "$comment": "Canonical widget + section contract the storefront can render. Copied from app 01 src/modules/marketplace-package/widget-registry.ts — keep in sync. `npm run validate` checks templates/*.json section names against this list; a theme's own custom widgets must be namespaced x-<themeSlug>-<name>.",
  "widgets": [
   "title",
   "slider",
@@ -33,7 +33,19 @@
   "custom-page",
   "header-widget",
   "blogs",
-  "welcome-popup"
+  "welcome-popup",
+  "hero",
+  "cta-band",
+  "announcement-bar",
+  "testimonials",
+  "faq",
+  "stats",
+  "logo-strip",
+  "feature-grid",
+  "pricing",
+  "bullet-list",
+  "html-slider",
+  "image-slider"
  ],
  "sections": [
   "row",

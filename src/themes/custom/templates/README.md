@@ -44,6 +44,48 @@ Required sections can be toggled off but not deleted. `cart`, `checkout`, `login
 `register` and `account` are not section-customisable yet (the storefront keeps
 its hardcoded page; the builder shows them as "Coming soon").
 
+## `home.json` — and the widgets that need a source rule
+
+`home.json` is the odd one out: it is not a system page but the theme's **home
+page**, a free-form list of the same widgets a merchant can drop on any page.
+
+Two of those widgets — **`categories`** and **`brand-list`** — normally render an
+explicit selection the merchant picked in the builder. A theme cannot make that
+selection: you author `home.json` **before the shop it will be installed on
+exists**, so there are no category or brand ids to name. Say so explicitly:
+
+```jsonc
+{
+  "id": "my-theme-home-categories",
+  "name": "categories",
+  "active": true,
+  "data": {
+    "settings": {
+      "source": "all",   // "all" = the shop's own categories. Always set this.
+      "limit": 6,        // cap for the "all" case (default 12)
+      "col": 6,
+      "gap": 16
+    }
+  }
+}
+```
+
+`brand-list` takes the same two settings.
+
+| `settings.source` | Renders |
+|---|---|
+| `"all"` | the shop's own categories / brands, capped by `limit` |
+| `"manual"` | only the merchant's explicit pick |
+| *omitted* | inferred — a saved pick means `manual`, no pick means `all` |
+
+The inferred case exists so pages built before the setting existed keep working.
+**Do not rely on it in a theme:** set `"source": "all"` and your intent survives
+a merchant opening the section in the builder. Omitting it also leaves the
+builder's "Categories to show" dropdown blank, which reads as unconfigured.
+
+If the shop genuinely has no categories, the section renders nothing rather than
+an empty band — that is correct, not a bug.
+
 ## How it renders
 
 The storefront route fetches `pages/templates/{type}.json` from S3. If present, it

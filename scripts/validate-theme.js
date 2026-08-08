@@ -9,6 +9,31 @@ console.log(chalk.blue.bold('\n🔍 Validating Theme Structure...\n'));
 const errors = [];
 const warnings = [];
 
+/**
+ * Reject a leading UTF-8 BOM on a JSON file.
+ *
+ * This script reads JSON through fs-extra -> jsonfile, which calls stripBom(),
+ * so a BOM parses fine here. The submission validator does
+ * `JSON.parse(entry.getData().toString("utf8"))` on the raw zip entry, which
+ * throws. Without this check a BOM'd file passes every local gate and is then
+ * rejected on upload as "not valid JSON" — with nothing locally to reproduce.
+ * Editors that write "UTF-8 with BOM" (common on Windows) are the usual source.
+ */
+async function checkBom(filePath, label, sink = errors) {
+  try {
+    const buf = await fs.readFile(filePath);
+    if (buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) {
+      sink.push(
+        `${label} starts with a UTF-8 BOM. It will be rejected on submission as ` +
+        `"not valid JSON". Re-save the file as UTF-8 without BOM, or run: ` +
+        `sed -i '1s/^\\xEF\\xBB\\xBF//' "${filePath}"`
+      );
+    }
+  } catch {
+    /* unreadable files are reported by the caller's own parse */
+  }
+}
+
 // Required components from src/themes/default
 const REQUIRED_COMPONENTS = [
   'auth/login-design.tsx',
@@ -114,8 +139,16 @@ async function validateConfig() {
   }
   
   try {
+    // BOM check BEFORE parsing. fs.readJson (fs-extra -> jsonfile) calls
+    // stripBom(), so a UTF-8 BOM is invisible here — but the submission
+    // validator uses JSON.parse on the raw zip entry, which throws. That
+    // mismatch let a BOM'd package pass every local gate and then be rejected
+    // on upload as "not valid JSON", with nothing local to reproduce it.
+    // Flag it here so the developer sees it before they submit.
+    await checkBom(configPath, 'theme.config.json', errors);
+
     const config = await fs.readJson(configPath);
-    
+
     // Required fields
     const requiredFields = ['name', 'slug', 'version', 'author', 'description'];
     for (const field of requiredFields) {
@@ -362,6 +395,7 @@ async function validateTemplates() {
     if (!file.endsWith('.json')) continue;
     const type = file.replace(/\.json$/, '');
     let tpl;
+    await checkBom(path.join(templatesDir, file), `templates/${file}`);
     try {
       tpl = await fs.readJson(path.join(templatesDir, file));
     } catch (e) {

@@ -3,8 +3,7 @@ import {
 	BlogDetailProps,
 	Image,
 	Link,
-	useState,
-} from '../imports';
+	useState, sanitizeHtml} from '../imports';
 
 // Breadcrumb Component
 const BlogBreadcrumb = ({ 
@@ -411,7 +410,7 @@ const BlogDetail = (props: BlogDetailProps & {
                 {blog.content ? (
                   <div 
                     dangerouslySetInnerHTML={{ 
-                      __html: blog.content.replace(/container/g, '') 
+                      __html: sanitizeHtml(blog.content.replace(/container/g, '')) 
                     }} 
                   />
                 ) : (

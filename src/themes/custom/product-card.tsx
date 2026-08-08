@@ -83,8 +83,6 @@ const ProductCard = ({
 							type === "full" ? "lg" : "md"
 						) || placeholderImage}
 						alt={product.name}
-						blurDataURL="https://www.unfe.org/wp-content/uploads/2019/04/SM-placeholder.png"
-						placeholder="blur"
 						layout="responsive"
 						width={type !== "full" ? cardWidth : undefined}
 						height={type !== "full" ? cardHeight : undefined}

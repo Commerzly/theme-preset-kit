@@ -68,8 +68,6 @@ const CategoryCard = ({ category, onCategoryClick }: CategoryCardProps) => {
 							: placeholderImage
 					}
 					alt={category.name}
-					blurDataURL="https://www.unfe.org/wp-content/uploads/2019/04/SM-placeholder.png"
-					placeholder="blur"
 					width={100}
 					height={100}
 					layout="responsive"

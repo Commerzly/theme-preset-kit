@@ -18,6 +18,10 @@ export { default as Link } from '../components/Link';
 // Utils & Constants
 export { getS3ImageUrl, getPageRoute } from '../lib/utils';
 export { placeholderImage } from '../lib/constant';
+// Merchant-authored HTML is rendered on the SAME origin as checkout, so every
+// dangerouslySetInnerHTML in a theme must be wrapped in sanitizeHtml. Mirrors
+// app-03's barrel, where this resolves to the DOMPurify-backed implementation.
+export { sanitizeHtml, sanitizeCss } from '../lib/security/sanitize';
 export { getImageArray } from '../lib/product-utils';
 
 // Type Definitions

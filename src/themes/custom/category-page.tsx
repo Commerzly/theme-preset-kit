@@ -7,8 +7,7 @@ import {
 	Image,
 	Link,
 	useEffect,
-	useState,
-} from "../imports";
+	useState, sanitizeHtml} from "../imports";
 
 // Breadcrumb Component
 const Breadcrumb = ({
@@ -99,7 +98,7 @@ const CategoryHeader = ({
 						<div
 							className="category-description text-secondary-400 prose max-w-none"
 							dangerouslySetInnerHTML={{
-								__html: category.description,
+								__html: sanitizeHtml(category.description),
 							}}
 						/>
 					)}

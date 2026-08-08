@@ -3,8 +3,7 @@
 // =============================================================================
 
 import {
-	ContentEditorWidgetProps,
-} from "../imports";
+	ContentEditorWidgetProps, sanitizeHtml} from "../imports";
 
 // Main ContentEditorWidget Component
 const ContentEditorWidget = ({
@@ -26,7 +25,7 @@ const ContentEditorWidget = ({
 				<div
 					className="html-content prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none text-ink prose-headings:font-display"
 					dangerouslySetInnerHTML={{
-						__html: content,
+						__html: sanitizeHtml(content),
 					}}
 				/>
 			</div>

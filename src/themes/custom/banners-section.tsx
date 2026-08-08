@@ -44,8 +44,6 @@ const BannerCard = ({
 			<Image
 				src={getS3ImageUrl(banner.image)}
 				alt={banner.link?.hyperLinkText || "Banner"}
-				blurDataURL="https://www.unfe.org/wp-content/uploads/2019/04/SM-placeholder.png"
-				placeholder="blur"
 				layout="responsive"
 				width={width}
 				height={height}

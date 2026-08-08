@@ -34,8 +34,6 @@ const HeroSlide = ({
 				<Image
 					src={getS3ImageUrl(image.image, "MEDIA")}
 					alt={`slide ${index}`}
-					blurDataURL="https://www.unfe.org/wp-content/uploads/2019/04/SM-placeholder.png"
-					placeholder="blur"
 					layout="responsive"
 					width={width}
 					height={height}

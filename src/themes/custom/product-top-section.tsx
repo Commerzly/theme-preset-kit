@@ -12,8 +12,7 @@ import {
 	ProductTopSectionProps,
 	ProductDetailsSkus,
 	useFormatters,
-	AnimatedButton,
-} from "../imports";
+	AnimatedButton, sanitizeHtml} from "../imports";
 import { useState, lazy, Suspense, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -666,7 +665,7 @@ const ProductTopSection = ({
 						{/* Short Description */}
 						<div
 							className="text-gray-600 prose prose-sm max-w-none overflow-auto hide-scrollbar last:!mb-0 !mb-0"
-							dangerouslySetInnerHTML={{ __html: product.shortDescription }}
+							dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.shortDescription) }}
 						/>
 
 						{/* Attributes */}

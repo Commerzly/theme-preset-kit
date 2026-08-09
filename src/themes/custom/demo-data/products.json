@@ -1,0 +1,34 @@
+[
+  {
+    "ref": "p-001",
+    "name": "Everyday Cotton Shirt",
+    "sku": "DEMO-001",
+    "price": 2400,
+    "comparePrice": 3200,
+    "stock": 25,
+    "description": "A demo product. Replace these with items that suit your theme's niche — the storefront your demo store renders is what you will be judged on at release.",
+    "categoryRefs": ["cat-featured", "cat-new"],
+    "brandRef": "brand-house",
+    "images": ["images/product-01.png"]
+  },
+  {
+    "ref": "p-002",
+    "name": "Relaxed Linen Trouser",
+    "sku": "DEMO-002",
+    "price": 3600,
+    "stock": 18,
+    "categoryRefs": ["cat-featured"],
+    "brandRef": "brand-house",
+    "images": ["images/product-02.png"]
+  },
+  {
+    "ref": "p-003",
+    "name": "Structured Wool Coat",
+    "sku": "DEMO-003",
+    "price": 8900,
+    "comparePrice": 11500,
+    "stock": 6,
+    "categoryRefs": ["cat-new"],
+    "images": ["images/product-03.png"]
+  }
+]

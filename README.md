@@ -108,6 +108,31 @@ theme-preset-kit/
 └── dist/                        # Build output
 ```
 
+## 🛍️ Demo catalog (`src/themes/custom/demo-data/`)
+
+Your theme's demo store is seeded from this folder, and it is what gives your
+product widgets something to render — `categories`, `new-arrival`,
+`best-selling`, product sliders all show nothing on an empty store.
+
+Optional: without it the demo store falls back to the platform's generic
+catalog, which will not match your theme's niche. If the folder exists it must
+be valid — `npm run validate` checks it, and so does the server at submission.
+
+```
+demo-data/
+  categories.json   [{ ref, name, slug?, image? }]
+  brands.json       [{ ref, name, image? }]
+  products.json     [{ ref, name, price, categoryRefs[], brandRef?, images[] }]
+  images/           bundled files, referenced as "images/<file>"
+```
+
+Limits: **40 products**, **300 KB per image**, **15 MB total** — the package is
+unzipped on every demo-store provision. Bundle images rather than linking stock
+URLs, and only bundle what you may redistribute.
+
+See `src/themes/custom/demo-data/README.md` for the full contract, including
+why every row needs a stable `ref`.
+
 ## 💻 Development Workflow
 
 ### 1. Understanding the Components

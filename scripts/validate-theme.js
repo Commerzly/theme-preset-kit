@@ -115,6 +115,9 @@ async function validateTheme() {
     // Check theme-shipped landing page templates (landing-templates/*.json)
     await validateLandingTemplates();
 
+    // Check the optional demo catalog (demo-data/) seeded into the demo store
+    await validateDemoCatalog();
+
     // Check marketplace screenshots/thumbnail + bundled static assets
     await validateAssets();
 
@@ -609,6 +612,158 @@ async function validateCustomWidgets() {
   }
 
   console.log(chalk.green(`  ✓ ${checked} custom widget(s) checked`));
+}
+
+/**
+ * The optional demo catalog seeded into this theme's demo store.
+ *
+ * Entirely optional — without it the demo store falls back to the platform's
+ * generic catalog. But when it IS present these rules must hold, because every
+ * one of them otherwise surfaces as a half-seeded store: a duplicate `ref`
+ * silently merging two products, a categoryRef naming a category that was never
+ * declared, an image the package does not actually contain.
+ *
+ * Mirrors the server-side check in app-07's ThemePackageValidatorService, so a
+ * theme fails here — where the author can fix it in seconds — rather than at
+ * submission.
+ */
+const DEMO_MAX_PRODUCTS = 40;
+const DEMO_IMAGE_MAX_BYTES = 300 * 1024;
+const DEMO_DATA_MAX_BYTES = 15 * 1024 * 1024;
+
+async function validateDemoCatalog() {
+  const dir = path.join(__dirname, '../src/themes/custom/demo-data');
+
+  if (!(await fs.pathExists(dir))) {
+    warnings.push(
+      'No demo-data/ — your demo store will use the platform\'s generic catalog, ' +
+        'so product sections will not reflect this theme\'s niche'
+    );
+    return;
+  }
+
+  const readArray = async (file) => {
+    const full = path.join(dir, file);
+    if (!(await fs.pathExists(full))) return null;
+    await checkBom(full, `demo-data/${file}`);
+    try {
+      const parsed = JSON.parse(await fs.readFile(full, 'utf8'));
+      if (!Array.isArray(parsed)) {
+        errors.push(`demo-data/${file} must be a JSON ARRAY of objects`);
+        return null;
+      }
+      return parsed;
+    } catch (e) {
+      errors.push(`demo-data/${file} is not valid JSON: ${e.message}`);
+      return null;
+    }
+  };
+
+  const products = await readArray('products.json');
+  if (!products) {
+    errors.push(
+      'demo-data/ exists but products.json is missing or unreadable — a demo ' +
+        'catalog without products seeds nothing the product widgets can show'
+    );
+    return;
+  }
+  const categories = (await readArray('categories.json')) || [];
+  const brands = (await readArray('brands.json')) || [];
+
+  if (products.length > DEMO_MAX_PRODUCTS) {
+    errors.push(
+      `demo-data/products.json has ${products.length} products — the limit is ` +
+        `${DEMO_MAX_PRODUCTS}. A demo store only has to show the theme working.`
+    );
+  }
+
+  const refsOf = (rows, file) => {
+    const seen = new Set();
+    rows.forEach((row, i) => {
+      const ref = row && row.ref;
+      if (typeof ref !== 'string' || !ref.trim()) {
+        errors.push(
+          `demo-data/${file}[${i}] has no "ref" — every row needs a stable key ` +
+            'so re-seeding updates rows instead of duplicating them'
+        );
+        return;
+      }
+      if (seen.has(ref)) {
+        errors.push(`demo-data/${file}: duplicate ref "${ref}"`);
+      }
+      seen.add(ref);
+    });
+    return seen;
+  };
+
+  const categoryRefs = refsOf(categories, 'categories.json');
+  const brandRefs = refsOf(brands, 'brands.json');
+  refsOf(products, 'products.json');
+
+  // every bundled image, relative to demo-data/ — the same form products reference
+  const imagesDir = path.join(dir, 'images');
+  const bundled = new Set();
+  let totalBytes = 0;
+  if (await fs.pathExists(imagesDir)) {
+    for (const name of await fs.readdir(imagesDir)) {
+      const stat = await fs.stat(path.join(imagesDir, name));
+      if (!stat.isFile()) continue;
+      bundled.add(`images/${name}`);
+      totalBytes += stat.size;
+      if (stat.size > DEMO_IMAGE_MAX_BYTES) {
+        errors.push(
+          `demo-data/images/${name} is ${Math.round(stat.size / 1024)} KB — the ` +
+            `per-image limit is ${Math.round(DEMO_IMAGE_MAX_BYTES / 1024)} KB`
+        );
+      }
+    }
+  }
+  if (totalBytes > DEMO_DATA_MAX_BYTES) {
+    errors.push(
+      `demo-data/images/ totals ${Math.round(totalBytes / 1024 / 1024)} MB — the ` +
+        `limit is ${Math.round(DEMO_DATA_MAX_BYTES / 1024 / 1024)} MB. This package ` +
+        'is downloaded and unzipped on every demo-store provision.'
+    );
+  }
+
+  products.forEach((p, i) => {
+    const at = `demo-data/products.json[${i}]`;
+    if (!p || typeof p.name !== 'string' || !p.name.trim()) {
+      errors.push(`${at} needs a "name"`);
+    }
+    if (!p || p.price == null || isNaN(Number(p.price))) {
+      errors.push(`${at} needs a numeric "price"`);
+    }
+    for (const ref of (p && p.categoryRefs) || []) {
+      if (!categoryRefs.has(ref)) {
+        errors.push(
+          `${at} references category "${ref}", which categories.json does not declare`
+        );
+      }
+    }
+    if (p && p.brandRef && !brandRefs.has(p.brandRef)) {
+      errors.push(
+        `${at} references brand "${p.brandRef}", which brands.json does not declare`
+      );
+    }
+    const images = (p && Array.isArray(p.images) && p.images) || [];
+    if (!images.length) {
+      warnings.push(`${at} has no images — most themes render a blank product tile`);
+    }
+    for (const img of images) {
+      if (/^https?:\/\//i.test(img)) continue; // absolute URLs are allowed
+      if (!bundled.has(img)) {
+        errors.push(`${at} references "${img}", which is not in demo-data/images/`);
+      }
+    }
+  });
+
+  console.log(
+    chalk.green(
+      `  ✓ demo catalog: ${products.length} products, ${categories.length} categories, ` +
+        `${brands.length} brands, ${bundled.size} images`
+    )
+  );
 }
 
 async function validateAssets() {

@@ -1,0 +1,13 @@
+[
+  {
+    "ref": "cat-featured",
+    "name": "Featured",
+    "slug": "featured",
+    "image": "images/category-01.png"
+  },
+  {
+    "ref": "cat-new",
+    "name": "New Arrivals",
+    "slug": "new-arrivals"
+  }
+]

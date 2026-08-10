@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "type": "search-landing",
+  "name": "Search page",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "search-landing-categories",
+      "name": "categories",
+      "active": true,
+      "data": {
+        "settings": {
+          "title": "Shop by category",
+          "source": "all",
+          "limit": 8,
+          "uiType": "Square"
+        }
+      }
+    },
+    {
+      "id": "search-landing-trending",
+      "name": "trending-products",
+      "active": true,
+      "data": {
+        "settings": {
+          "title": "Popular right now",
+          "col": 4,
+          "limit": 8
+        }
+      }
+    }
+  ]
+}

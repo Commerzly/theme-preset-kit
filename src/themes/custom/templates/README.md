@@ -36,6 +36,7 @@ Every section also accepts shared style settings: `containerType`
 | `product.json` | `product` | ★ `product.main`, `product.related` | related: `title`, `limit`, `source` (`category`\|`brand`) |
 | `category.json` | `category` | `category.featured`, ★ `category.main` | featured: `title`, `limit` |
 | `search.json` | `search` | ★ `search.main` | — |
+| `search-landing.json` | `search-landing` | — | any widgets |
 | `order-confirmation.json` | `order-confirmation` | ★ `order-confirmation.main`, `order-confirmation.details`, `order-confirmation.recommendations` | details echoes submitted checkout fields; reco: `title`, `limit` |
 | `wishlist.json` | `wishlist` | ★ `wishlist.main` | — |
 | `not-found.json` | `not-found` | ★ `not-found.main` | fields: `title`, `message`, `buttonLabel`, `buttonUrl` |
@@ -107,3 +108,17 @@ to the order live in a sibling folder: see `../checkout-fields/`.
    further customise them in the dashboard (Online Shop → Default pages).
 
 Full developer reference: app 12 (`developer-doc`) → **Default page builder**.
+
+## `search-landing.json` — the search page before anything is typed
+
+`search.json` is the **results** page: it renders `search.main` for a query the
+shopper has already entered. `search-landing.json` is what they see at `/search`
+with an empty box.
+
+It is an ordinary widget page, not a section page — put whatever is worth
+pointing a shopper at on it: a `categories` row, `trending-products`, a banner.
+Optional: without it the platform renders a built-in landing built from the
+shop's own categories and brands, so nothing is broken by leaving it out.
+
+Merchants can edit it in the builder like any other system page, so treat what
+you ship as a starting point rather than a fixed design.

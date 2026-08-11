@@ -3,7 +3,9 @@
 // =============================================================================
 
 type BlogSelectionType = "all" | "select";
-type PaginationType = "infinite" | "pages";
+// "none" renders no pager at all — the renderer already falls through to that
+// for any unrecognised value, and the page builder offers it as a choice.
+type PaginationType = "infinite" | "pages" | "none";
 type LayoutType = "full" | "container";
 
 export interface BlogCategory {

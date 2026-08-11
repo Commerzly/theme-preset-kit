@@ -114,6 +114,7 @@ export const CheckoutDesign = ({
   onRemoveFromLandingCart,
 }: CheckoutDesignProps) => {
   const [couponInput, setCouponInput] = useState('');
+  const [couponError, setCouponError] = useState<string | null>(null);
   const [showAddressForm, setShowAddressForm] = useState(addresses.length === 0);
   const [addressExpanded, setAddressExpanded] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -159,11 +160,15 @@ export const CheckoutDesign = ({
 
   const handleApplyCoupon = async () => {
     if (couponInput.trim()) {
+      setCouponError(null);
       const result = await onApplyCouponCode(couponInput.trim());
       if (result.success) {
         setCouponInput('');
-      } else if (result.error) {
-        alert(result.error);
+      } else {
+        // Inline, never alert(): a browser dialog interrupts checkout and, once
+        // dismissed, leaves no record of why the coupon was refused. Restyle
+        // this <p> to your theme — do not remove it.
+        setCouponError(result.error || 'Could not apply this coupon');
       }
     }
   };
@@ -723,7 +728,10 @@ export const CheckoutDesign = ({
                         placeholder="Enter your code"
                         required
                         value={couponInput}
-                        onChange={(e) => setCouponInput(e.target.value)}
+                        onChange={(e) => {
+                          setCouponInput(e.target.value);
+                          if (couponError) setCouponError(null);
+                        }}
                       />
 
                       <button
@@ -734,6 +742,12 @@ export const CheckoutDesign = ({
                         Apply
                       </button>
                     </div>
+
+                    {couponError && (
+                      <p role="alert" aria-live="polite" className="mt-2 text-sm text-[#b3261e]">
+                        {couponError}
+                      </p>
+                    )}
                   </form>
                 </div>
               )}

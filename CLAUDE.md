@@ -105,6 +105,35 @@ export { default as ProductTopSection } from "./product-top-section";
 </div>
 ```
 
+### Shopper-facing errors are inline, never `alert()`
+
+Anything the shopper can act on — a refused coupon, a rejected field — renders
+next to the control it belongs to and stays there. A browser dialog interrupts
+checkout, and once dismissed leaves no record of what was wrong.
+
+`checkout/checkout-design.tsx` already implements this for the coupon field.
+Restyle the `<p role="alert">` to your palette; do not remove it.
+
+```tsx
+const [couponError, setCouponError] = useState<string | null>(null);
+
+// in the submit handler
+setCouponError(null);
+const result = await onApplyCouponCode(couponInput.trim());
+if (result.success) setCouponInput('');
+else setCouponError(result.error || 'Could not apply this coupon');
+
+// under the field — and clear it in the input's onChange
+{couponError && (
+  <p role="alert" aria-live="polite" className="mt-2 text-sm text-[#b3261e]">
+    {couponError}
+  </p>
+)}
+```
+
+If your promo form sits in a flex column with a large `gap`, wrap the form and
+the message together — otherwise the error floats far from the field.
+
 ### Custom Component Classes (in styles.css)
 ```css
 @layer components {

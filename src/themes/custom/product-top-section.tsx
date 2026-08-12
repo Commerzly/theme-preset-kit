@@ -124,6 +124,7 @@ const ImageGallery = ({
 	onMouseLeave,
 	containerRef,
 	zoomEnabled = true,
+	galleryRight = false,
 }: {
 	zoom: ProductZoomApi;
 	product: ExtendedProductDetails;
@@ -139,6 +140,7 @@ const ImageGallery = ({
 	onMouseLeave: () => void;
 	containerRef: React.RefObject<HTMLDivElement>;
 	zoomEnabled?: boolean;
+	galleryRight?: boolean;
 }) => {
 	const [lightboxOpen, setLightboxOpen] = useState(false);
 	const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -204,13 +206,19 @@ const ImageGallery = ({
 
 				{/* Zoom Preview — the pane is a true lens: the shared engine sizes a
 				    W·Z x H·Z plane and slides it so the point under the cursor sits
-				    at the pane's centre. Chrome (border/shadow) stays here. */}
+				    at the pane's centre. Chrome (border/shadow) stays here.
+				    It sits BESIDE the well: `right-0 w-[80%]` resolves against the
+				    well itself, so the pane landed ON the product image and covered
+				    80% of what the shopper was trying to look at. Flip flank when
+				    the merchant moves the gallery right, or it runs off-viewport. */}
 				{zoomEnabled && !(hasVideo && activeImageIndex === 0) && (
 					<ProductZoomPane
 						zoom={zoom}
 						src={getS3ImageUrl(activeImage) || placeholderImage}
 						alt={product.name}
-						className="hidden lg:block absolute right-0 top-0 w-[80%] h-[60vh] overflow-hidden shadow-lg z-50 bg-white border border-gray-200"
+						className={`hidden lg:block absolute top-0 w-[35vw] h-[60vh] overflow-hidden shadow-lg z-50 bg-white border border-gray-200 ${
+							galleryRight ? "right-full mr-4" : "left-full ml-4"
+						}`}
 						style={{ height: `${containerHeight}px` }}
 					/>
 				)}
@@ -564,6 +572,7 @@ const ProductTopSection = ({
 
 	// Merchant-authored product.main options (default = current behaviour).
 	const ps = productSettings || {};
+	const galleryRight = ps.galleryPosition === "right";
 	const showShare = ps.showShare !== false;
 	const showReviews = ps.showReviews !== false;
 	const showStock = ps.showStock !== false;
@@ -574,7 +583,7 @@ const ProductTopSection = ({
 			<div className="container mx-auto px-4 py-6 border-b border-gray-200/20 pb-8">
 				<Breadcrumb items={breadcrumb} />
 
-				<div className={`md:flex gap-4 ${ps.galleryPosition === "right" ? "md:flex-row-reverse" : ""}`}>
+				<div className={`md:flex gap-4 ${galleryRight ? "md:flex-row-reverse" : ""}`}>
 					{/* Left Column - Images (52% width) */}
 					<div className="flex-[0_0_52%] pb-6 md:pb-0 flex flex-col items-start md:gap-4 w-[90%] md:w-auto mx-auto">
 						<ImageGallery
@@ -592,6 +601,7 @@ const ProductTopSection = ({
 							containerRef={containerRef}
 							zoom={zoom}
 							zoomEnabled={ps.zoomEffect !== "off"}
+							galleryRight={galleryRight}
 						/>
 					</div>
 

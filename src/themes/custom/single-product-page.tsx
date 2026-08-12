@@ -53,6 +53,10 @@ const ProductMeta = ({ product }: { product: any }) => {
 // Main Single Product Page Component
 const SingleProductPage = ({
 	product,
+	// Merchant product.main options (gallery side, zoomEffect, show/hide rows).
+	// Dropping them here silently disables every one of those toggles —
+	// including `zoomEffect: "off"` — on the product page.
+	productSettings,
 	selectedSku,
 	quantity,
 	selectedAttributes,
@@ -97,6 +101,7 @@ const SingleProductPage = ({
 				<ProductTopContainer
 					themeSlug={themeSlug}
 					product={product}
+					productSettings={productSettings}
 					selectedSku={selectedSku}
 					quantity={quantity}
 					selectedAttributes={selectedAttributes}

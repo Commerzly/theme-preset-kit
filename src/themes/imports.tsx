@@ -66,6 +66,11 @@ export { default as ProductList } from '../components/product/product-list';
 export { default as ProductRowSkeleton } from '../components/product/product-row-skeleton';
 export { default as ProductRowSlider } from '../components/product/products-slider';
 
+// Product hover-zoom. Part of the theme contract: the geometry/rAF engine is
+// shared, the pane and lens chrome stay in the theme.
+export { ProductZoomPane, ProductZoomLens } from '../components/product/product-zoom';
+export type { ProductZoomApi } from '../hooks/useImageZoom';
+
 // Hooks & Contexts
 export { useProductData } from '../hooks/useProductData';
 export { useFormatters } from '../contexts/locale-context';

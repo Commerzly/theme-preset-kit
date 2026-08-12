@@ -17,6 +17,7 @@ interface ImageProps {
   layout?: string; // Next.js prop - ignored in our implementation
   objectFit?: 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
   unoptimized?: boolean; // Next.js prop - ignored in our implementation
+  draggable?: boolean;
   onLoad?: () => void;
   onError?: () => void;
   onClick?: React.MouseEventHandler<HTMLImageElement>;
@@ -32,6 +33,7 @@ const Image: React.FC<ImageProps> = ({
   loading = 'lazy',
   fill = false,
   objectFit = 'cover',
+  draggable,
   onLoad,
   onError,
   onClick,
@@ -66,6 +68,7 @@ const Image: React.FC<ImageProps> = ({
       className={className}
       style={imgStyle}
       loading={loading}
+      draggable={draggable}
       onLoad={onLoad}
       onError={onError}
       onClick={onClick}

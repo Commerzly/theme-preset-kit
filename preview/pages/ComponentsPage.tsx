@@ -64,6 +64,7 @@ import { RequestOrderDesign } from '../../src/themes/custom/request-order/reques
 import { HomeDesign } from '../../src/themes/custom/home/home-design';
 
 // Import mock data
+import { useImageZoom } from '../../src/hooks/useImageZoom';
 import mockProducts from '../mock-data/products.json';
 import mockCategories from '../mock-data/categories.json';
 import mockCart from '../mock-data/cart.json';
@@ -72,6 +73,9 @@ import mockUser from '../mock-data/user.json';
 export const ComponentsPage: React.FC = () => {
   const { section } = useParams();
   const [selectedComponent, setSelectedComponent] = useState<string>('');
+  // Real zoom engine, so the product-top-section showcase behaves exactly like
+  // the storefront (the platform containers wire this the same way).
+  const productZoom = useImageZoom();
 
   // Mock data for components
   const mockSettings = {
@@ -704,23 +708,24 @@ export const ComponentsPage: React.FC = () => {
               isOutOfStock={false}
               isPreOrder={false}
               cartLoading={false}
-              showZoom={false}
+              showZoom={productZoom.active}
               showVariationError={false}
-              containerHeight={400}
-              hoverPos={{ x: 50, y: 50 }}
+              containerHeight={productZoom.containerHeight}
+              hoverPos={productZoom.hoverPos}
+              zoom={productZoom}
               invalidOptions={[]}
               existsInCart={false}
               attributeSelectMessage=""
               sectionClasses="product-top-section-preview"
-              containerRef={{ current: null }}
+              containerRef={productZoom.containerRef}
               onAddToCart={() => console.log('Add to cart')}
               onBuyNow={() => console.log('Buy now')}
               onAttributeSelect={() => console.log('Attribute selected')}
               onQuantityChange={(qty) => console.log('Quantity changed:', qty)}
               onImageSelect={(index) => console.log('Image selected:', index)}
-              onMouseMove={() => {}}
-              onMouseEnter={() => {}}
-              onMouseLeave={() => {}}
+              onMouseMove={productZoom.onMouseMove}
+              onMouseEnter={productZoom.onMouseEnter}
+              onMouseLeave={productZoom.onMouseLeave}
               onShare={() => console.log('Share clicked')}
               onNotifyMe={() => console.log('Notify me clicked')}
             />

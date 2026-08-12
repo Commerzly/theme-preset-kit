@@ -12,7 +12,11 @@ import {
 	ProductTopSectionProps,
 	ProductDetailsSkus,
 	useFormatters,
-	AnimatedButton, sanitizeHtml} from "../imports";
+	AnimatedButton,
+	ProductZoomLens,
+	ProductZoomPane,
+	type ProductZoomApi,
+	sanitizeHtml} from "../imports";
 import { useState, lazy, Suspense, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -106,6 +110,7 @@ const Breadcrumb = ({ items }: { items: Array<{ name: string; link: string }> })
 
 // Image Gallery Component with Swiper Thumbnails
 const ImageGallery = ({
+	zoom,
 	product,
 	images,
 	activeImageIndex,
@@ -118,10 +123,9 @@ const ImageGallery = ({
 	onMouseEnter,
 	onMouseLeave,
 	containerRef,
-	showZoom,
-	hoverPos,
 	zoomEnabled = true,
 }: {
+	zoom: ProductZoomApi;
 	product: ExtendedProductDetails;
 	images: string[];
 	activeImageIndex: number;
@@ -131,11 +135,9 @@ const ImageGallery = ({
 	setMainImage: (image: string) => void;
 	onImageSelect: (index: number) => void;
 	onMouseMove: (e: React.MouseEvent<HTMLDivElement>) => void;
-	onMouseEnter: () => void;
+	onMouseEnter: (e?: React.MouseEvent<HTMLDivElement>) => void;
 	onMouseLeave: () => void;
 	containerRef: React.RefObject<HTMLDivElement>;
-	showZoom: boolean;
-	hoverPos: { x: number; y: number };
 	zoomEnabled?: boolean;
 }) => {
 	const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -190,27 +192,27 @@ const ImageGallery = ({
 							className="object-cover"
 
 						/>
+						{/* Affordance: marks the region the pane is showing. */}
+						{zoomEnabled && (
+							<ProductZoomLens
+								zoom={zoom}
+								className="pointer-events-none rounded-md bg-white/20 shadow-[0_0_0_1px_rgba(0,0,0,0.35),inset_0_0_0_1px_rgba(255,255,255,0.9)]"
+							/>
+						)}
 					</div>
 				)}
 
-				{/* Zoom Preview */}
-				{zoomEnabled && showZoom && !(hasVideo && activeImageIndex === 0) && (
-					<div
+				{/* Zoom Preview — the pane is a true lens: the shared engine sizes a
+				    W·Z x H·Z plane and slides it so the point under the cursor sits
+				    at the pane's centre. Chrome (border/shadow) stays here. */}
+				{zoomEnabled && !(hasVideo && activeImageIndex === 0) && (
+					<ProductZoomPane
+						zoom={zoom}
+						src={getS3ImageUrl(activeImage) || placeholderImage}
+						alt={product.name}
 						className="hidden lg:block absolute right-0 top-0 w-[80%] h-[60vh] overflow-hidden shadow-lg z-50 bg-white border border-gray-200"
 						style={{ height: `${containerHeight}px` }}
-					>
-						<Image
-							src={getS3ImageUrl(activeImage) || placeholderImage}
-							alt={product.name}
-							fill
-							className="scale-[2.5]"
-							style={{
-								objectPosition: "center",
-								transformOrigin: `${hoverPos.x}% ${hoverPos.y}%`,
-							}}
-
-						/>
-					</div>
+					/>
 				)}
 
 				{/* Lightbox */}
@@ -536,10 +538,9 @@ const ProductTopSection = ({
 	isOutOfStock,
 	isPreOrder,
 	cartLoading,
-	showZoom,
 	showVariationError,
 	containerHeight,
-	hoverPos,
+	zoom,
 	invalidOptions,
 	existsInCart,
 	attributeSelectMessage,
@@ -589,8 +590,7 @@ const ProductTopSection = ({
 							onMouseEnter={onMouseEnter}
 							onMouseLeave={onMouseLeave}
 							containerRef={containerRef}
-							showZoom={showZoom}
-							hoverPos={hoverPos}
+							zoom={zoom}
 							zoomEnabled={ps.zoomEffect !== "off"}
 						/>
 					</div>

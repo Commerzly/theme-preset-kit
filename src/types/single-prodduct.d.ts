@@ -73,6 +73,7 @@ export interface SingleProductSectionProps {
 
 // Single Product Page Types
 import { ProductDetails, ProductDetailsSkus, ProductItemV2 } from "./product";
+import type { ProductZoomApi } from "../hooks/useImageZoom";
 
 // Single Product Page Props
 // Merchant-authored product-page options (from the product.main section).
@@ -170,6 +171,10 @@ export interface ProductTopSectionProps {
 	showVariationError: boolean;
 	containerHeight: number;
 	hoverPos: { x: number; y: number };
+	/** Shared hover-zoom engine. `showZoom`/`hoverPos`/`containerHeight` above
+	 *  are the legacy projections of it and are kept for any consumer that has
+	 *  not moved to <ProductZoomPane/> yet. */
+	zoom: ProductZoomApi;
 	invalidOptions: string[][];
 	existsInCart: boolean;
 	attributeSelectMessage: string;

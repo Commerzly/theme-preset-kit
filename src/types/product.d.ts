@@ -290,6 +290,11 @@ export interface ProductCardProps {
 	onAddToCart: () => void;
 	onBuyNow: () => void;
 	onQuickView?: () => void;
+	/** The card's primary button. The platform container resolves
+	 *  `settings.cardAction` (quick view / product page / direct add, with the
+	 *  variant fallback) so no theme reimplements it. Falls back to
+	 *  onAddToCart when absent. */
+	onCardAction?: () => void;
 	onAddToWishlist: () => void;
 	onRemoveFromWishlist: () => void;
 	onQuantityChange: (quantity: number) => void;

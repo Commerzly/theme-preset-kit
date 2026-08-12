@@ -35,6 +35,8 @@ const ProductCard = ({
 	onProductClick,
 	onAddToCart,
 	onBuyNow,
+	onQuickView,
+	onCardAction,
 	onAddToWishlist,
 	onRemoveFromWishlist,
 	onQuantityChange,
@@ -84,8 +86,13 @@ const ProductCard = ({
 						) || placeholderImage}
 						alt={product.name}
 						layout="responsive"
-						width={type !== "full" ? cardWidth : undefined}
-						height={type !== "full" ? cardHeight : undefined}
+						// next/image needs intrinsic dimensions unless it is a
+						// `fill` image. Passing undefined for the wide card threw
+						// "missing required width property" and took the whole
+						// page down with it — the aspect ratio below is what makes
+						// `full` fluid, not the absence of these.
+						width={cardWidth}
+						height={cardHeight}
 						unoptimized={true}
 						objectFit="contain"
 						style={{
@@ -120,6 +127,25 @@ const ProductCard = ({
 						</p>
 					</div>
 				)}
+				{/* Quick View — the card's primary button is now merchant-configurable
+				    (product page / direct add), so the modal needs its own way in. */}
+				{onQuickView && !cart && !wishlist && (
+					<button
+						type="button"
+						aria-label="Quick view"
+						title="Quick view"
+						className="no-click absolute bottom-3 left-3 z-10 flex items-center gap-[6px] rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-gray-700 shadow-sm transition-colors hover:bg-gray-900 hover:text-white"
+						onClick={(e) => {
+							e.stopPropagation();
+							e.preventDefault();
+							onQuickView();
+						}}
+					>
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M1.5 12s3.75-7.5 10.5-7.5S22.5 12 22.5 12s-3.75 7.5-10.5 7.5S1.5 12 1.5 12z" /><circle cx="12" cy="12" r="3" /></svg>
+						Quick View
+					</button>
+				)}
+
 			</div>
 
 			{/* Card Body - Content Section */}
@@ -219,6 +245,7 @@ const ProductCard = ({
 						addToCard={settings?.addToCart}
 						buyNow={settings?.buyNow}
 						onAddToCart={onAddToCart}
+						onCardAction={onCardAction}
 						onBuyNow={onBuyNow}
 						isOutOfStock={isOutOfStock}
 						cardStyle={cardStyle}
@@ -460,6 +487,7 @@ const CardButtons = ({
 	addToCard = false,
 	buyNow = false,
 	onAddToCart,
+	onCardAction,
 	onBuyNow,
 	isOutOfStock = false,
 	cardStyle,
@@ -468,6 +496,7 @@ const CardButtons = ({
 	addToCard?: boolean;
 	buyNow?: boolean;
 	onAddToCart?: () => void;
+	onCardAction?: () => void;
 	onBuyNow?: () => void;
 	isOutOfStock?: boolean;
 	cardStyle?: ResolvedProductCardStyle;
@@ -494,7 +523,7 @@ const CardButtons = ({
 					type === "full" ? "w-full" : "px-6"
 				} rounded-full font-bold no-click`}
 				btnType="gray"
-				onClick={onAddToCart}
+				onClick={onCardAction || onAddToCart}
 				disabled={isOutOfStock}
 				isAddToCart={true}
 				bgColor={cardStyle?.addToCart.bg}

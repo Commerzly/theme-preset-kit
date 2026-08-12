@@ -244,6 +244,11 @@ export interface WidgetSettings {
 	gap?: number;
 	isSlider?: boolean;
 	addToCart?: boolean;
+	/** What the card's primary button does. Absent = "quick-view" (the
+	 *  behaviour every saved widget has today) — the platform container
+	 *  resolves it, including the variant fallback, and hands the theme a
+	 *  single `onCardAction`. */
+	cardAction?: "quick-view" | "details" | "add-to-cart";
 	fontColor?: string;
 	hideReview?: boolean;
 	hideBrand?: boolean;

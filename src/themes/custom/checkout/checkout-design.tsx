@@ -53,6 +53,15 @@ export interface CheckoutDesignProps {
   onSetNotes: (notes: string) => void;
   onCreateOrder: (formData: CheckoutFormData) => Promise<{success: boolean; data?: OrderItem; message?: string; error?: string}>;
   onClearError: () => void;
+  /**
+   * Live form data as the shopper types.
+   *
+   * AddAddressForm has NO submit button — it publishes through `onChange`.
+   * Wire this or a GUEST CAN NEVER ORDER: nothing reads the address they
+   * typed, so name/phone/street stay empty, canProceedToPayment keeps
+   * refusing, and Place Order sits disabled with nothing explaining why.
+   */
+  onAddressFormChange?: (formData: Partial<any>) => void;
   onAddAddress: (addressData: any) => Promise<{success: boolean; data?: AddressItem; error?: string}>;
   onUpdateAddress: (id: number, addressData: any) => Promise<{success: boolean; data?: AddressItem; error?: string}>;
   onDeleteAddress: (id: number) => Promise<{success: boolean; error?: string}>;
@@ -104,6 +113,7 @@ export const CheckoutDesign = ({
   onCreateOrder,
   onClearError,
   onAddAddress,
+  onAddressFormChange,
   onUpdateAddress,
   onDeleteAddress,
   onSetDefaultAddress,
@@ -369,6 +379,7 @@ export const CheckoutDesign = ({
                   </div>
                   
                   <AddAddressForm
+                    onChange={onAddressFormChange}
                     onSubmit={async (formData) => {
                       try {
                         await onAddAddress(formData);

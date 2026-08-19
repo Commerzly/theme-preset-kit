@@ -118,6 +118,9 @@ async function validateTheme() {
     // Check the optional demo catalog (demo-data/) seeded into the demo store
     await validateDemoCatalog();
 
+    // Check the checkout wires the address form (a guest cannot order without it)
+    await validateCheckoutWiring();
+
     // Check marketplace screenshots/thumbnail + bundled static assets
     await validateAssets();
 
@@ -630,6 +633,52 @@ async function validateCustomWidgets() {
 const DEMO_MAX_PRODUCTS = 40;
 const DEMO_IMAGE_MAX_BYTES = 300 * 1024;
 const DEMO_DATA_MAX_BYTES = 15 * 1024 * 1024;
+
+/**
+ * The checkout must pass `onChange` to AddAddressForm.
+ *
+ * AddAddressForm has no submit button — it publishes the live form data
+ * through `onChange`, and that is what fills the checkout's shipping data as
+ * the shopper types. A theme that wires only `onSubmit` looks completely
+ * normal and is completely broken: the guest fills the form, nothing reads it,
+ * and Place Order stays disabled forever with no error. Six shipped themes had
+ * this before it was caught in production, which is why it is an error here
+ * rather than a warning.
+ */
+async function validateCheckoutWiring() {
+  console.log(chalk.yellow('→ Checking checkout wiring...'));
+
+  const dir = path.join(__dirname, '../src/themes/custom');
+  const candidates = [
+    path.join(dir, 'checkout/checkout-design.tsx'),
+    path.join(dir, 'checkout-page.tsx'),
+  ];
+
+  const file = candidates.find((f) => fs.existsSync(f));
+  if (!file) return; // theme does not override checkout at all
+
+  const src = await fs.readFile(file, 'utf8');
+  if (!src.includes('AddAddressForm')) return; // not using the shared form
+
+  // Scope the test to the AddAddressForm element itself. Testing the whole
+  // file is useless: checkouts are full of other onChange handlers (coupon
+  // input, custom fields), so a missing wiring still "passes".
+  const open = src.indexOf('<AddAddressForm');
+  const tag = src.slice(open, open + 2000);
+  const end = tag.search(/\/>|>\s*\n/);
+  const props = end > 0 ? tag.slice(0, end) : tag;
+
+  if (!/onChange=\{/.test(props)) {
+    errors.push(
+      `${path.relative(path.join(__dirname, '..'), file)} renders AddAddressForm ` +
+        'without an onChange handler — the form has no submit button, so the ' +
+        "shopper's address never reaches checkout and Place Order can never " +
+        'enable. Pass onChange={onAddressFormChange}.'
+    );
+  } else {
+    console.log(chalk.green('  ✓ checkout address form is wired'));
+  }
+}
 
 async function validateDemoCatalog() {
   const dir = path.join(__dirname, '../src/themes/custom/demo-data');

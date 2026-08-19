@@ -631,6 +631,14 @@ async function validateCustomWidgets() {
  * submission.
  */
 const DEMO_MAX_PRODUCTS = 40;
+// Hosts next/image will actually load (app-03 next.config remotePatterns).
+// Anything else renders blank, so demo-data must not point at it.
+const ALLOWED_IMAGE_HOSTS = [
+  'static.bitcommerz.com',
+  'media-data.s3.ap-south-1.amazonaws.com',
+  'bbt-ecom01.s3.ap-southeast-1.amazonaws.com',
+];
+
 const DEMO_IMAGE_MAX_BYTES = 300 * 1024;
 const DEMO_DATA_MAX_BYTES = 15 * 1024 * 1024;
 
@@ -800,7 +808,22 @@ async function validateDemoCatalog() {
       warnings.push(`${at} has no images — most themes render a blank product tile`);
     }
     for (const img of images) {
-      if (/^https?:\/\//i.test(img)) continue; // absolute URLs are allowed
+      if (/^https?:\/\//i.test(img)) {
+        // An absolute URL only renders if its host is in the storefront's
+        // next/image allowlist — which is our own S3/CDN and nothing else.
+        // A stock-photo link (Unsplash et al) is rejected with
+        // "url parameter is not allowed", so EVERY tile using one is blank on
+        // the storefront and in the builder preview. A shipped theme hit
+        // exactly this: 4 categories and 8 products, all invisible.
+        if (!ALLOWED_IMAGE_HOSTS.some((h) => img.includes(h))) {
+          errors.push(
+            `${at} uses an external image (${img.slice(0, 60)}…). The storefront ` +
+              'only loads images from its own CDN, so this renders blank. Bundle ' +
+              'the file in demo-data/images/ and reference it as "images/<file>".'
+          );
+        }
+        continue;
+      }
       if (!bundled.has(img)) {
         errors.push(`${at} references "${img}", which is not in demo-data/images/`);
       }

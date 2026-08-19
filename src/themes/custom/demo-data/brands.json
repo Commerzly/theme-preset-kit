@@ -1,3 +1,12 @@
 [
-  { "ref": "brand-house", "name": "House Label", "image": "images/category-01.png" }
+  {
+    "ref": "brand-house",
+    "name": "House Label",
+    "image": "images/category-01.png"
+  },
+  {
+    "ref": "brand-atelier",
+    "name": "Atelier Nord",
+    "image": "images/category-05.png"
+  }
 ]

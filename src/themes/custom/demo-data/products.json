@@ -4,12 +4,17 @@
     "name": "Everyday Cotton Shirt",
     "sku": "DEMO-001",
     "price": 2400,
-    "comparePrice": 3200,
     "stock": 25,
-    "description": "A demo product. Replace these with items that suit your theme's niche — the storefront your demo store renders is what you will be judged on at release.",
-    "categoryRefs": ["cat-featured", "cat-new"],
+    "categoryRefs": [
+      "cat-featured",
+      "cat-shirts"
+    ],
     "brandRef": "brand-house",
-    "images": ["images/product-01.png"]
+    "images": [
+      "images/product-01.png"
+    ],
+    "comparePrice": 3200,
+    "description": "A demo product. Replace these with items that suit your theme's niche — the storefront your demo store renders is what you will be judged on at release."
   },
   {
     "ref": "p-002",
@@ -17,18 +22,165 @@
     "sku": "DEMO-002",
     "price": 3600,
     "stock": 18,
-    "categoryRefs": ["cat-featured"],
+    "categoryRefs": [
+      "cat-featured",
+      "cat-trousers"
+    ],
     "brandRef": "brand-house",
-    "images": ["images/product-02.png"]
+    "images": [
+      "images/product-02.png"
+    ]
   },
   {
     "ref": "p-003",
-    "name": "Structured Wool Coat",
+    "name": "Wool Overshirt",
     "sku": "DEMO-003",
-    "price": 8900,
-    "comparePrice": 11500,
-    "stock": 6,
-    "categoryRefs": ["cat-new"],
-    "images": ["images/product-03.png"]
+    "price": 5200,
+    "stock": 12,
+    "categoryRefs": [
+      "cat-featured",
+      "cat-outerwear"
+    ],
+    "brandRef": "brand-atelier",
+    "images": [
+      "images/product-03.png"
+    ],
+    "comparePrice": 6400
+  },
+  {
+    "ref": "p-004",
+    "name": "Oxford Button-Down",
+    "sku": "DEMO-004",
+    "price": 2800,
+    "stock": 30,
+    "categoryRefs": [
+      "cat-new",
+      "cat-shirts"
+    ],
+    "brandRef": "brand-house",
+    "images": [
+      "images/product-04.png"
+    ]
+  },
+  {
+    "ref": "p-005",
+    "name": "Tapered Chino",
+    "sku": "DEMO-005",
+    "price": 3200,
+    "stock": 22,
+    "categoryRefs": [
+      "cat-new",
+      "cat-trousers"
+    ],
+    "brandRef": "brand-house",
+    "images": [
+      "images/product-05.png"
+    ],
+    "comparePrice": 3900
+  },
+  {
+    "ref": "p-006",
+    "name": "Field Jacket",
+    "sku": "DEMO-006",
+    "price": 6800,
+    "stock": 9,
+    "categoryRefs": [
+      "cat-new",
+      "cat-outerwear"
+    ],
+    "brandRef": "brand-atelier",
+    "images": [
+      "images/product-06.png"
+    ],
+    "comparePrice": 8200
+  },
+  {
+    "ref": "p-007",
+    "name": "Merino Crew Knit",
+    "sku": "DEMO-007",
+    "price": 4100,
+    "stock": 16,
+    "categoryRefs": [
+      "cat-featured",
+      "cat-shirts"
+    ],
+    "brandRef": "brand-atelier",
+    "images": [
+      "images/product-07.png"
+    ]
+  },
+  {
+    "ref": "p-008",
+    "name": "Poplin Dress Shirt",
+    "sku": "DEMO-008",
+    "price": 2950,
+    "stock": 27,
+    "categoryRefs": [
+      "cat-shirts"
+    ],
+    "brandRef": "brand-house",
+    "images": [
+      "images/product-08.png"
+    ],
+    "comparePrice": 3600
+  },
+  {
+    "ref": "p-009",
+    "name": "Pleated Trouser",
+    "sku": "DEMO-009",
+    "price": 3850,
+    "stock": 14,
+    "categoryRefs": [
+      "cat-trousers"
+    ],
+    "brandRef": "brand-atelier",
+    "images": [
+      "images/product-09.png"
+    ]
+  },
+  {
+    "ref": "p-010",
+    "name": "Quilted Vest",
+    "sku": "DEMO-010",
+    "price": 4600,
+    "stock": 11,
+    "categoryRefs": [
+      "cat-outerwear"
+    ],
+    "brandRef": "brand-atelier",
+    "images": [
+      "images/product-10.png"
+    ],
+    "comparePrice": 5400
+  },
+  {
+    "ref": "p-011",
+    "name": "Leather Belt",
+    "sku": "DEMO-011",
+    "price": 1500,
+    "stock": 40,
+    "categoryRefs": [
+      "cat-accessories"
+    ],
+    "brandRef": "brand-house",
+    "images": [
+      "images/product-11.png"
+    ]
+  },
+  {
+    "ref": "p-012",
+    "name": "Canvas Tote",
+    "sku": "DEMO-012",
+    "price": 1900,
+    "stock": 35,
+    "categoryRefs": [
+      "cat-new",
+      "cat-accessories"
+    ],
+    "brandRef": "brand-house",
+    "images": [
+      "images/product-12.png"
+    ],
+    "comparePrice": 2400
   }
 ]

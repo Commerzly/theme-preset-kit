@@ -8,6 +8,31 @@
   {
     "ref": "cat-new",
     "name": "New Arrivals",
-    "slug": "new-arrivals"
+    "slug": "new-arrivals",
+    "image": "images/category-02.png"
+  },
+  {
+    "ref": "cat-shirts",
+    "name": "Shirts",
+    "slug": "shirts",
+    "image": "images/category-03.png"
+  },
+  {
+    "ref": "cat-trousers",
+    "name": "Trousers",
+    "slug": "trousers",
+    "image": "images/category-04.png"
+  },
+  {
+    "ref": "cat-outerwear",
+    "name": "Outerwear",
+    "slug": "outerwear",
+    "image": "images/category-05.png"
+  },
+  {
+    "ref": "cat-accessories",
+    "name": "Accessories",
+    "slug": "accessories",
+    "image": "images/category-06.png"
   }
 ]

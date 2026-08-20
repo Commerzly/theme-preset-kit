@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "type": "about",
+  "name": "about",
+  "title": "About us",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "about-content",
+      "name": "content-editor",
+      "active": true,
+      "data": {
+        "content": "<h1>About us</h1><p>Tell your story here: who you are, what you sell and why a shopper should trust you with an order.</p><h2>What we do</h2><ul><li>Where your products come from.</li><li>What makes them different.</li><li>Who stands behind them.</li></ul><h2>Our promise</h2><p>State your quality or returns promise in one sentence.</p><p><em>Placeholder copy — edit this block in the page editor.</em></p>",
+        "settings": {
+          "containerType": "container",
+          "paddingTop": 48,
+          "paddingBottom": 48
+        }
+      }
+    }
+  ]
+}

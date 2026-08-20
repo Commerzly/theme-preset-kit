@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "type": "privacy-policy",
+  "name": "privacy-policy",
+  "title": "Privacy policy",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "privacy-policy-content",
+      "name": "content-editor",
+      "active": true,
+      "data": {
+        "content": "<h1>Privacy policy</h1><p>Explain what you collect, why, and who it is shared with.</p><h2>What we collect</h2><p>Name, phone number and delivery address — what an order needs.</p><h2>How it is used</h2><p>To process and deliver orders, and to contact the customer about them.</p><h2>Who it is shared with</h2><p>Couriers and payment providers only, to complete delivery and payment.</p><p><em>Placeholder copy — replace with your own policy before launch.</em></p>",
+        "settings": {
+          "containerType": "container",
+          "paddingTop": 48,
+          "paddingBottom": 48
+        }
+      }
+    }
+  ]
+}

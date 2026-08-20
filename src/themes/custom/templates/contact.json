@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "type": "contact",
+  "name": "contact",
+  "title": "Contact",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "contact-content",
+      "name": "content-editor",
+      "active": true,
+      "data": {
+        "content": "<h1>Contact</h1><p>Reach us any time about an order, delivery or a product question.</p><h2>Get in touch</h2><ul><li><strong>Phone / WhatsApp:</strong> +00 0000 000000</li><li><strong>Email:</strong> support@example.com</li><li><strong>Address:</strong> Your shop address</li></ul><h2>Opening hours</h2><p>Say when you answer, and how quickly.</p><p><em>Placeholder copy — edit this block in the page editor.</em></p>",
+        "settings": {
+          "containerType": "container",
+          "paddingTop": 48,
+          "paddingBottom": 48
+        }
+      }
+    }
+  ]
+}

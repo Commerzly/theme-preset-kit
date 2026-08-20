@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "type": "refund-policy",
+  "name": "refund-policy",
+  "title": "Returns & refunds",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "refund-policy-content",
+      "name": "content-editor",
+      "active": true,
+      "data": {
+        "content": "<h1>Returns &amp; refunds</h1><p>When a customer can return an item and how they get their money back.</p><h2>What can be returned</h2><p>Conditions and the return window.</p><h2>How long a refund takes</h2><p>Per payment method.</p><p><em>Placeholder copy — replace with your own policy before launch.</em></p>",
+        "settings": {
+          "containerType": "container",
+          "paddingTop": 48,
+          "paddingBottom": 48
+        }
+      }
+    }
+  ]
+}

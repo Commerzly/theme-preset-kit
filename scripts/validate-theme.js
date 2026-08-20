@@ -120,6 +120,8 @@ async function validateTheme() {
 
     // Check the checkout wires the address form (a guest cannot order without it)
     await validateCheckoutWiring();
+  await validateCartShippingClaim();
+  await validateNavigationTargets();
 
     // Check marketplace screenshots/thumbnail + bundled static assets
     await validateAssets();
@@ -686,6 +688,110 @@ async function validateCheckoutWiring() {
   } else {
     console.log(chalk.green('  ✓ checkout address form is wired'));
   }
+}
+
+/**
+ * A cart must never present a 0 shipping charge as "free".
+ *
+ * The cart page runs no shipping calculation — the charge depends on the
+ * delivery option and address picked at checkout — so `shippingCharge` is 0
+ * there for every shop. Themes kept rendering that as FREE / ফ্রি, which
+ * promised free delivery to every visitor and then charged them one screen
+ * later. Show a real charge, or say where it gets decided.
+ */
+async function validateCartShippingClaim() {
+  console.log(chalk.yellow('→ Checking cart shipping claim...'));
+
+  const dir = path.join(__dirname, '../src/themes/custom');
+  const files = [
+    path.join(dir, 'cart/cart-design.tsx'),
+    path.join(dir, 'cart-page.tsx'),
+  ].filter((f) => fs.existsSync(f));
+
+  let flagged = false;
+  for (const file of files) {
+    const src = await fs.readFile(file, 'utf8');
+    // `shippingCharge === 0 ? 'FREE'` and its variants, including a Bangla or
+    // otherwise non-ASCII label — the string content does not matter, the
+    // branch on zero does.
+    const re = /shippingCharge\s*(===?|==)\s*0\s*(\?|&&)/g;
+    const hits = [...src.matchAll(re)];
+    for (const hit of hits) {
+      const tail = src.slice(hit.index, hit.index + 220);
+      if (!/free|ফ্রি|gratis|бесплат/i.test(tail)) continue;
+      flagged = true;
+      errors.push(
+        `${path.relative(path.join(__dirname, '..'), file)} renders a 0 shipping ` +
+          'charge as "free" on the cart. The cart never calculates shipping, so ' +
+          'that 0 means "not calculated yet" and the promise breaks at checkout. ' +
+          'Render the charge only when it is > 0, otherwise say it is decided at ' +
+          'checkout.'
+      );
+    }
+  }
+  if (!flagged) console.log(chalk.green('  ✓ cart makes no free-delivery claim'));
+}
+
+/**
+ * Every in-theme link to a content page must have a page behind it.
+ *
+ * Themes hardcode /about and /contact into their header and footer. Ship no
+ * templates/about.json and the theme's own navigation 404s on every shop that
+ * installs it — which is exactly what reached a live merchant.
+ */
+async function validateNavigationTargets() {
+  console.log(chalk.yellow('→ Checking navigation targets...'));
+
+  const themeDir = path.join(__dirname, '../src/themes/custom');
+  const templatesDir = path.join(themeDir, 'templates');
+  const shipped = new Set(
+    (await fs.pathExists(templatesDir))
+      ? (await fs.readdir(templatesDir))
+          .filter((f) => f.endsWith('.json'))
+          .map((f) => f.replace(/\.json$/, ''))
+      : []
+  );
+
+  // Only content pages the theme itself is expected to seed. Storefront routes
+  // (/cart, /search, /product/…) are the platform's and always exist.
+  const CONTENT_PAGES = [
+    'about',
+    'contact',
+    'privacy-policy',
+    'terms',
+    'refund-policy',
+    'faq',
+    'shipping-policy',
+  ];
+
+  const walk = (dir) =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) return e.name === 'node_modules' ? [] : walk(full);
+      return /\.(tsx?|json)$/.test(e.name) ? [full] : [];
+    });
+
+  const missing = new Map();
+  if (!(await fs.pathExists(themeDir))) return;
+  for (const file of walk(themeDir)) {
+    if (file.includes(`${path.sep}templates${path.sep}`)) continue;
+    const src = await fs.readFile(file, 'utf8');
+    for (const page of CONTENT_PAGES) {
+      if (shipped.has(page)) continue;
+      if (!new RegExp(`["'\`]/${page}["'\`]`).test(src)) continue;
+      const rel = path.relative(path.join(__dirname, '..'), file);
+      if (!missing.has(page)) missing.set(page, rel);
+    }
+  }
+
+  for (const [page, where] of missing) {
+    errors.push(
+      `${where} links to /${page} but the theme ships no templates/${page}.json — ` +
+        "that link 404s on every shop using this theme. Add the template (it is " +
+        'seeded as a real, editable page) or remove the link.'
+    );
+  }
+  if (!missing.size) console.log(chalk.green('  ✓ every content link has a page'));
 }
 
 async function validateDemoCatalog() {

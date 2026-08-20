@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "type": "terms",
+  "name": "terms",
+  "title": "Terms & conditions",
+  "status": "published",
+  "settings": {},
+  "widgets": [
+    {
+      "id": "terms-content",
+      "name": "content-editor",
+      "active": true,
+      "data": {
+        "content": "<h1>Terms &amp; conditions</h1><p>The terms a shopper accepts when ordering from this store.</p><h2>Orders and pricing</h2><p>Prices, taxes, and when delivery charges are added.</p><h2>Payment</h2><p>Which payment methods you accept.</p><h2>Cancellation</h2><p>Until when an order can be cancelled.</p><p><em>Placeholder copy — replace with your own terms before launch.</em></p>",
+        "settings": {
+          "containerType": "container",
+          "paddingTop": 48,
+          "paddingBottom": 48
+        }
+      }
+    }
+  ]
+}

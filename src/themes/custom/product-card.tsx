@@ -94,13 +94,17 @@ const ProductCard = ({
 						width={cardWidth}
 						height={cardHeight}
 						unoptimized={true}
-						objectFit="contain"
+						// `cover`, not `contain`: the card fixes its own aspect
+						// ratio, and merchant photos are every shape. `contain`
+						// drew white bars beside any photo that did not match the
+						// tile — which is most of them on a real catalog.
+						objectFit="cover"
 						style={{
 							aspectRatio:
 								type === "full"
 									? undefined
 									: cardWidth / cardHeight,
-							objectFit: "contain",
+							objectFit: "cover",
 							height: type === "xs" ? "100%" : undefined,
 						}}
 					/>

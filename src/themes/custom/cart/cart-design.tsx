@@ -178,10 +178,18 @@ export const CartDesign = ({
                   </div>
                 )}
 
+                {/* The cart runs NO shipping calculation — the charge depends
+                    on the delivery option and address chosen at checkout, so
+                    `shippingCharge` is 0 here for every shop. Printing that 0 as
+                    "FREE" promised free delivery to every visitor and then
+                    charged them at checkout. Never render 0 as free on the cart:
+                    show a real charge, or say where it gets decided. */}
                 <div className="flex justify-between">
                   <span className="text-[#6f6259]">Estimated Shipping</span>
                   <span className="font-semibold text-[#191016]">
-                    {shippingCharge === 0 ? 'FREE' : `$${shippingCharge.toFixed(2)}`}
+                    {shippingCharge > 0
+                      ? `$${shippingCharge.toFixed(2)}`
+                      : 'Calculated at checkout'}
                   </span>
                 </div>
 

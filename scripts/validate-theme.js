@@ -678,6 +678,27 @@ async function validateCheckoutWiring() {
   const end = tag.search(/\/>|>\s*\n/);
   const props = end > 0 ? tag.slice(0, end) : tag;
 
+  // The delivery picker lives in the same file and is just as load-bearing: the
+  // container reads the shopper's choice off `selectedAddress.deliveryType` and
+  // refuses the order without it, so a checkout that never renders the shop's
+  // `deliveryBaseCharges` cannot take an order on any shop that configures
+  // delivery charges. One did, on a live store.
+  // Match the ITERATION, not a mention: a theme that destructures the prop, or
+  // names it in a comment, and never draws the options is exactly the broken
+  // case this catches.
+  if (!/deliveryBaseCharges[\s\S]{0,80}?\.map\s*\(/.test(src)) {
+    errors.push(
+      `${path.relative(path.join(__dirname, '..'), file)} never renders ` +
+        'deliveryBaseCharges — the delivery picker is the THEME\'s to draw. ' +
+        'Without it a shopper on any shop with delivery charges has nothing to ' +
+        'select, and the container refuses the order because no delivery type ' +
+        'was ever set. Copy the "Delivery options" block from the preset ' +
+        'checkout-design.'
+    );
+  } else {
+    console.log(chalk.green('  ✓ delivery options are rendered'));
+  }
+
   if (!/onChange=\{/.test(props)) {
     errors.push(
       `${path.relative(path.join(__dirname, '..'), file)} renders AddAddressForm ` +

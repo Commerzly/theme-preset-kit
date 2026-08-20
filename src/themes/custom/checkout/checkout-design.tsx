@@ -13,6 +13,7 @@ import {
 	AddAddressForm,
 	getS3ImageUrl,
 } from "../../imports";
+import type { DeliveryChargeItem, DeliveryChargeSettings } from "../../imports";
 import CheckoutCustomFields from "@/components/checkout/checkout-custom-fields";
 
 export interface CheckoutDesignProps {
@@ -62,6 +63,16 @@ export interface CheckoutDesignProps {
    * refusing, and Place Order sits disabled with nothing explaining why.
    */
   onAddressFormChange?: (formData: Partial<any>) => void;
+  /**
+   * The shop's delivery types.
+   *
+   * The picker is the THEME's to render — the container only reads the choice
+   * back off `selectedAddress.deliveryType`. Ship no picker and, on any shop
+   * that configures delivery charges, the shopper has nothing to select: the
+   * container refuses the order because no delivery type was ever set. A theme
+   * reached a live store like this and could not take a single order.
+   */
+  deliveryBaseCharges?: DeliveryChargeItem[];
   onAddAddress: (addressData: any) => Promise<{success: boolean; data?: AddressItem; error?: string}>;
   onUpdateAddress: (id: number, addressData: any) => Promise<{success: boolean; data?: AddressItem; error?: string}>;
   onDeleteAddress: (id: number) => Promise<{success: boolean; error?: string}>;
@@ -114,6 +125,7 @@ export const CheckoutDesign = ({
   onClearError,
   onAddAddress,
   onAddressFormChange,
+  deliveryBaseCharges = [],
   onUpdateAddress,
   onDeleteAddress,
   onSetDefaultAddress,
@@ -126,6 +138,78 @@ export const CheckoutDesign = ({
   const [couponInput, setCouponInput] = useState('');
   const [couponError, setCouponError] = useState<string | null>(null);
   const [showAddressForm, setShowAddressForm] = useState(addresses.length === 0);
+
+  // ---- Delivery options -----------------------------------------------------
+  // The shop's delivery types arrive as `deliveryBaseCharges`; picking one sets
+  // `deliveryType` + `deliveryChargeId` on the shipping address, which is what
+  // the container reads to price shipping and to let the order through. Delete
+  // this section and the theme cannot take an order on any shop that defines
+  // delivery charges.
+
+  /** Fall back to a readable label when the merchant left `name` empty. */
+  const deliveryLabel = (name: string | null, type: string): string => {
+    if (name && name.trim()) return name;
+    const known: Record<string, string> = {
+      inside_dhaka: "Inside Dhaka",
+      outside_dhaka: "Outside Dhaka",
+      express_delivery: "Express Delivery",
+      store_pickup: "Store Pickup",
+      same_day: "Same Day Delivery",
+      next_day: "Next Day Delivery",
+      standard: "Standard Delivery",
+      priority: "Priority Delivery",
+    };
+    return (
+      known[type] ||
+      type
+        .split("_")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ")
+    );
+  };
+
+  /** Per-type extras (delivery note, COD availability) live in a JSON blob. */
+  const deliverySettings = (settings?: string): DeliveryChargeSettings => {
+    if (!settings) return {};
+    try {
+      return JSON.parse(settings);
+    } catch {
+      return {};
+    }
+  };
+
+  // The address stores whichever of name/type it was set from, so match on all.
+  const isDeliverySelected = (dc: DeliveryChargeItem) =>
+    selectedAddress?.deliveryType === deliveryLabel(dc.name, dc.type) ||
+    selectedAddress?.deliveryType === dc.name ||
+    selectedAddress?.deliveryType === dc.type;
+
+  const chooseDelivery = (dc: DeliveryChargeItem) => {
+    // Before the form is filled there is no address to hang the choice on, so
+    // carry it on a shell one. Validation still holds the order back until the
+    // shopper fills name/phone/address — this only makes the choice visible.
+    const base =
+      selectedAddress ??
+      ({
+        id: 999,
+        name: "",
+        phone: "",
+        email: "",
+        address: "",
+        countryId: 1,
+        cityId: 1,
+        postalCode: "",
+        isDefault: false,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      } as unknown as AddressItem);
+    onSetShippingAddress({
+      ...base,
+      deliveryType: dc.type,
+      deliveryChargeId: dc.id,
+    } as AddressItem);
+  };
+
   const [addressExpanded, setAddressExpanded] = useState(false);
   const [loading, setLoading] = useState(false);
   const [orderNote, setOrderNote] = useState(notes || '');
@@ -394,6 +478,61 @@ export const CheckoutDesign = ({
                     isGuestCheckout={addresses.length === 0 && !addressesLoading}
                     showSaveOption={true}
                   />
+                </div>
+              )}
+
+              {/* Delivery option — hidden when the shop defines none. */}
+              {deliveryBaseCharges.length > 0 && (
+                <div className="mt-6 border-t border-gray-200 pt-6">
+                  <h4 className="mb-3 text-sm font-semibold text-gray-900">
+                    Delivery option
+                  </h4>
+
+                  <div className="flex flex-col gap-2.5">
+                    {deliveryBaseCharges.map((dc) => {
+                      const active = isDeliverySelected(dc);
+                      const dcSettings = deliverySettings(dc.settings);
+
+                      return (
+                        <button
+                          key={dc.id}
+                          type="button"
+                          onClick={() => chooseDelivery(dc)}
+                          className={`flex w-full items-start gap-3 rounded-lg border p-3.5 text-left transition-colors ${
+                            active
+                              ? "border-gray-900 bg-gray-50"
+                              : "border-gray-200 bg-white hover:border-gray-300"
+                          }`}
+                        >
+                          <span
+                            className={`mt-0.5 h-[18px] w-[18px] flex-none rounded-full border-[5px] ${
+                              active ? "border-gray-900" : "border-gray-300"
+                            } bg-white`}
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-center justify-between gap-3">
+                              <span className="text-sm text-gray-900">
+                                {deliveryLabel(dc.name, dc.type)}
+                              </span>
+                              <span className="flex-none text-sm font-semibold text-gray-900">
+                                {dc.charge}
+                              </span>
+                            </span>
+                            {dcSettings.deliveryText && (
+                              <span className="mt-1 block text-xs text-gray-500">
+                                {dcSettings.deliveryText}
+                              </span>
+                            )}
+                            {dcSettings.disableCOD && (
+                              <span className="mt-1 block text-xs text-amber-700">
+                                Cash on delivery unavailable for this option
+                              </span>
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 

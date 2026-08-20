@@ -10,6 +10,35 @@ interface AddAddressFormProps {
   isGuestCheckout?: boolean;
   showSaveOption?: boolean;
   initialData?: Partial<AddressRequestBody>;
+  /**
+   * Live form data as the shopper types. app-03's real AddAddressForm has no
+   * submit button on checkout — it publishes every keystroke through here and
+   * the checkout container reads it to decide whether the order may proceed.
+   *
+   * This prop, and the per-field ones below, exist on app-03's form but were
+   * missing from this kit copy, so `checkout/checkout-design.tsx` — which passes
+   * `onChange` — failed to type-check in a FRESH kit, before an author had
+   * written a line. Keep this interface in step with
+   * `03-saas-frontend/src/components/forms/add-address-form.tsx`.
+   */
+  onChange?: (formData: Partial<AddressRequestBody>) => void;
+  /**
+   * Per-field visibility and required hints, driven by the merchant's
+   * checkout-field configuration; the checkout container reads the same config
+   * for validation. All optional, so existing callers are unaffected.
+   */
+  showName?: boolean;
+  showPhone?: boolean;
+  showStreet?: boolean;
+  showEmail?: boolean;
+  showPostalCode?: boolean;
+  requireName?: boolean;
+  requirePhone?: boolean;
+  requireStreet?: boolean;
+  requireEmail?: boolean;
+  requirePostalCode?: boolean;
+  /** Server/container-supplied per-field errors, merged over local validation. */
+  fieldErrors?: Record<string, string>;
 }
 
 export const AddAddressForm: React.FC<AddAddressFormProps> = ({
@@ -17,7 +46,19 @@ export const AddAddressForm: React.FC<AddAddressFormProps> = ({
   onCancel,
   isGuestCheckout = false,
   showSaveOption = true,
-  initialData = {}
+  initialData = {},
+  onChange,
+  showName = true,
+  showPhone = true,
+  showStreet = true,
+  showEmail = true,
+  showPostalCode = false,
+  requireName = true,
+  requirePhone = true,
+  requireStreet = true,
+  requireEmail = false,
+  requirePostalCode = false,
+  fieldErrors
 }) => {
   const [formData, setFormData] = useState<Partial<AddressRequestBody>>({
     name: initialData.name || '',
@@ -78,7 +119,12 @@ export const AddAddressForm: React.FC<AddAddressFormProps> = ({
   };
 
   const handleChange = (field: keyof AddressRequestBody, value: any) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    const next = { ...formData, [field]: value };
+    setFormData(next);
+    // Publish every keystroke, like app-03's real form: on checkout there is no
+    // submit button here, and the container gates "Place order" on this data.
+    // Declaring the prop without calling it would leave a dead control.
+    onChange?.(next);
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: '' }));
     }

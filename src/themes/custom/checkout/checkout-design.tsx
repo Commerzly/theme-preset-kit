@@ -184,6 +184,26 @@ export const CheckoutDesign = ({
     selectedAddress?.deliveryType === dc.name ||
     selectedAddress?.deliveryType === dc.type;
 
+  /**
+   * Whether Cash on Delivery may be offered, per the MERCHANT's setting on the
+   * delivery option the shopper actually picked.
+   *
+   * This used to be `totalPrice > 10000` — a hardcoded ceiling with an "Example
+   * COD limit" comment, which every theme scaffolded from this kit inherited and
+   * shipped. It is not platform behaviour (app-03's own `general` theme has no
+   * such rule), it is invisible to the merchant, and on a COD-first storefront it
+   * silently contradicts the shop's own promise: past the threshold the COD
+   * option simply vanished mid-checkout with no explanation, which reads to a
+   * shopper as the payment toggle being broken.
+   *
+   * `disableCOD` is the real, merchant-facing switch — the delivery-option cards
+   * below already surface it. Gate on that instead, and say so when COD is off
+   * rather than removing the control.
+   */
+  const codDisabledByDelivery = deliveryBaseCharges.some(
+    (dc) => isDeliverySelected(dc) && deliverySettings(dc.settings).disableCOD
+  );
+
   const chooseDelivery = (dc: DeliveryChargeItem) => {
     // Before the form is filled there is no address to hang the choice on, so
     // carry it on a shell one. Validation still holds the order back until the
@@ -614,15 +634,29 @@ export const CheckoutDesign = ({
               {/* Payment Type Selection */}
               <div className="flex gap-4 flex-wrap mb-6">
                 {paymentTypes.map((item, index) => {
-                  // Hide certain payment types based on conditions
+                  // A shop with no gateways genuinely cannot take an online
+                  // payment, so that one is hidden. COD is NOT hidden on a total
+                  // — see `codDisabledByDelivery` above; it is disabled with a
+                  // reason so the shopper can see why and switch delivery option.
                   if (item.type === PaymentType.ONLINE && paymentGateways.length === 0) return null;
-                  if (item.type === PaymentType.COD && totalPrice > 10000) return null; // Example COD limit
+                  const codBlocked =
+                    item.type === PaymentType.COD && codDisabledByDelivery;
 
                   return (
                     <button
                       key={index}
-                      className="flex items-center gap-2"
+                      type="button"
+                      disabled={codBlocked}
+                      title={
+                        codBlocked
+                          ? "Cash on delivery is not available for the selected delivery option"
+                          : undefined
+                      }
+                      className={`flex items-center gap-2 ${
+                        codBlocked ? "cursor-not-allowed opacity-50" : ""
+                      }`}
                       onClick={() => {
+                        if (codBlocked) return;
                         onSetPaymentType(item.type);
                         // Auto-select appropriate gateway based on payment type
                         if (item.type === PaymentType.COD) {
@@ -644,6 +678,14 @@ export const CheckoutDesign = ({
                   );
                 })}
               </div>
+
+              {/* Say why, instead of letting the option quietly disappear. */}
+              {codDisabledByDelivery && (
+                <p className="-mt-3 mb-6 text-xs text-[#a4491f]">
+                  Cash on delivery is not available for the selected delivery
+                  option. Choose another delivery option to pay on delivery.
+                </p>
+              )}
 
               {/* Payment Gateway Selection */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">

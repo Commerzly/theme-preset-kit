@@ -1,5 +1,5 @@
 {
-  "coreSha256": "30d80d516e689500cd7d4248a03fdc96bbb3116d3b88a5fd7a3b30e14e9cba8d",
+  "coreSha256": "c3f287fade39282128dc262dbe01dc1c73c3327d6f42b0e1a337ab9f2758c503",
   "blocks": [
     {
       "type": "text",
@@ -199,6 +199,53 @@
       "html": "<section data-bc-block=\"comparison\" data-bc-v=\"1\"><h2>X</h2><table><tr><td>a</td></tr></table></section>",
       "types": [
         "raw"
+      ]
+    },
+    {
+      "name": "only the heading right above the FAQ moves with it",
+      "html": "<p>Intro</p><h2>Why</h2><ul><li>a</li></ul><h2>FAQ</h2><details><summary>Q</summary><p>A</p></details>",
+      "types": [
+        "text",
+        "faq"
+      ],
+      "faq": {
+        "heading": "FAQ",
+        "items": [
+          {
+            "q": "Q",
+            "a": "A"
+          }
+        ]
+      }
+    }
+  ],
+  "convert": [
+    {
+      "name": "bands with a clear shape become sections; prose stays text",
+      "html": "<p>Intro</p><h2>Why</h2><p>Lead.</p><ul><li><strong>A</strong> one</li><li>two</li></ul><h2>Story</h2><p>Long ago.</p><h2>How</h2><ol><li><strong>S1</strong> x</li></ol><blockquote><p>tip</p></blockquote><h2>Vs</h2><table><thead><tr><th></th><th>Ours</th><th>Others</th></tr></thead><tbody><tr><td>Pure</td><td>✓</td><td>✗</td></tr></tbody></table><h2>Pack</h2><p>Sealed.</p><table><tbody><tr><td>Weight</td><td>1 kg</td></tr></tbody></table><h2>FAQ</h2><details><summary>Q</summary><p>A</p></details>",
+      "types": [
+        "text",
+        "highlights",
+        "text",
+        "steps",
+        "comparison",
+        "info-table",
+        "faq"
+      ]
+    },
+    {
+      "name": "a mixed band stays text",
+      "html": "<h2>Mixed</h2><ul><li>a</li></ul><p>then prose</p>",
+      "types": [
+        "text"
+      ]
+    },
+    {
+      "name": "an unmarked FAQ is written as a section",
+      "html": "<p>Intro</p><h2>FAQ</h2><details><summary>Q</summary><p>A</p></details>",
+      "types": [
+        "text",
+        "faq"
       ]
     }
   ]

@@ -89,6 +89,7 @@ export interface ComparisonData {
 }
 export interface FaqData {
 	heading: string;
+	intro?: string;
 	items: Array<{ q: string; a: string }>;
 }
 export interface StoryData {
@@ -100,6 +101,7 @@ export interface StoryData {
 }
 export interface InfoTableData {
 	heading: string;
+	intro?: string;
 	rows: Array<{ label: string; value: string }>;
 }
 export interface VideoData {
@@ -339,6 +341,7 @@ const serializeOne = (b: Block, opts?: SerializeOptions): string => {
 			const items = (d.items || []).filter((i: FaqData["items"][number]) => i && (i.q || i.a));
 			return wrap("faq", [
 				...heading(d.heading),
+				...para(d.intro),
 				...items.flatMap((i: FaqData["items"][number]) => [
 					"<details>",
 					`<summary>${inlineHtml(i.q)}</summary>`,
@@ -363,6 +366,7 @@ const serializeOne = (b: Block, opts?: SerializeOptions): string => {
 			const rows = (d.rows || []).filter((r: InfoTableData["rows"][number]) => r && (r.label || r.value));
 			return wrap("info-table", [
 				...heading(d.heading),
+				...para(d.intro),
 				"<table>",
 				"<tbody>",
 				...rows.map(
@@ -399,6 +403,40 @@ const serializeOne = (b: Block, opts?: SerializeOptions): string => {
 	}
 };
 
+const filled = (v: unknown) => String(v ?? "").trim().length > 0;
+
+/** Does this block have anything a shopper would see beyond its heading? */
+export const hasContent = (b: Block): boolean => {
+	const d = b.data || {};
+	const any = (list: unknown, keys: string[]) =>
+		Array.isArray(list) && list.some((it) => it && keys.some((k) => filled((it as Record<string, unknown>)[k])));
+	switch (b.type) {
+		case "text":
+		case "raw":
+			return filled(d.html);
+		case "highlights":
+			return any(d.items, ["title", "text"]);
+		case "steps":
+			return any(d.items, ["title", "text"]);
+		case "comparison":
+			// Starter rows come with ✓ / ✗ filled in; the feature name is the content.
+			return any(d.rows, ["label"]);
+		case "faq":
+			return any(d.items, ["q", "a"]);
+		case "info-table":
+			// A label with no value is a starter-layout prompt, not content.
+			return any(d.rows, ["value"]);
+		case "story":
+			return filled(d.text) || filled(d.image);
+		case "video":
+			return filled(d.url);
+		case "gallery":
+			return any(d.images, ["image"]);
+		default:
+			return true;
+	}
+};
+
 /**
  * Blocks → one HTML string. A block that was never edited is written back from
  * the exact slice it was parsed from, so saving a product cannot rewrite
@@ -408,11 +446,9 @@ export const serializeBlocks = (blocks: Block[], opts?: SerializeOptions): strin
 	blocks
 		.map((b) => {
 			if (!b.dirty && typeof b.raw === "string") return b.raw.trim();
-			const out = serializeOne(b, opts);
 			// A section added but not filled in yet is not written: it would show
-			// on the store as an empty band.
-			const structured = (STRUCTURED_BLOCK_TYPES as string[]).includes(b.type);
-			return structured && !textOf(out) && !/<img\b|data-video-url=/i.test(out) ? "" : out;
+			// on the store as a heading over an empty band.
+			return hasContent(b) ? serializeOne(b, opts) : "";
 		})
 		.filter((s) => s.length > 0)
 		.join("\n");
@@ -489,12 +525,13 @@ const parseSection = (type: string, open: string, inner: string): any | null => 
 			} as ComparisonData;
 		}
 		case "faq": {
-			const items = elementsOf(rest, "details").map((d) => {
+			const { text: intro, rest: after } = leadText(rest, "details");
+			const items = elementsOf(after, "details").map((d) => {
 				const sm = d.inner.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i);
 				return { q: sm ? inlineText(sm[1]) : "", a: htmlToText(sm ? d.inner.replace(sm[0], "") : d.inner) };
 			});
 			if (!items.length) return null;
-			return { heading: h, items } as FaqData;
+			return intro ? ({ heading: h, intro, items } as FaqData) : ({ heading: h, items } as FaqData);
 		}
 		case "story": {
 			const im = rest.match(/<img\b[^>]*>/i);
@@ -508,14 +545,14 @@ const parseSection = (type: string, open: string, inner: string): any | null => 
 			} as StoryData;
 		}
 		case "info-table": {
-			const table = elementsOf(rest, "table")[0];
+			const { text: intro, rest: after } = leadText(rest, "table");
+			const table = elementsOf(after, "table")[0];
 			if (!table) return null;
 			const rows = elementsOf(table.inner, "tr").map((tr) => cellsOf(tr.inner)).filter((r) => r.length);
 			if (rows.some((r) => r.length !== 2)) return null;
-			return {
-				heading: h,
-				rows: rows.map((r) => ({ label: inlineText(r[0].html), value: inlineText(r[1].html) })),
-			} as InfoTableData;
+			const data: InfoTableData = { heading: h, rows: rows.map((r) => ({ label: inlineText(r[0].html), value: inlineText(r[1].html) })) };
+			if (intro) data.intro = intro;
+			return data;
 		}
 		case "video": {
 			const url = safeUrl(attrOf(open, "data-video-url"));
@@ -565,9 +602,11 @@ const splitUnmarked = (html: string): Block[] => {
 	for (const run of runs) {
 		let before = html.slice(pos, run.start);
 		let start = run.start;
-		const hm = before.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>\s*$/i);
-		if (hm) {
-			start = pos + before.length - hm[0].length;
+		// The heading directly above the FAQ belongs to it — only the LAST <h2>
+		// in `before`, never a match that runs back to an earlier one.
+		const at = before.toLowerCase().lastIndexOf("<h2");
+		if (at >= 0 && /^<h2\b[^>]*>[\s\S]*?<\/h2>\s*$/i.test(before.slice(at)) && !/<\/h2>[\s\S]*<\/h2>/i.test(before.slice(at))) {
+			start = pos + at;
 			before = html.slice(pos, start);
 		}
 		if (textOf(before) || /<(img|table|hr)\b/i.test(before)) out.push(textBlock(before));
@@ -612,6 +651,105 @@ export const parseBlocks = (source: string): Block[] => {
 
 /** All visible text of a description — for excerpts, never for display. */
 export const blocksToText = (html: string): string => textOf(String(html ?? "").replace(/<\/(p|li|h[1-6]|td|th|summary|div)\s*>/gi, " "));
+
+// ----------------------------------------------------------------------------
+// convert — old descriptions → sections
+// ----------------------------------------------------------------------------
+
+const DEFAULT_ICONS = ["drop", "leaf", "star", "check", "heart", "sun", "award", "box"];
+
+/** Top-level element tags of a fragment, in order (text between them ignored). */
+const topTags = (html: string): string[] => {
+	const tags: string[] = [];
+	const re = /<([a-z][a-z0-9]*)\b[^>]*>/gi;
+	let m: RegExpExecArray | null;
+	while ((m = re.exec(html)) !== null) {
+		const tag = m[1].toLowerCase();
+		tags.push(tag);
+		if (!/^(br|hr|img|input|meta|link|source|wbr)$/.test(tag)) re.lastIndex = closeOf(html, tag, m.index);
+	}
+	return tags;
+};
+
+const PROSE = /^(p|div|span|strong|em|b|i|br|a)$/;
+
+/**
+ * One `<h2>` band of an old description → the section it reads as, or null
+ * when its shape is mixed (it then stays a Text section, unchanged).
+ */
+const convertBand = (heading: string, body: string): Block | null => {
+	const tags = topTags(body);
+	const firstStruct = tags.findIndex((t) => !PROSE.test(t));
+	if (firstStruct < 0) return null; // prose only: keep as text
+	const lead = tags.slice(0, firstStruct);
+	const restTags = tags.slice(firstStruct);
+	if (lead.some((t) => !PROSE.test(t))) return null;
+	const wrapped = `<h2>${escapeHtml(heading)}</h2>${body}`;
+	const only = (...allowed: string[]) => restTags.every((t) => allowed.includes(t));
+
+	let type: BlockType | null = null;
+	if (restTags.every((t) => t === "details")) type = "faq";
+	else if (restTags[0] === "ol" && restTags.length <= 2 && only("ol", "blockquote")) type = "steps";
+	else if (restTags[0] === "ul" && restTags.length === 1) type = "highlights";
+	else if (restTags[0] === "table" && restTags.length === 1) {
+		const rows = elementsOf(elementsOf(body, "table")[0].inner, "tr").map((tr) => cellsOf(tr.inner)).filter((r) => r.length);
+		if (rows.length > 1 && rows[0].length === 3 && rows[0].every((c) => c.th) && rows.every((r) => r.length === 3)) type = "comparison";
+		else if (rows.length && rows.every((r) => r.length === 2)) type = "info-table";
+	}
+	if (!type) return null;
+	const data = parseSection(type, "", wrapped);
+	if (!data) return null;
+	if (type === "highlights") {
+		data.items = data.items.map((it: HighlightsData["items"][number], i: number) => ({ ...it, icon: it.icon || DEFAULT_ICONS[i % DEFAULT_ICONS.length] }));
+	}
+	return { id: newBlockId(), type, data, dirty: true };
+};
+
+/**
+ * Turn the Text sections of a description into structured sections where
+ * their shape is clear: an `<h2>` followed by a list (highlights), a numbered
+ * list (+ quote → steps with a tip), a 3-column table with a header row
+ * (comparison), a 2-column table (info table) or a run of `<details>` (FAQ).
+ * Anything else stays a Text section, untouched. Structured sections already
+ * there are kept as they are.
+ */
+export const convertLegacy = (source: string | Block[]): Block[] => {
+	const blocks = typeof source === "string" ? parseBlocks(source) : source;
+	const out: Block[] = [];
+	for (const b of blocks) {
+		if (b.type !== "text") {
+			// An FAQ lifted from unmarked <details> is written out as a section now.
+			out.push(b.type === "faq" && b.raw && !hasBlockMarkers(b.raw) ? { ...b, dirty: true } : b);
+			continue;
+		}
+		const html = String(b.data?.html ?? "");
+		const heads: Array<{ start: number; end: number; title: string }> = [];
+		const re = /<h2\b[^>]*>([\s\S]*?)<\/h2>/gi;
+		let m: RegExpExecArray | null;
+		while ((m = re.exec(html)) !== null) heads.push({ start: m.index, end: re.lastIndex, title: inlineText(m[1]) });
+		if (!heads.length) {
+			out.push(b);
+			continue;
+		}
+		let pending = html.slice(0, heads[0].start);
+		const flush = () => {
+			if (textOf(pending) || /<(img|table|hr)\b/i.test(pending)) out.push(textBlock(pending));
+			pending = "";
+		};
+		heads.forEach((h, i) => {
+			const body = html.slice(h.end, i + 1 < heads.length ? heads[i + 1].start : html.length);
+			const block = convertBand(h.title, body);
+			if (block) {
+				flush();
+				out.push(block);
+			} else {
+				pending += html.slice(h.start, h.end) + body;
+			}
+		});
+		flush();
+	}
+	return out;
+};
 
 /** A new, empty block of a type, ready for the editor. */
 export const emptyBlock = (type: BlockType): Block => {

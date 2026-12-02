@@ -22,6 +22,12 @@ export { placeholderImage } from '../lib/constant';
 // dangerouslySetInnerHTML in a theme must be wrapped in sanitizeHtml. Mirrors
 // app-03's barrel, where this resolves to the DOMPurify-backed implementation.
 export { sanitizeHtml, sanitizeCss } from '../lib/security/sanitize';
+
+// Product description sections (marked HTML inside longDescription) — mirrors
+// app-03's barrel: data helpers + types only.
+export { hasBlockMarkers, videoEmbedUrl, BLOCK_ICON_KEYS } from '../lib/product-blocks/core';
+export { parseDescriptionBlocks } from '../lib/product-blocks/parse';
+export type { Block as DescriptionBlock, BlockType as DescriptionBlockType, HighlightsData, StepsData, ComparisonData, FaqData, StoryData, InfoTableData, VideoData, GalleryData } from '../lib/product-blocks/core';
 export { getImageArray } from '../lib/product-utils';
 
 // Type Definitions

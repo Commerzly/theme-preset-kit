@@ -1,0 +1,205 @@
+{
+  "coreSha256": "30d80d516e689500cd7d4248a03fdc96bbb3116d3b88a5fd7a3b30e14e9cba8d",
+  "blocks": [
+    {
+      "type": "text",
+      "data": {
+        "html": "<p>শীতের ভোরে নামানো খেজুর রস — <strong>খাঁটি</strong> পাটালি।</p>"
+      }
+    },
+    {
+      "type": "highlights",
+      "data": {
+        "heading": "কেন বিশেষ",
+        "intro": "শীতের রস, ধীর আঁচ আর ধৈর্য — এই তিনে তৈরি।",
+        "items": [
+          {
+            "icon": "drop",
+            "title": "টাটকা রস থেকে",
+            "text": "ভোরের ঠান্ডায় নামানো রস সেদিনই জ্বাল দেওয়া হয়।"
+          },
+          {
+            "icon": "leaf",
+            "title": "চিনি মেশানো নেই",
+            "text": "মিষ্টি আসে শুধু রস থেকে, বাড়তি কিছু নয়।"
+          }
+        ]
+      }
+    },
+    {
+      "type": "steps",
+      "data": {
+        "heading": "কীভাবে ব্যবহার করবেন",
+        "intro": "",
+        "items": [
+          {
+            "title": "পিঠা",
+            "text": "ভাপা, চিতই বা পাটিসাপটার পুরে গলিয়ে দিন।"
+          },
+          {
+            "title": "চা ও দুধ",
+            "text": "চিনির বদলে এক টুকরো মিশিয়ে দেখুন।"
+          }
+        ],
+        "tip": "স্যাঁতসেঁতে আবহাওয়ায় পাটালি নরম হতে পারে — বন্ধ বয়ামে রাখুন।"
+      }
+    },
+    {
+      "type": "comparison",
+      "data": {
+        "heading": "সাধারণ বাজার বনাম আমাদের",
+        "intro": "",
+        "featureLabel": "",
+        "ourLabel": "আমাদের",
+        "otherLabel": "সাধারণ বাজার",
+        "rows": [
+          {
+            "label": "চিনি মেশানো নেই",
+            "ours": "✓",
+            "others": "✗"
+          },
+          {
+            "label": "প্যাকিং",
+            "ours": "ফুড-গ্রেড প্যাক",
+            "others": "খোলা বা পলিথিন"
+          }
+        ]
+      }
+    },
+    {
+      "type": "faq",
+      "data": {
+        "heading": "জিজ্ঞাসা",
+        "items": [
+          {
+            "q": "গুড় নরম বা শক্ত হয় কেন?",
+            "a": "আবহাওয়া আর জ্বালের সময়ের ওপর নির্ভর করে।\n\nএতে মান কমে না।"
+          },
+          {
+            "q": "ফ্রিজে রাখা যাবে? <yes> & \"no\"",
+            "a": "হ্যাঁ, বন্ধ বয়ামে।"
+          }
+        ]
+      }
+    },
+    {
+      "type": "story",
+      "data": {
+        "heading": "মাঠ থেকে আপনার টেবিলে",
+        "text": "গাছিরা রাতভর হাঁড়ি বেঁধে রাখেন।",
+        "image": "https://example.test/farm.jpg",
+        "imageAlt": "খেজুর গাছ",
+        "imageSide": "left"
+      }
+    },
+    {
+      "type": "info-table",
+      "data": {
+        "heading": "প্যাক ও সংরক্ষণ",
+        "rows": [
+          {
+            "label": "পরিমাণ",
+            "value": "১ কেজি"
+          },
+          {
+            "label": "মেয়াদ",
+            "value": "উৎপাদন থেকে ১২ মাস"
+          }
+        ]
+      }
+    },
+    {
+      "type": "video",
+      "data": {
+        "heading": "কীভাবে তৈরি হয়",
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "caption": "জ্বাল দেওয়ার পুরো প্রক্রিয়া"
+      }
+    },
+    {
+      "type": "gallery",
+      "data": {
+        "heading": "",
+        "images": [
+          {
+            "image": "https://example.test/a.jpg",
+            "caption": "পাটালি"
+          },
+          {
+            "image": "https://example.test/b.jpg",
+            "caption": ""
+          }
+        ]
+      }
+    }
+  ],
+  "legacy": [
+    {
+      "name": "plain rich text stays one text block, byte-identical",
+      "html": "<p>Hello <strong>world</strong> &amp; friends</p>\n<ul><li>one</li><li>two</li></ul>\n<h2>More</h2><p>Text</p>",
+      "types": [
+        "text"
+      ]
+    },
+    {
+      "name": "a run of <details> is lifted into an FAQ block with its heading",
+      "html": "<p>Intro</p><h2>জিজ্ঞাসা</h2><details><summary>Q1?</summary><p>A1.</p></details>\n<details><summary>Q2?</summary><p>A2.</p></details><p>After.</p>",
+      "types": [
+        "text",
+        "faq",
+        "text"
+      ],
+      "faq": {
+        "heading": "জিজ্ঞাসা",
+        "items": [
+          {
+            "q": "Q1?",
+            "a": "A1."
+          },
+          {
+            "q": "Q2?",
+            "a": "A2."
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown block type is kept untouched",
+      "html": "<p>Before</p>\n<section data-bc-block=\"pricing\" data-bc-v=\"1\"><p>x</p></section>",
+      "types": [
+        "text",
+        "raw"
+      ]
+    },
+    {
+      "name": "a newer block version is kept untouched",
+      "html": "<section data-bc-block=\"faq\" data-bc-v=\"2\"><details><summary>Q</summary><div>A</div></details></section>",
+      "types": [
+        "raw"
+      ]
+    },
+    {
+      "name": "attributes in another order and quote style still parse",
+      "html": "<section data-bc-v='1' class=\"x\" data-bc-block='faq'>\n<h2>FAQ</h2>\n<details><summary>Q</summary><div><p>A</p></div></details>\n</section>",
+      "types": [
+        "faq"
+      ],
+      "faq": {
+        "heading": "FAQ",
+        "items": [
+          {
+            "q": "Q",
+            "a": "A"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a marked block whose shape is wrong is kept untouched",
+      "html": "<section data-bc-block=\"comparison\" data-bc-v=\"1\"><h2>X</h2><table><tr><td>a</td></tr></table></section>",
+      "types": [
+        "raw"
+      ]
+    }
+  ]
+}
